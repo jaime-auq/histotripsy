@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/*
+  Design tokens (colors, fonts, spacing, radius).
+  TODO: fill from Figma variables (get_variable_defs). Do not hardcode values elsewhere.
+*/
+@theme {
+}
