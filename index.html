@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histotripsy Enterprises | Option 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap" rel="stylesheet">
+<style>
+/* Option 2 v2: built from the polished Figma file (Home, 1440 wide) */
+:root{
+  --navy:#00263A;        /* dark navy */
+  --teal:#21868D;        /* main accent */
+  --teal-deep:#11464A;   /* patient card gradient */
+  --mint-50:#F2F9F7;     /* light section background */
+  --mint-100:#DAECE7;    /* support cards */
+  --mint-200:#C6ECD9;    /* light accent on dark */
+  --beige:#F4EEE4;       /* hero base */
+  --beige-200:#EBE2D3;   /* image placeholder */
+  --line:#E3D9CA;
+  --ink:#16252D;
+  --muted:#5E6A70;
+  --slate:#465D6A;
+  --head:'General Sans','Plus Jakarta Sans',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --px:120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--body);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1440px;margin:0 auto;padding-left:var(--px);padding-right:var(--px)}
+
+/* shared type */
+.label{display:block;padding-bottom:12px;font:600 14px/20px var(--body);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.h2{font:400 40px/50px var(--head);color:var(--ink)}
+.lead{font:400 18px/26px var(--body);letter-spacing:-.08px;color:var(--muted)}
+.head-block{display:flex;flex-direction:column;gap:16px}
+
+/* buttons */
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;font:500 14px/24px var(--head);letter-spacing:.2px;white-space:nowrap;border:1px solid transparent;transition:filter .2s}
+.pill:hover{filter:brightness(1.06)}
+.pill .dot{display:grid;place-items:center;border-radius:50%;flex:none}
+.pill svg{display:block}
+/* teal pill, white dot (nav, Learn More, Submit) */
+.pill-teal{background:var(--teal);color:#fff;padding:8px 8px 8px 16px}
+.pill-teal .dot{width:30px;height:30px;background:#fff;color:var(--teal)}
+/* white pill, teal dot (hero) */
+.pill-white{background:#fff;color:var(--navy);font-size:16px;padding:12px 14px 12px 22px}
+.pill-white .dot{width:30px;height:30px;background:var(--teal);color:#fff}
+.pill-outline{border-color:rgba(255,255,255,.3);color:#fff;font-size:16px;padding:12px 22px}
+/* light pill, teal dot (cards, bands) */
+.pill-mint{background:var(--mint-50);color:var(--navy);font-size:16px;gap:12px;padding:8px 8px 8px 16px;border-radius:144px}
+.pill-mint .dot{width:32px;height:32px;background:var(--teal);color:#fff}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:block;width:243px;height:45px;flex:none}
+.logo svg{display:block;width:243px;height:45px;--lp:#00263A;--lo:#21868D;--li:#fff}
+.nav-r{display:flex;align-items:center;gap:32px}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font:500 14px/22px var(--body);color:var(--slate)}
+.nav-links a:hover{color:var(--navy)}
+
+/* HERO */
+.hero{position:relative;height:720px;overflow:hidden;background:var(--beige)}
+.hero-img{position:absolute;left:47px;top:-188px;width:1670px;height:915px;overflow:hidden}
+.hero-img img{position:absolute;height:103.59%;left:-.9%;top:-.04%;width:100.9%}
+.hero-shade-1{position:absolute;left:0;top:0;width:1044px;height:727px;background:linear-gradient(89.95deg,rgb(0,9,25) 42.342%,rgba(0,9,25,0) 99.971%)}
+.hero-shade-2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,38,58,.35) 0%,rgba(0,38,58,.15) 28.146%,rgba(1,30,47,.343) 52.689%,rgba(1,28,43,.535) 72.034%,rgba(1,26,41,.92) 100%),linear-gradient(112.058deg,rgba(11,74,79,.85) 6.9585%,rgba(11,74,79,0) 62.076%)}
+.hero-text{position:absolute;left:var(--px);top:135px;width:1184px}
+.hero h1{padding-top:24px;max-width:509px;font:400 70px/78px var(--head);color:#fff}
+.hero p{padding-top:24px;max-width:531px;font:500 18px/28px var(--body);color:rgba(255,255,255,.65)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;padding-top:32px}
+
+/* VISION */
+.vision{padding:96px 0}
+.vision .head-block>*{max-width:687px}
+.strip{display:flex;gap:24px;height:340px;margin-top:56px}
+.strip figure{position:relative;flex:1 0 0;min-width:0;overflow:hidden;border-radius:12px;background:var(--beige-200)}
+.strip figure:first-child{flex:none;width:276px}
+.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip .over{position:absolute;left:-138px;top:0;width:509px;height:340px;overflow:hidden}
+.strip .over img{position:absolute;height:100%;left:-13.19%;top:0;width:118.75%}
+.values{display:grid;grid-template-columns:276px 1fr 1fr 1fr;gap:24px;margin-top:48px}
+.values article:first-child{padding-right:28px}
+.values h4{position:relative;height:18px;font-size:18px;line-height:18px;margin-bottom:8px;white-space:nowrap}
+.values h4 span{font:600 18px/18px var(--body);color:var(--teal);margin-right:0;display:inline-block;width:33px}
+.values h4 b{font:500 18px/18px var(--head);color:var(--ink)}
+.values p{padding-top:8px;font:400 14px/22px var(--body);color:var(--muted)}
+
+/* PATIENT SUPPORT */
+.support{background:var(--mint-50);padding:96px 0}
+.support .inner{display:flex;flex-direction:column;gap:56px}
+.support .lead{max-width:469px}
+.support .h2{white-space:nowrap}
+.cards{display:flex;flex-wrap:wrap;gap:24px}
+.card{flex:1 0 0;min-width:320px;min-height:160px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:64px 24px 16px;border-radius:16px;background:var(--mint-100);border:1px solid #E6DBD1}
+.card svg{width:24px;height:24px;color:var(--navy);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card p{font:500 14px/22px var(--body);color:#525F65}
+.card-dark{background:var(--navy);border-color:#fff;gap:28px;padding-top:24px}
+.card-dark p{color:#fff}
+.card-dark .pill{align-self:flex-start}
+
+/* PATHS */
+.paths{padding:96px 0}
+.paths .row{display:flex;gap:32px}
+.path{position:relative;height:600px;overflow:hidden;border-radius:24px;flex:1 0 0;min-width:0;background:var(--beige-200);color:#fff}
+.path.l{flex:none;width:584px}
+.path .bg{position:absolute;inset:0}
+.path.l .bg img{position:absolute;height:100%;left:-27.49%;top:0;width:157.71%}
+.path.r .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.path .shade{position:absolute;left:0;top:0;width:100%;height:600px}
+.path.l .shade{background:linear-gradient(180deg,rgba(0,38,58,0) 43.333%,#00263A 95.75%)}
+.path.r .shade{background:linear-gradient(180deg,rgba(17,70,74,0) 36.083%,#11464A 91.417%)}
+.path h3{position:absolute;left:40px;top:386px;font:400 32px/50px var(--head);white-space:nowrap}
+.path p{position:absolute;left:40px;top:440px;max-width:492px;font:400 16px/24px var(--body)}
+.path .pill{position:absolute;left:40px;top:512px}
+.path .tag{position:absolute;left:28px;top:28px;background:#fff;color:var(--teal);padding:7px 14px;border-radius:6px;font:600 14px/20px var(--body);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+
+/* TECHNOLOGY */
+.tech{padding:64px 0 96px}
+.tech .row{display:flex;gap:32px;align-items:flex-start}
+.tech .left{flex:none;width:481px}
+.tech h2{width:501px}
+.tech .lead{font-size:16px;line-height:25.6px;padding-top:0}
+.tlist{padding:28px 0 36px}
+.tlist div{display:flex;flex-direction:column;gap:4px;padding:16px 0}
+.tlist div:first-child{padding-top:0}
+.tlist b{font:500 16px/24px var(--head);letter-spacing:.2px;color:var(--ink)}
+.tlist span{font:400 14px/22px var(--body);color:var(--muted)}
+.tech .right{position:relative;flex:1 0 0;min-width:0;height:614px}
+.fig{position:absolute;overflow:hidden;border-radius:12px;background:#0A0F12}
+.fig>img.fill{height:100%}
+.fig .base{position:absolute;left:0;top:0;width:100%}
+.fig .prod{position:absolute}
+.fig .prod img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs{position:absolute;left:0;top:486px;width:100%;max-width:687px;height:128px;overflow:hidden;border-radius:12px;background:var(--mint-50);display:block}
+.hs .tex{position:absolute;left:-22px;top:-93px;width:720px;height:360px;mix-blend-mode:multiply;opacity:.18}
+.hs .tex img{width:100%;height:100%;object-fit:cover}
+.hs small{position:absolute;left:24px;top:20px;font:600 14px/20px var(--body);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.hs h4{position:absolute;left:24px;top:48px;width:300px;font:400 22px/28px var(--head);color:var(--navy)}
+.hs em{position:absolute;right:32px;top:50%;transform:translateY(-50%);font:400 14.08px/22.5px var(--body);font-style:normal;letter-spacing:-.08px;color:var(--teal)}
+
+/* TESTIMONIALS */
+.testi{position:relative;background:var(--navy);padding:96px 0 120px;overflow:hidden;color:#fff}
+.testi .head-block{position:relative;max-width:1280px}
+.testi .label{color:#fff}
+.testi .h2{color:#fff;white-space:nowrap}
+.testi .lead{max-width:551px;color:#fff;opacity:.7}
+.ctrl{position:absolute;right:0;top:152px;display:flex;gap:16px}
+.ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--mint-200);background:none;color:#fff;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
+.ctrl button:disabled{opacity:.6;cursor:default}
+.ctrl svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.25;stroke-linecap:round}
+.ctrl .next svg{transform:rotate(180deg)}
+.car{position:relative;margin-top:56px;height:300px}
+.car::before,.car::after{content:"";position:absolute;top:-15px;bottom:-15px;width:28%;z-index:2;pointer-events:none}
+.car::before{left:0;background:linear-gradient(90deg,#00263A,rgba(0,38,58,0))}
+.car::after{right:0;background:linear-gradient(270deg,#00263A,rgba(0,38,58,0))}
+.track{display:flex;gap:24px;position:absolute;left:0;top:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.t{flex:none;width:584px;height:300px;display:flex;gap:24px;padding:20px;border-radius:14px;background:var(--mint-50);color:var(--navy)}
+.t .ph{flex:none;position:relative;width:200px;height:260px;border-radius:10px;overflow:hidden;background:var(--beige-200)}
+.t .ph img.c{position:absolute;top:0;height:100%}
+.t .body{position:relative;flex:1 0 0;min-width:0}
+.t blockquote{position:absolute;left:0;right:0;top:40px;font:400 20px/28px var(--head)}
+.t blockquote::before{content:"\201C";position:absolute;left:-5px;top:-52px;font:400 80px/100px var(--body);color:var(--teal)}
+.t .who{position:absolute;left:0;right:0;top:200px}
+.t .who b{display:block;font:500 14px/24px var(--body);color:var(--ink)}
+.t .who span{display:block;font:400 12px/20px var(--body);color:var(--muted)}
+
+/* PARTNERSHIP BAND */
+.band{padding:96px 0 48px}
+.band-in{position:relative;height:600px;overflow:hidden;border-radius:64px;background:var(--navy);color:#fff}
+.band-in .bg{position:absolute;inset:0;overflow:hidden}
+.band-in .bg img{position:absolute;height:174.01%;left:-10%;top:-20.34%;width:130.35%}
+.band-in .shade{position:absolute;left:0;top:0;width:100%;height:640px;background:linear-gradient(90deg,rgba(0,38,58,.8) 12.882%,rgba(0,38,58,0) 60.797%),linear-gradient(0deg,#00263A 3.3594%,rgba(0,38,58,0) 62.148%)}
+.band-c{position:absolute;left:0;top:59px;display:flex;flex-direction:column;align-items:flex-start;gap:40px;padding:64px 80px}
+.band-c .lab{font:600 14px/20px var(--body);letter-spacing:1px;text-transform:uppercase}
+.band-c h2{width:457px;font:400 40px/52px var(--head)}
+.band-c p{width:469px;padding-top:18px;font:400 16px/28px var(--body);color:#D9E3E6}
+
+/* FAQ */
+.faq{padding:96px 0}
+.faq .row{display:flex;gap:40px;align-items:stretch}
+.faq .row>div{flex:1 0 0;min-width:0}
+.faq .l{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.faq .l .label{padding-bottom:0}
+.faq .l h2{margin-top:16px}
+.ask{width:532px;max-width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:24px;border-radius:16px;background:var(--navy);border:1px solid #DFE6E4;color:#fff}
+.ask b{display:block;font:500 18px/21px var(--head);letter-spacing:-.26px}
+.ask span{display:block;margin-top:8px;font:400 14px/23px var(--body);opacity:.7}
+details{border-bottom:1px solid #E5F1EE}
+details:first-child{border-top:1px solid #E5F1EE}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:22px 0;font:500 18px/28px var(--head);color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;border:1px solid #DFE6E4;transition:.2s}
+summary i::before{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:500 18px/1 var(--body);color:#BCC5CA;padding-bottom:2px}
+details[open] summary i{background:var(--teal);border-color:var(--teal);transform:rotate(45deg)}
+details[open] summary i::before{color:#fff}
+details p{padding:0 48px 22px 0;font:400 16px/25.6px var(--body);letter-spacing:-.08px;color:var(--muted)}
+
+/* CONTACT */
+.contact{background:var(--mint-50);padding:120px 0}
+.contact .row{max-width:1280px;display:flex;gap:64px;align-items:flex-start}
+.contact .l{flex:1 0 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.contact .l .label{padding-bottom:12px}
+.contact .l>p{font:400 16px/28px var(--body);color:var(--muted)}
+.rows{padding-top:24px;display:flex;flex-direction:column;gap:8px}
+.rows div{display:flex;align-items:center;gap:12px;font:400 16px/28px var(--body);color:var(--ink)}
+.rows svg{width:20px;height:20px;fill:none;stroke:var(--navy);stroke-width:1.667;stroke-linecap:round;stroke-linejoin:round}
+form{width:642px;max-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form label{display:grid;gap:6px;font:400 12px/20px var(--body);color:#3F525E}
+form .full{grid-column:1/-1}
+form input,form textarea{font:400 15px/1.4 var(--body);height:52px;padding:0 16px;border:1px solid #D1EADD;border-radius:12px;background:#fff;outline:none;color:var(--ink)}
+form textarea{height:130px;padding:14px 16px;resize:vertical}
+form input:focus,form textarea:focus{border-color:var(--teal)}
+form button{justify-self:start;margin-top:4px;cursor:pointer;border:1px solid transparent;font-family:var(--head)}
+
+/* FOOTER */
+footer{background:var(--navy);color:#fff;padding:80px 0 32px}
+.foot{display:grid;grid-template-columns:365px 228px 228px 274px;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot .logo svg{--lp:#fff;--lo:#C6ECD9;--li:#21868D}
+.foot h3{max-width:366px;padding:24px 0;font:400 20px/28px var(--head)}
+.foot .hsl{font:400 14.4px/23px var(--body);letter-spacing:-.08px;color:var(--mint-200)}
+.foot h5{padding-bottom:16px;font:500 11.2px/18px var(--body);letter-spacing:1.568px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.foot ul{list-style:none;display:grid;gap:10px;font:400 14px/22px var(--body)}
+.foot a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;padding-top:24px;font:400 12px/20px var(--body)}
+.legal span,.legal a:first-child{color:var(--mint-200)}
+.legal .r{display:flex;gap:16px}
+.legal .r a:last-child{color:rgba(255,255,255,.6)}
+
+/* RESPONSIVE */
+@media (max-width:1200px){
+  :root{--px:48px}
+  .hero h1{font-size:56px;line-height:64px}
+  .strip{height:280px}.values{grid-template-columns:1fr 1fr}
+  .paths .row,.tech .row,.faq .row,.contact .row{flex-direction:column}
+  .path.l{width:auto;flex:1 0 0}
+  .tech .left,.tech h2{width:100%}.tech .right{width:100%;flex:none}
+  .foot{grid-template-columns:1fr 1fr}
+  .band-c h2,.band-c p{width:auto;max-width:469px}
+}
+@media (max-width:720px){
+  :root{--px:20px}
+  .nav-links{display:none}
+  .logo,.logo svg{width:190px;height:35px}
+  .hero{height:auto;min-height:640px}
+  .hero-text{position:relative;left:0;top:0;width:auto;padding:90px var(--px) 60px}
+  .hero h1{font-size:44px;line-height:50px}
+  .h2,.band-c h2{font-size:30px;line-height:38px}
+  .support .h2,.testi .h2{white-space:normal}
+  .strip{flex-direction:column;height:auto}.strip figure,.strip figure:first-child{width:100%;height:240px;flex:none}
+  .values{grid-template-columns:1fr}
+  .card{min-width:100%}
+  .path{height:560px}.path h3{font-size:26px}
+  .tech .right{height:auto;display:flex;flex-direction:column;gap:16px}
+  .tech .right>*{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:240px}
+  .hs{height:128px!important}
+  .ctrl{position:relative;top:auto;margin-top:24px;justify-content:flex-start}
+  .t{width:300px;height:auto;flex-direction:column}.t .ph{width:100%;height:200px}.t blockquote,.t .who{position:static;margin-top:12px}
+  .t blockquote::before{display:none}
+  .car{height:auto}.car::before,.car::after{display:none}.track{position:relative}
+  .band-in{border-radius:32px;height:auto;min-height:560px}.band-c{position:relative;top:0;padding:40px 24px}
+  form{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}.legal{flex-direction:column;gap:8px}
+}
+
+/* ===== shared additions for inner pages ===== */
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;place-items:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.5px;background:var(--navy);position:relative;transition:.2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+@media (max-width:720px){
+  .menu-btn{display:grid}
+  .nav-r>.pill{display:none}
+  header.open .nav-links{display:flex;position:absolute;left:0;right:0;top:78px;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 24px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(0,38,58,.08)}
+  header.open .nav-links a{padding:14px 0;border-bottom:1px solid #E5F1EE;font-size:16px}
+  header.open .dd{display:block}header.open .dd>a::after{display:none}
+  header.open .nav-links::after{content:none}
+}
+
+.nav-links{align-items:center}
+.nav-links a.on{color:var(--teal)}
+.dd{position:relative;display:flex;align-items:center;gap:4px}
+.dd>a::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);opacity:.6}
+.menu{position:absolute;top:100%;left:-14px;padding-top:20px;opacity:0;visibility:hidden;transform:translateY(4px);transition:.18s}
+.dd:hover .menu,.dd:focus-within .menu{opacity:1;visibility:visible;transform:none}
+.menu div{display:grid;min-width:220px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,38,58,.08)}
+.menu a{padding:9px 12px;border-radius:8px;white-space:nowrap}
+.menu a:hover{background:var(--mint-50)}
+
+@media (max-width:720px){header.open .menu{display:block;position:static;opacity:1;visibility:visible;transform:none;padding:0 0 0 16px}header.open .menu div{border:0;box-shadow:none;padding:0;background:none}header.open .menu a:first-child{display:none}header.open .dd{border-bottom:1px solid #E5F1EE}header.open .dd>a{border:0}}
+/* HOME: single Partner with us section */
+.pcard{display:grid;grid-template-columns:584px 1fr;gap:0;overflow:hidden;border-radius:24px;background:var(--mint-50);border:1px solid #DFE6E4}
+.pimg{position:relative;min-height:600px;background:var(--beige-200)}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pimg .tag{position:absolute;left:28px;top:28px;background:#fff;color:var(--teal);padding:7px 14px;border-radius:6px;font:600 14px/20px var(--body);letter-spacing:1px;text-transform:uppercase}
+.pbody{display:flex;flex-direction:column;justify-content:center;gap:32px;padding:56px 64px}
+.ptypes{display:flex;flex-wrap:wrap;gap:8px}
+.ptypes span{padding:6px 14px;border-radius:99px;background:#fff;border:1px solid #D1EADD;font:500 14px/22px var(--body);color:var(--navy)}
+.pben{list-style:none;display:grid;gap:0;border-top:1px solid #DFE6E4}
+.pben li{display:flex;flex-direction:column;gap:2px;padding:14px 0 14px 34px;border-bottom:1px solid #DFE6E4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='11' fill='%23DAECE7'/%3E%3Cpath d='M7 11.5l2.7 2.7L15.5 8' fill='none' stroke='%2321868D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 16px/22px no-repeat}
+.pben b{font:500 16px/24px var(--head);color:var(--ink)}
+.pben span{font:400 14px/22px var(--body);color:var(--muted)}
+.pcta{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.plink{display:inline-flex;align-items:center;gap:8px;font:500 15px/24px var(--head);color:var(--teal)}
+.plink svg{fill:none;stroke:currentColor}
+@media (max-width:1200px){.pcard{grid-template-columns:1fr}.pimg{min-height:420px}.pbody{padding:48px}}
+@media (max-width:720px){.pimg{min-height:300px}.pbody{padding:32px 24px}}
+</style>
+</head>
+<body>
+
+<!-- Logo (one drawing, recolored with CSS variables in header and footer) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 243 45">
+      <path d="M234.017 30.6486V23.6628L227.18 13.3079H229.162L235.306 22.4985H234.439L240.582 13.3079H242.564L235.727 23.6628V30.6486H234.017Z" fill="var(--lp)"/>
+      <path d="M217.632 31.0448C216.443 31.0448 215.361 30.8136 214.386 30.3512C213.429 29.8723 212.669 29.2034 212.107 28.3446C211.546 27.4693 211.265 26.4454 211.265 25.2729H213.123C213.123 26.1316 213.338 26.8666 213.767 27.4776C214.197 28.0721 214.758 28.5263 215.452 28.8401C216.145 29.1539 216.872 29.3108 217.632 29.3108C218.424 29.3108 219.143 29.1621 219.787 28.8649C220.447 28.5511 220.968 28.1299 221.348 27.6015C221.744 27.073 221.942 26.4619 221.942 25.7683C221.942 25.0416 221.802 24.4719 221.521 24.059C221.24 23.6296 220.877 23.2993 220.431 23.0681C220.002 22.8369 219.531 22.6552 219.019 22.5231C218.523 22.391 218.053 22.2671 217.607 22.1515C217.227 22.0359 216.798 21.9203 216.319 21.8047C215.84 21.6891 215.361 21.5405 214.882 21.3588C214.403 21.1771 213.957 20.9294 213.544 20.6156C213.148 20.3019 212.826 19.8972 212.578 19.4018C212.33 18.9063 212.206 18.2953 212.206 17.5686C212.206 16.6438 212.438 15.8346 212.9 15.1409C213.379 14.4308 214.015 13.8858 214.808 13.5059C215.617 13.1096 216.484 12.9114 217.409 12.9114C218.383 12.9114 219.283 13.1178 220.109 13.5307C220.951 13.9436 221.62 14.5134 222.115 15.24C222.627 15.9502 222.883 16.7511 222.883 17.6429H221.025C221.025 17.0649 220.86 16.553 220.53 16.1071C220.216 15.6446 219.795 15.2813 219.267 15.0171C218.738 14.7363 218.16 14.5959 217.533 14.5959C216.922 14.5959 216.343 14.7033 215.798 14.918C215.27 15.1162 214.849 15.4217 214.535 15.8346C214.221 16.2309 214.064 16.7264 214.064 17.3209C214.064 17.9485 214.213 18.4439 214.51 18.8072C214.824 19.1706 215.212 19.4513 215.675 19.6495C216.154 19.8477 216.649 19.9963 217.161 20.0954C217.689 20.1945 218.16 20.3019 218.573 20.4175C218.87 20.5 219.234 20.6074 219.663 20.7395C220.109 20.8551 220.571 21.0203 221.05 21.2349C221.529 21.4331 221.975 21.7139 222.388 22.0772C222.817 22.4405 223.156 22.903 223.404 23.4645C223.668 24.0095 223.8 24.6866 223.8 25.4958C223.8 26.6023 223.519 27.5767 222.958 28.419C222.413 29.2447 221.67 29.8888 220.728 30.3512C219.803 30.8136 218.771 31.0448 217.632 31.0448Z" fill="var(--lp)"/>
+      <path d="M195.071 24.6042V22.9197H201.611C202.304 22.9197 202.932 22.7463 203.493 22.3995C204.071 22.0362 204.526 21.5572 204.856 20.9627C205.186 20.3681 205.351 19.6993 205.351 18.9561C205.351 18.2129 205.186 17.5441 204.856 16.9495C204.526 16.3385 204.071 15.8596 203.493 15.5127C202.932 15.1494 202.304 14.9677 201.611 14.9677H195.071V13.308H201.611C202.668 13.2915 203.617 13.5392 204.46 14.0512C205.302 14.5466 205.971 15.2237 206.466 16.0825C206.962 16.9248 207.209 17.8826 207.209 18.9561C207.209 20.0131 206.962 20.9709 206.466 21.8297C205.971 22.672 205.302 23.3491 204.46 23.8611C203.617 24.3565 202.668 24.6042 201.611 24.6042H195.071ZM194.229 30.6487V13.308H196.037V30.6487H194.229Z" fill="var(--lp)"/>
+      <path d="M186.115 30.6486V13.3079H187.923V30.6486H186.115Z" fill="var(--lp)"/>
+      <path d="M168.9 23.861V22.1764H175.44C176.134 22.1764 176.761 22.0195 177.323 21.7058C177.901 21.392 178.355 20.9626 178.685 20.4176C179.016 19.8561 179.181 19.245 179.181 18.5844C179.181 17.9073 179.016 17.2963 178.685 16.7513C178.355 16.2063 177.901 15.7769 177.323 15.4631C176.761 15.1328 176.134 14.9676 175.44 14.9676H168.9V13.3079H175.44C176.497 13.3079 177.447 13.5391 178.289 14.0015C179.131 14.4639 179.8 15.0998 180.296 15.909C180.791 16.7017 181.039 17.5935 181.039 18.5844C181.039 19.5588 180.791 20.4506 180.296 21.2598C179.8 22.0526 179.131 22.6884 178.289 23.1673C177.447 23.6297 176.497 23.861 175.44 23.861H168.9ZM168.058 30.6486V13.3079H169.866V30.6486H168.058ZM179.255 30.6486L172.889 22.9444H175.093L181.46 30.6486H179.255Z" fill="var(--lp)"/>
+      <path d="M155.288 30.6486V13.3079H157.096V30.6486H155.288ZM148.872 14.9676V13.3079H163.487V14.9676H148.872Z" fill="var(--lp)"/>
+      <path d="M138.357 31.0448C137.086 31.0448 135.897 30.8136 134.79 30.3512C133.7 29.8888 132.742 29.2447 131.916 28.419C131.091 27.5932 130.447 26.6353 129.984 25.5454C129.522 24.4389 129.291 23.2498 129.291 21.9781C129.291 20.7065 129.522 19.5257 129.984 18.4357C130.447 17.3292 131.091 16.363 131.916 15.5373C132.742 14.7115 133.7 14.0675 134.79 13.605C135.897 13.1426 137.086 12.9114 138.357 12.9114C139.629 12.9114 140.81 13.1426 141.9 13.605C143.006 14.0675 143.972 14.7115 144.798 15.5373C145.624 16.363 146.268 17.3292 146.73 18.4357C147.193 19.5257 147.424 20.7065 147.424 21.9781C147.424 23.2498 147.193 24.4389 146.73 25.5454C146.268 26.6353 145.624 27.5932 144.798 28.419C143.972 29.2447 143.006 29.8888 141.9 30.3512C140.81 30.8136 139.629 31.0448 138.357 31.0448Z" fill="var(--lo)"/>
+      <path d="M119.649 30.6486V13.3079H121.458V30.6486H119.649ZM113.233 14.9676V13.3079H127.849V14.9676H113.233Z" fill="var(--lp)"/>
+      <path d="M103.684 31.0448C102.495 31.0448 101.414 30.8136 100.439 30.3512C99.4813 29.8723 98.7216 29.2034 98.1601 28.3446C97.5986 27.4693 97.3179 26.4454 97.3179 25.2729H99.1758C99.1758 26.1316 99.3905 26.8666 99.8199 27.4776C100.249 28.0721 100.811 28.5263 101.504 28.8401C102.198 29.1539 102.925 29.3108 103.684 29.3108C104.477 29.3108 105.196 29.1621 105.84 28.8649C106.5 28.5511 107.02 28.1299 107.4 27.6015C107.797 27.073 107.995 26.4619 107.995 25.7683C107.995 25.0416 107.854 24.4719 107.574 24.059C107.293 23.6296 106.93 23.2993 106.484 23.0681C106.054 22.8369 105.584 22.6552 105.072 22.5231C104.576 22.391 104.106 22.2671 103.66 22.1515C103.28 22.0359 102.85 21.9203 102.371 21.8047C101.893 21.6891 101.414 21.5405 100.935 21.3588C100.456 21.1771 100.01 20.9294 99.5969 20.6156C99.2006 20.3019 98.8785 19.8972 98.6308 19.4018C98.3831 18.9063 98.2592 18.2953 98.2592 17.5686C98.2592 16.6438 98.4904 15.8346 98.9529 15.1409C99.4318 14.4308 100.068 13.8858 100.86 13.5059C101.67 13.1096 102.537 12.9114 103.461 12.9114C104.436 12.9114 105.336 13.1178 106.162 13.5307C107.004 13.9436 107.673 14.5134 108.168 15.24C108.68 15.9502 108.936 16.7511 108.936 17.6429H107.078C107.078 17.0649 106.913 16.553 106.583 16.1071C106.269 15.6446 105.848 15.2813 105.319 15.0171C104.791 14.7363 104.213 14.5959 103.585 14.5959C102.974 14.5959 102.396 14.7033 101.851 14.918C101.323 15.1162 100.902 15.4217 100.588 15.8346C100.274 16.2309 100.117 16.7264 100.117 17.3209C100.117 17.9485 100.266 18.4439 100.563 18.8072C100.877 19.1706 101.265 19.4513 101.727 19.6495C102.206 19.8477 102.702 19.9963 103.214 20.0954C103.742 20.1945 104.213 20.3019 104.626 20.4175C104.923 20.5 105.286 20.6074 105.716 20.7395C106.162 20.8551 106.624 21.0203 107.103 21.2349C107.582 21.4331 108.028 21.7139 108.441 22.0772C108.87 22.4405 109.209 22.903 109.456 23.4645C109.721 24.0095 109.853 24.6866 109.853 25.4958C109.853 26.6023 109.572 27.5767 109.01 28.419C108.465 29.2447 107.722 29.8888 106.781 30.3512C105.856 30.8136 104.824 31.0448 103.684 31.0448Z" fill="var(--lp)"/>
+      <path d="M90.4185 30.6486V13.3079H92.2268V30.6486H90.4185Z" fill="var(--lp)"/>
+      <path d="M82.2963 30.6486V13.3079H84.1047V30.6486H82.2963ZM69.2412 30.6486V13.3079H71.0496V30.6486H69.2412ZM70.356 22.4489V20.8635H83.1881V22.4489H70.356Z" fill="var(--lp)"/>
+      <rect width="5.54273" height="26.5087" rx="2.77137" transform="matrix(0.978636 0.205599 -0.327814 0.944742 25.0156 12.6464)" fill="var(--lp)"/>
+      <rect width="5.54273" height="26.5087" rx="2.77137" transform="matrix(0.978636 0.205599 -0.327814 0.944742 37.5303 5.74847)" fill="var(--lp)"/>
+      <rect width="5.54273" height="20.966" rx="2.77137" transform="matrix(0.978636 0.205599 -0.327814 0.944742 44.3652 10.116)" fill="var(--lp)"/>
+      <rect width="5.54273" height="20.966" rx="2.77137" transform="matrix(0.978636 0.205599 -0.327814 0.944742 16.2852 13.7432)" fill="var(--lp)"/>
+      <rect width="6.2657" height="6.2657" rx="3.13285" transform="matrix(0.978636 0.205599 -0.327814 0.944742 49.6987 18.8088)" fill="var(--lo)"/>
+      <rect width="6.2657" height="6.2657" rx="3.13285" transform="matrix(0.978636 0.205599 -0.327814 0.944742 5.34619 19.0173)" fill="var(--lo)"/>
+      <path d="M32.6825 16.4585C34.504 16.1709 36.2149 16.9179 37.0286 18.3562C37.9167 19.9258 37.5422 21.9689 36.1045 23.3988L33.4651 26.0235C32.2184 27.2634 30.599 28.1085 28.8781 28.4174L27.0482 28.7459C25.079 29.0994 23.2087 28.3094 22.3276 26.7521C21.4889 25.2696 21.7049 23.3687 22.881 21.8819L24.1588 20.2666C25.576 18.475 27.6752 17.2491 29.9377 16.8919L32.6825 16.4585Z" fill="var(--lp)"/>
+      <rect width="4.26636" height="16.515" rx="2.13318" transform="matrix(0.978636 0.205599 -0.327814 0.944742 33.4941 4.52722)" fill="var(--li)"/>
+      <rect width="4.26636" height="15.8268" rx="2.13318" transform="matrix(0.978636 0.205599 -0.327814 0.944742 26.7373 23.9997)" fill="var(--li)"/>
+      <rect x="134.686" y="18.1849" width="7.3" height="7.3" rx="3.65" fill="var(--li)"/>
+    </symbol>
+    <symbol id="i-ur" viewBox="0 0 14 14"><path d="M3.5 10.5L10.5 3.5M10.5 9.1875V3.5H4.8125" fill="none" stroke="currentColor" stroke-width="1.575" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-r" viewBox="0 0 16 16"><path d="M3 8H13M9 12L13 8L9 4" fill="none" stroke="currentColor" stroke-width="1.575" stroke-linecap="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M3 10H21V6C21 5.47 20.79 4.96 20.41 4.59C20.04 4.21 19.53 4 19 4H5C4.47 4 3.96 4.21 3.59 4.59C3.21 4.96 3 5.47 3 6V20C3 20.53 3.21 21.04 3.59 21.41C3.96 21.79 4.47 22 5 22H12M8 2V6M16 2V6M21.29 14.7C20.95 14.36 20.52 14.13 20.04 14.04C19.57 13.95 19.08 13.99 18.64 14.18C18.34 14.3 18.07 14.48 17.84 14.71L17.5 15.05L17.15 14.71C16.81 14.37 16.38 14.14 15.91 14.04C15.43 13.95 14.94 14 14.5 14.18C14.2 14.3 13.94 14.48 13.71 14.71C12.76 15.65 12.71 17.24 13.91 18.45L17.5 22L21.1 18.45C22.3 17.24 22.24 15.65 21.29 14.71V14.7Z"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17H21C21.6 17 22 16.6 22 16V13C22 12.1 21.3 11.3 20.5 11.1C18.7 10.6 16 10 16 10C16 10 14.7 8.6 13.8 7.7C13.3 7.3 12.7 7 12 7H5C4.4 7 3.9 7.4 3.6 7.9L2.2 10.8C2.07 11.19 2 11.59 2 12V16C2 16.6 2.4 17 3 17H5M19 17C19 18.1 18.1 19 17 19C15.9 19 15 18.1 15 17M19 17C19 15.9 18.1 15 17 15C15.9 15 15 15.9 15 17M5 17C5 18.1 5.9 19 7 19C8.1 19 9 18.1 9 17M5 17C5 15.9 5.9 15 7 15C8.1 15 9 15.9 9 17M9 17H15"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21V19C16 17.94 15.58 16.92 14.83 16.17C14.08 15.42 13.06 15 12 15H6C4.94 15 3.92 15.42 3.17 16.17C2.42 16.92 2 17.94 2 19V21M22 21V19C22 18.11 21.7 17.25 21.16 16.55C20.62 15.85 19.86 15.35 19 15.13M16 3.13C16.86 3.35 17.62 3.85 18.17 4.55C18.71 5.25 19.01 6.12 19.01 7C19.01 7.89 18.71 8.76 18.17 9.46C17.62 10.16 16.86 10.66 16 10.88M13 7C13 9.21 11.21 11 9 11C6.79 11 5 9.21 5 7C5 4.79 6.79 3 9 3C11.21 3 13 4.79 13 7Z"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21V13C15 12.73 14.89 12.48 14.71 12.29C14.52 12.11 14.27 12 14 12H10C9.73 12 9.48 12.11 9.29 12.29C9.11 12.48 9 12.73 9 13V21M3 10C3 9.71 3.06 9.42 3.19 9.16C3.31 8.89 3.49 8.66 3.71 8.47L10.71 2.47C11.07 2.17 11.53 2 12 2C12.47 2 12.93 2.17 13.29 2.47L20.29 8.47C20.51 8.66 20.69 8.89 20.81 9.16C20.94 9.42 21 9.71 21 10V19C21 19.53 20.79 20.04 20.41 20.41C20.04 20.79 19.53 21 19 21H5C4.47 21 3.96 20.79 3.59 20.41C3.21 20.04 3 19.53 3 19V10Z"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M15.8 9.2C15.33 8.74 14.7 8.49 14.05 8.49C13.4 8.49 12.77 8.74 12.3 9.2L12 9.6L11.65 9.3C11.42 9.05 11.14 8.85 10.83 8.72C10.52 8.59 10.19 8.52 9.85 8.52C9.51 8.53 9.18 8.6 8.87 8.74C8.56 8.88 8.29 9.08 8.06 9.33C7.84 9.59 7.67 9.88 7.57 10.21C7.46 10.53 7.43 10.87 7.47 11.2C7.5 11.54 7.61 11.86 7.78 12.16C7.95 12.45 8.18 12.7 8.45 12.9L12.05 16.4L15.65 12.9C16.85 11.7 16.75 10.2 15.85 9.2M7.9 20C9.81 20.98 12 21.24 14.09 20.75C16.18 20.25 18.02 19.03 19.28 17.29C20.55 15.56 21.15 13.43 20.98 11.29C20.81 9.15 19.89 7.15 18.37 5.63C16.86 4.11 14.85 3.19 12.71 3.02C10.57 2.85 8.44 3.46 6.71 4.72C4.97 5.98 3.75 7.82 3.25 9.91C2.76 12 3.02 14.19 4 16.1L2 22L7.9 20Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 20 20"><path d="M18.33 5.83L10.86 10.58C10.6 10.74 10.3 10.83 10 10.83C9.7 10.83 9.4 10.74 9.14 10.58L1.67 5.83M3.33 3.33H16.67C17.59 3.33 18.33 4.08 18.33 5V15C18.33 15.92 17.59 16.67 16.67 16.67H3.33C2.41 16.67 1.67 15.92 1.67 15V5C1.67 4.08 2.41 3.33 3.33 3.33Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 20 20"><path d="M16.67 8.33C16.67 12.49 12.05 16.83 10.5 18.17C10.36 18.27 10.18 18.33 10 18.33C9.82 18.33 9.64 18.27 9.5 18.17C7.95 16.83 3.33 12.49 3.33 8.33C3.33 6.57 4.04 4.87 5.29 3.62C6.54 2.37 8.23 1.67 10 1.67C11.77 1.67 13.46 2.37 14.71 3.62C15.96 4.87 16.67 6.57 16.67 8.33ZM12.5 8.33C12.5 9.71 11.38 10.83 10 10.83C8.62 10.83 7.5 9.71 7.5 8.33C7.5 6.95 8.62 5.83 10 5.83C11.38 5.83 12.5 6.95 12.5 8.33Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="Histotripsy Enterprises home"><svg><use href="#logo"/></svg></a>
+    <div class="nav-r">
+      <nav class="nav-links">
+        <div class="dd"><a href="about.html">About</a><div class="menu"><div><a href="about.html">About us</a><a href="deployment-timeline.html">Deployment Timeline</a></div></div></div><a href="technology-science.html">Technology &amp; Science</a><a href="hope-centers.html">Hope Centers</a><div class="dd"><a href="partners.html">Partners</a><div class="menu"><div><a href="partners.html">Partner with us</a><a href="partnership-models.html">Partnership Models</a></div></div></div><div class="dd"><a href="blog.html">Resources</a><div class="menu"><div><a href="blog.html">Blog</a><a href="research-news.html">Research &amp; News</a><a href="knowledge-base.html">Knowledge Base</a><a href="financing.html">Financing</a></div></div></div><a href="contact.html">Contact</a>
+      </nav>
+      <a href="partners.html" class="pill pill-teal">Become a partner <span class="dot"><svg width="14" height="14"><use href="#i-ur"/></svg></span></a>
+      <button class="menu-btn" aria-label="Open menu" onclick="this.closest('header').classList.toggle('open')"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"><img data-srcs="assets/hero-image.jpg|assets/hero-image.png" alt=""></div>
+  <div class="hero-shade-1"></div>
+  <div class="hero-shade-2"></div>
+  <div class="hero-text">
+    <h1>Welcome to Histotripsy Enterprises</h1>
+    <p>Histotripsy Enterprises is actively advancing the deployment of its Hope Centers, dedicated to providing patients access to cutting-edge histotripsy treatment for liver tumors.</p>
+    <div class="hero-cta">
+      <a href="#paths" class="pill pill-white">Partner with us <span class="dot"><svg width="14" height="14"><use href="#i-ur"/></svg></span></a>
+      <a href="hope-centers.html#finder" class="pill pill-outline">Find a Hope Center</a>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+  <div class="wrap">
+    <div class="head-block">
+      <span class="label">Vision</span>
+      <h2 class="h2">Histotripsy Enterprises: transforming the future of cancer care through precision, compassion, and access.</h2>
+      <div class="lead">
+        <p>We believe every patient deserves advanced treatment that heals without harm.</p>
+        <p>Our vision is to redefine oncologic care through the safe, precise, and accessible application of histotripsy, the world's first non-invasive, non-thermal focused ultrasound technology for tissue ablation in the US.</p>
+      </div>
+    </div>
+    <div class="strip">
+      <figure><img class="fill" alt="Care team" data-srcs="assets/vision-care-team.jpg|assets/vision-care-team.png|https://static.wixstatic.com/media/a6aa38_8a03399e53174a4cb7b9bbf3b783c223~mv2.jpg/v1/fill/w_1000,h_700,q_85/team.jpg"></figure>
+      <figure>
+        <img class="fill" alt="Treatment suite" data-srcs="assets/vision-treatment-suite.jpg|assets/vision-treatment-suite.png|https://static.wixstatic.com/media/a6aa38_c07ad326b7bc413eb14188b08b22a0e8~mv2.jpg/v1/fill/w_800,h_700,q_85/suite.jpg">
+        <div class="over"><img alt="" data-srcs="assets/vision-radiologist.jpg|assets/vision-radiologist.png"></div>
+      </figure>
+      <figure><img class="fill" alt="Hope Center lounge" data-srcs="assets/vision-lounge.jpg|assets/vision-lounge.png|https://static.wixstatic.com/media/a6aa38_70dca76033a94732859f6e32f38e9928~mv2.jpg/v1/fill/w_1000,h_700,q_85/lounge.jpg"></figure>
+      <figure><img class="fill" alt="Holding hands" data-srcs="assets/vision-holding-hands.jpg|assets/vision-holding-hands.png|https://images.unsplash.com/photo-1580869318757-a6c605b061ed?w=800&q=80&fit=crop"></figure>
+    </div>
+    <div class="values">
+      <article><h4><span>01.</span><b>Cutting-Edge Treatment</b></h4><p>At Histotripsy, we offer state-of-the-art histotripsy treatment with the promise of same day results, ensuring the highest accuracy and precision in targeting liver tumors.</p></article>
+      <article><h4><span>02.</span><b>Expertise and Precision</b></h4><p>Our team of experts ensures the highest level of accuracy and precision in histotripsy treatment, providing patients with the confidence they need in their care.</p></article>
+      <article><h4><span>03.</span><b>Comprehensive Care</b></h4><p>Patients at Histotripsy Enterprises receive excellent comprehensive care and support, including assistance with travel certificates for their treatment visits.</p></article>
+      <article><h4><span>04.</span><b>Accessible Treatment</b></h4><p>Experience convenient and efficient access for histotripsy treatment, ensuring a seamless and comfortable experience for our patients.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT SUPPORT -->
+<section class="support" id="hope-centers">
+  <div class="wrap inner">
+    <div class="head-block">
+      <span class="label">Our Hope Centers</span>
+      <h2 class="h2">Comprehensive Patient Support</h2>
+      <p class="lead">To ensure a seamless experience, every Hope Center will offer A-to-Z concierge-style services, including:</p>
+    </div>
+    <div class="cards">
+      <div class="card"><svg><use href="#i-cal"/></svg><p>Personalized appointment scheduling and professional care coordination</p></div>
+      <div class="card"><svg><use href="#i-car"/></svg><p>Transportation assistance for patients and caregivers</p></div>
+      <div class="card"><svg><use href="#i-users"/></svg><p>Dedicated patient advocates to guide patients through each stage of treatment</p></div>
+      <div class="card"><svg><use href="#i-house"/></svg><p>Comfortable recovery and family waiting spaces designed for warmth and dignity</p></div>
+      <div class="card"><svg><use href="#i-msg"/></svg><p>Ongoing communication with your referring physician and care team</p></div>
+      <div class="card card-dark">
+        <p>Our network of Hope Centers will serve as welcoming, patient-centered environments.</p>
+        <a href="#paths" class="pill pill-mint">Explore Centers <span class="dot"><svg width="16" height="16"><use href="#i-r"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TWO PATHS -->
+<section class="paths" id="paths">
+  <div class="wrap">
+    <div class="pcard">
+      <div class="pimg">
+        <img alt="Physician talking with a colleague" data-srcs="assets/path-partner.jpg|assets/path-partner.png|https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1400&q=80&fit=crop">
+        <span class="tag">For hospitals &amp; ASCs</span>
+      </div>
+      <div class="pbody">
+        <div class="head-block">
+          <span class="label">Partner with us</span>
+          <h2 class="h2">Bring histotripsy to your facility</h2>
+          <p class="lead">We help healthcare organizations access the Edison Histotripsy System through flexible, low-risk partnership models.</p>
+        </div>
+        <div class="ptypes">
+          <span>Hospitals</span><span>Ambulatory surgery centers</span><span>Medical practices</span><span>Physician groups</span>
+        </div>
+        <ul class="pben">
+          <li><b>No large upfront investment</b><span>Options with no upfront cost for the equipment.</span></li>
+          <li><b>Equipment and maintenance handled</b><span>We provide the system and take care of it.</span></li>
+          <li><b>Support for your team</b><span>Marketing, patient coordination, engineering and software support.</span></li>
+        </ul>
+        <div class="pcta">
+          <a href="partners.html" class="pill pill-teal">Become a partner <span class="dot"><svg width="14" height="14"><use href="#i-ur"/></svg></span></a>
+          <a href="partnership-models.html" class="plink">See partnership models <svg width="16" height="16"><use href="#i-r"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="tech" id="technology">
+  <div class="wrap">
+    <div class="row">
+      <div class="left">
+        <div class="head-block">
+          <span class="label">Precision. Power. Healing.</span>
+          <h2 class="h2">The Edison<br>Histotripsy Platform</h2>
+          <p class="lead">Built on decades of research pioneered at the University of Michigan and commercialized by HistoSonics, histotripsy represents a fundamental leap forward in how solid tumors can be treated, without incisions, heat, or radiation.</p>
+        </div>
+        <div class="tlist">
+          <div><b>Real-time imaging and monitoring</b><span>Treatment visualization and endpoint validation</span></div>
+          <div><b>Non-invasive delivery</b><span>No needles, catheters, or incisions required</span></div>
+          <div><b>Precision beam control</b><span>Treatment zone confined to the targeted volume</span></div>
+          <div><b>Automated feedback</b><span>Acoustic signatures confirm completion of ablation</span></div>
+        </div>
+        <a href="https://histosonics.com/" target="_blank" rel="noopener" class="pill pill-teal">Learn More <span class="dot"><svg width="14" height="14"><use href="#i-ur"/></svg></span></a>
+      </div>
+      <div class="right">
+        <div class="fig" style="left:0;top:0;width:336px;height:462px">
+          <img class="fill" style="height:480px" alt="Edison Histotripsy System" data-srcs="assets/edison-system.jpg|assets/edison-system.png|https://static.wixstatic.com/media/a6aa38_aa92d9a7f56b4fc685eb89aead880de4~mv2.jpg/v1/fill/w_900,h_1200,q_85/edison.jpg">
+        </div>
+        <div class="fig" style="left:360px;top:0;width:327px;height:219px">
+          <img class="fill" style="height:250px" alt="Edison console" data-srcs="assets/edison-console.jpg|assets/edison-console.png|https://static.wixstatic.com/media/a6aa38_a68329e2a06d416fa2e416c7dae77f8c~mv2.jpg/v1/fill/w_800,h_600,q_85/edison2.jpg">
+          <div class="prod" style="left:-7px;top:0;width:397px;height:221px"><img alt="" data-srcs="assets/edison-product-1.jpg|assets/edison-product-1.png"></div>
+        </div>
+        <div class="fig" style="left:360px;top:243px;width:327px;height:219px">
+          <img class="fill" style="height:250px" alt="Edison console" data-srcs="assets/edison-console.jpg|assets/edison-console.png|https://static.wixstatic.com/media/a6aa38_a68329e2a06d416fa2e416c7dae77f8c~mv2.jpg/v1/fill/w_800,h_600,q_85/edison2.jpg">
+          <div class="prod" style="left:0;top:-1px;width:365px;height:222px"><img alt="" data-srcs="assets/edison-product-2.jpg|assets/edison-product-2.png"></div>
+        </div>
+        <a class="hs" href="https://histosonics.com/" target="_blank" rel="noopener">
+          <div class="tex"><img alt="" data-srcs="assets/histosonics-texture.png|assets/histosonics-texture.jpg"></div>
+          <small>HistoSonics</small>
+          <h4>The Edison System, developed by HistoSonics</h4>
+          <em>Visit histosonics.com ↗</em>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (sample copy from the Figma, needs client approval) -->
+<section class="testi">
+  <div class="wrap">
+    <div class="head-block">
+      <span class="label">Testimonials</span>
+      <h2 class="h2">Voices from our community</h2>
+      <p class="lead">Behind every Hope Center are people: patients, families and the care teams who support them. Here is what they share about their experience with Histotripsy Enterprises.</p>
+      <div class="ctrl">
+        <button class="prev" aria-label="Previous testimonial"><svg viewBox="0 0 20 20"><path d="M16.25 10L3.75 10M8.75 5L3.75 10L8.75 15"/></svg></button>
+        <button class="next" aria-label="Next testimonial"><svg viewBox="0 0 20 20"><path d="M16.25 10L3.75 10M8.75 5L3.75 10L8.75 15"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="car">
+    <div class="track">
+      <article class="t">
+        <div class="ph"><img class="c" style="left:0;width:100%;object-fit:cover" alt="" data-srcs="assets/patient-1.jpg|assets/patient-1.png"></div>
+        <div class="body">
+          <blockquote>What stands out is the communication. I get clear updates on my patients at every step, which makes referring them to a Hope Center easy.</blockquote>
+          <div class="who"><b>Dr. Daniel Reinders</b><span>Referring Physician</span></div>
+        </div>
+      </article>
+      <article class="t">
+        <div class="ph"><img class="c" style="left:-90.42%;width:231.11%" alt="" data-srcs="assets/patient-2.jpg|assets/patient-2.png"></div>
+        <div class="body">
+          <blockquote>From the first call, someone was there to guide us. They helped with scheduling, travel and every question we had. We never felt alone in the process.</blockquote>
+          <div class="who"><b>Maria G. Wells</b><span>Liver cancer patient</span></div>
+        </div>
+      </article>
+      <article class="t">
+        <div class="ph"><img class="c" style="left:-27.25%;width:194.98%" alt="" data-srcs="assets/patient-3.jpg|assets/patient-3.png"></div>
+        <div class="body">
+          <blockquote>Histotripsy Enterprises made the path to offering this technology simple. Their team helped and supported us from the first conversation through planning.</blockquote>
+          <div class="who"><b>Johan Sherman</b><span>Liver cancer son</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIP / PAYMENT MODELS -->
+<section class="band" id="payment-models">
+  <div class="wrap">
+    <div class="band-in">
+      <div class="bg"><img alt="" data-srcs="assets/partnership-bg.jpg|assets/partnership-bg.png"></div>
+      <div class="shade"></div>
+      <div class="band-c">
+        <span class="lab">healthcare organizations</span>
+        <div>
+          <h2>Partnership models for healthcare organizations</h2>
+          <p>Learn about the ways your hospital or surgical center can bring the Edison Histotripsy System to your patients. This page is for healthcare organizations, not for patients.</p>
+        </div>
+        <a href="partnership-models.html" class="pill pill-mint">Explore Partnership Models <span class="dot"><svg width="16" height="16"><use href="#i-r"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="row">
+      <div class="l">
+        <div>
+          <span class="label">FAQ</span>
+          <h2 class="h2">Questions we get often.</h2>
+        </div>
+        <div class="ask">
+          <div><b>Still have a question?</b><span>Our team is ready to help hospitals, physicians and patients.</span></div>
+          <a href="#contact" class="pill pill-mint">Contact Us <span class="dot"><svg width="16" height="16"><use href="#i-r"/></svg></span></a>
+        </div>
+      </div>
+      <div>
+        <details name="faq" open><summary>What is histotripsy?<i></i></summary><p>Histotripsy is a novel therapeutic ultrasound technique that uses focused acoustic energy to mechanically destroy targeted tissue through controlled cavitation, without incisions, heat or radiation.</p></details>
+        <details name="faq"><summary>What is the relationship with HistoSonics?<i></i></summary><p>HistoSonics developed and manufactures the Edison Histotripsy System. Histotripsy Enterprises helps hospitals and surgical centers access the Edison system and builds the Hope Centers network that offers it to patients.</p></details>
+        <details name="faq"><summary>How can my hospital or medical group offer histotripsy?<i></i></summary><p>We partner with hospitals, ambulatory surgical centers and healthcare organizations to help them acquire an Edison system. Visit our <a href="partners.html" style="color:var(--teal);text-decoration:underline">Partner With Us</a> page or contact our team to start the conversation.</p></details>
+        <details name="faq"><summary>What is a Hope Center?<i></i></summary><p>A Hope Center is more than a treatment site. It combines state-of-the-art histotripsy systems with a warm, home-like atmosphere and concierge-style patient support, from consultation to recovery.</p></details>
+        <details name="faq"><summary>When will Hope Centers open?<i></i></summary><p>Hope Centers are being rolled out in phases through 2028. See our <a href="deployment-timeline.html" style="color:var(--teal);text-decoration:underline">Deployment Timeline</a> for the current status of each phase.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="row">
+      <div class="l">
+        <span class="label">Contact</span>
+        <h2 class="h2">Get in touch</h2>
+        <p>For any questions or concerns please fill out our contact form. We’ll be in touch as soon as possible.</p>
+        <div class="rows">
+          <div><svg viewBox="0 0 20 20"><use href="#i-mail"/></svg>contact@histotripsyenterprises.com</div>
+          <div><svg viewBox="0 0 20 20"><use href="#i-pin"/></svg>Chicago, IL</div>
+        </div>
+      </div>
+      <form onsubmit="return false">
+        <label>First name<input name="first"></label>
+        <label>Last name<input name="last"></label>
+        <label>Email<input type="email" name="email"></label>
+        <label>Phone<input type="tel" name="phone"></label>
+        <label class="full">Message<textarea name="message"></textarea></label>
+        <button class="pill pill-teal" type="submit">Submit <span class="dot"><svg width="14" height="14"><use href="#i-ur"/></svg></span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="logo" aria-label="Histotripsy Enterprises home"><svg><use href="#logo"/></svg></a>
+        <h3>We are driven by one unifying purpose: to turn breakthrough technology into a living promise of hope.</h3>
+        <a class="hsl" href="https://histosonics.com/" target="_blank" rel="noopener">Visit HistoSonics ↗</a>
+      </div>
+      <div><h5>Histotripsy</h5><ul><li><a href="about.html">About</a></li><li><a href="deployment-timeline.html">Deployment Timeline</a></li><li><a href="technology-science.html">Technology &amp; Science</a></li><li><a href="hope-centers.html">Hope Centers</a></li></ul></div>
+      <div><h5>Partners</h5><ul><li><a href="partners.html">Partner With Us</a></li><li><a href="partnership-models.html">Partnership Models</a></li></ul></div>
+      <div><h5>Resources</h5><ul><li><a href="blog.html">Blog</a></li><li><a href="research-news.html">Research &amp; News</a></li><li><a href="knowledge-base.html">Knowledge Base</a></li><li><a href="financing.html">Financing</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="mailto:contact@histotripsyenterprises.com">contact@histotripsyenterprises.com</a></li><li>Chicago, IL</li></ul></div>
+    </div>
+    <div class="legal">
+      <span>2025 Histotripsy. All rights reserved</span>
+      <div class="r"><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Images: try each source in order (assets folder first, then the original web image if there is one) */
+document.querySelectorAll('img[data-srcs]').forEach(function(img){
+  var list = img.dataset.srcs.split('|'), i = 0;
+  img.addEventListener('error', function(){ i++; if (i < list.length) img.src = list[i]; else img.style.visibility = 'hidden'; });
+  img.src = list[0];
+});
+
+/* Testimonial carousel: active card centered, neighbours peek on each side */
+(function(){
+  var car = document.querySelector('.car'), track = car.querySelector('.track');
+  var cards = [].slice.call(track.children), prev = document.querySelector('.ctrl .prev'), next = document.querySelector('.ctrl .next');
+  var i = 1;
+  function go(n){
+    i = Math.max(0, Math.min(cards.length - 1, n));
+    var c = cards[i], small = window.innerWidth <= 720;
+    track.style.transform = small ? 'translateX(' + (-c.offsetLeft) + 'px)' : 'translateX(' + (car.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2)) + 'px)';
+    prev.disabled = i === 0; next.disabled = i === cards.length - 1;
+  }
+  prev.onclick = function(){ go(i - 1); }; next.onclick = function(){ go(i + 1); };
+  window.addEventListener('resize', function(){ go(i); });
+  go(i);
+})();
+</script>
+</body>
+</html>
