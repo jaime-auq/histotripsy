@@ -1,0 +1,103 @@
+---
+// The Edison Histotripsy Platform (Figma 21:234).
+import Button from '../ui/Button.astro';
+import { HISTOSONICS_URL } from '../../data/navigation';
+
+const features = [
+  { title: 'Real-time imaging and monitoring', text: 'Treatment visualization and endpoint validation' },
+  { title: 'Non-invasive delivery', text: 'No needles, catheters, or incisions required' },
+  { title: 'Precision beam control', text: 'Treatment zone confined to the targeted volume' },
+  { title: 'Automated feedback', text: 'Acoustic signatures confirm completion of ablation' },
+];
+---
+
+<section class="pt-12 pb-16 lg:pt-16 lg:pb-section" aria-labelledby="edison-title">
+  <div class="container-site flex flex-col gap-12 lg:flex-row lg:gap-8">
+    <div class="flex flex-col lg:w-[481px] lg:shrink-0" data-reveal>
+      <div class="flex flex-col gap-4">
+        <p class="eyebrow pb-3 text-teal">Precision. Power. Healing.</p>
+        <!-- TODO(client): heading says "Edison Histotripsy Platform" (from Figma). CLAUDE.md says always "Edison System". Confirm. -->
+        <h2 id="edison-title" class="font-display text-h2-sm text-ink md:text-h2">
+          The Edison <br class="hidden sm:inline" />Histotripsy Platform
+        </h2>
+        <!-- Figma has "HistoSonics®"; symbol removed per content rules. -->
+        <p class="text-body tracking-[-0.08px] text-slate-500">
+          Built on decades of research pioneered at the University of Michigan and commercialized by HistoSonics,
+          histotripsy represents a fundamental leap forward in how solid tumors can be treated, without incisions,
+          heat, or radiation.
+        </p>
+      </div>
+
+      <ul class="flex flex-col gap-4 pt-7 pb-9">
+        {
+          features.map((f) => (
+            <li class="flex flex-col gap-1">
+              <p class="font-display text-button font-medium text-ink">{f.title}</p>
+              <p class="text-small text-slate-500">{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <Button href="/technology-science" label="Learn More" variant="teal" class="self-start" />
+    </div>
+
+    <div class="flex flex-1 flex-col gap-6" data-reveal>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-[336fr_327fr] sm:grid-rows-[219px_219px]">
+        <figure class="overflow-hidden rounded-md bg-black-soft sm:row-span-2">
+          <img
+            src="/images/home/edison-system.webp"
+            alt="Edison System beside a treatment table with a patient"
+            width="700"
+            height="933"
+            loading="lazy"
+            class="aspect-[336/462] size-full object-cover object-top sm:aspect-auto"
+          />
+        </figure>
+        <figure class="overflow-hidden rounded-md bg-black-soft">
+          <img
+            src="/images/home/edison-console.webp"
+            alt="Close-up of the Edison System console controls"
+            width="800"
+            height="445"
+            loading="lazy"
+            class="aspect-[327/219] size-full object-cover object-[10%_center] sm:aspect-auto"
+          />
+        </figure>
+        <figure class="overflow-hidden rounded-md bg-black-soft">
+          <img
+            src="/images/home/edison-michigan.webp"
+            alt="University of Michigan campus in autumn"
+            width="800"
+            height="487"
+            loading="lazy"
+            class="aspect-[327/219] size-full object-cover object-left sm:aspect-auto"
+          />
+        </figure>
+      </div>
+
+      <a
+        href={HISTOSONICS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative isolate flex min-h-32 flex-col gap-4 overflow-hidden rounded-md bg-mint-50 px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <img
+          src="/images/home/edison-texture.webp"
+          alt=""
+          width="1024"
+          height="512"
+          loading="lazy"
+          class="absolute top-[-93px] left-[-22px] -z-10 h-[360px] w-[720px] max-w-none object-cover opacity-[0.18] mix-blend-multiply"
+        />
+        <div>
+          <p class="eyebrow text-teal">HistoSonics</p>
+          <p class="max-w-[265px] pt-2 font-display text-h4 text-navy">The Edison System, developed by HistoSonics</p>
+        </div>
+        <p class="text-small tracking-[-0.08px] text-teal group-hover:underline sm:mr-8">
+          Visit histosonics.com <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+        </p>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+// "Mechanism of Action" step cards (Figma Technology 116:2046).
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const steps = [
+  {
+    icon: 'boxes',
+    title: 'Image-Guided Targeting',
+    points: [
+      'Real-time ultrasound imaging identifies the tumor volume and surrounding anatomy.',
+      'The treatment focus is defined with millimeter precision.',
+    ],
+  },
+  {
+    icon: 'blend',
+    title: 'Acoustic Cavitation',
+    points: [
+      'Microsecond-duration, high-pressure ultrasound pulses converge at the focal point.',
+      'Cavitation nuclei form a transient bubble cloud inside the target tissue.',
+    ],
+  },
+  {
+    icon: 'git-graph',
+    title: 'Mechanical Tissue Fractionation',
+    points: [
+      'The violent collapse of the bubble cloud induces localized mechanical stress, disrupting cellular membranes and extracellular matrix.',
+      'The targeted volume is liquefied into acellular fragments, leaving surrounding tissue intact.',
+    ],
+  },
+  {
+    icon: 'orbit',
+    title: 'Physiologic Clearance',
+    points: ['The body’s immune and lymphatic systems resorb the debris naturally, often within days.'],
+  },
+];
+---
+
+<section class="bg-mint-50 py-16 lg:py-section" aria-labelledby="mechanism-title">
+  <div class="container-site flex flex-col gap-14">
+    <SectionHeader id="mechanism-title" eyebrow="How it works" title="Mechanism of Action" data-reveal>
+      <p class="max-w-[482px]">
+        This precise, image-guided process allows physicians to visualize, control, and verify each treatment in real
+        time.
+      </p>
+    </SectionHeader>
+
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {
+        steps.map((s) => (
+          <li class="flex flex-col gap-3 rounded-xl border border-mint-250 bg-white px-6 py-5">
+            <span class="grid size-12 place-items-center rounded-pill bg-mint-50" aria-hidden="true">
+              <img src={`/images/icons/${s.icon}.svg`} alt="" width="24" height="24" />
+            </span>
+            <h3 class="font-display text-card-title text-ink">{s.title}</h3>
+            <ul class="flex list-disc flex-col gap-[19px] pl-[18px] text-caption leading-[19px] font-medium text-slate-600">
+              {s.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

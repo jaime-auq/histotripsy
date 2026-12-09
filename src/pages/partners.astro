@@ -1,0 +1,85 @@
+---
+// Partner With Us page (Figma 139:1124).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import PartnerAudience from '../components/sections/PartnerAudience.astro';
+import PartnerBenefits from '../components/sections/PartnerBenefits.astro';
+import PartnershipModelCards from '../components/sections/PartnershipModelCards.astro';
+import PartnerSteps from '../components/sections/PartnerSteps.astro';
+import CtaCardPair from '../components/sections/CtaCardPair.astro';
+import ImageBanner from '../components/sections/ImageBanner.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import Button from '../components/ui/Button.astro';
+import { CONTACT_EMAIL } from '../data/navigation';
+
+// TODO(client): "Meet the partner center already bringing histotripsy to patients" implies an
+// existing partner center. Confirm before launch.
+---
+
+<BaseLayout
+  title="Partner With Us | Histotripsy Enterprises"
+  description="We partner with hospitals, surgery centers and physician groups to bring the Edison System online through flexible, low-risk partnership models."
+>
+  <!-- Figma: "Edison Histotripsy System". Changed to "Edison System" per content rules. -->
+  <PageHero
+    eyebrow="Partner with us"
+    title="Bring histotripsy to your patients"
+    titleMaxWidth={686}
+    still={false}
+    deviceSrc="/images/partners/hero-hospital-hall.webp"
+    deviceWidth={1024}
+    deviceHeight={448}
+    deviceClass="inset-0 size-full object-cover opacity-70 lg:inset-auto lg:top-[-164px] lg:left-[56px] lg:h-[876px] lg:w-[1590px]"
+  >
+    <p class="max-w-[531px]">
+      We partner with hospitals, surgery centers, and physician groups to bring the Edison System online through
+      flexible, low-risk financial models.
+    </p>
+  </PageHero>
+  <PartnerAudience />
+  <PartnerBenefits />
+  <PartnershipModelCards />
+  <PartnerSteps />
+  <CtaCardPair
+    class="py-16 lg:py-22"
+    cards={[
+      {
+        tone: 'dark',
+        eyebrow: 'Hope centers',
+        title: 'See our Hope Centers',
+        text: 'Meet the partner center already bringing histotripsy to patients',
+        textClass: 'text-slate-425',
+        button: { label: 'Explore Hope Centers', href: '/hope-centers', variant: 'mint' },
+      },
+      {
+        tone: 'light',
+        eyebrow: 'For hospitals & ASCs',
+        title: 'Compare all the three models',
+        titleColor: 'text-navy',
+        text: 'See what each model includes and how they differ.',
+        textClass: 'text-slate-425',
+        button: { label: 'View models', href: '/partnership-models', variant: 'teal' },
+      },
+    ]}
+  />
+  <ImageBanner
+    id="partnership-cta-title"
+    title="Ready to explore a partnership?"
+    titleWidth={469}
+    centered
+    class="pt-2 pb-16 lg:pb-28"
+    image={{
+      src: '/images/partners/care-team.webp',
+      width: 1024,
+      height: 683,
+      alt: 'Smiling team of doctors and nurses standing together in a hospital',
+    }}
+    fade={{ angle: '88.96deg', from: '33.3%', to: '69.7%' }}
+  >
+    <p class="max-w-[469px] text-body leading-7 text-slate-200">
+      Send us an email and our team will get back to you to talk about your facility and the best model for you
+    </p>
+    <Button slot="actions" href={`mailto:${CONTACT_EMAIL}`} label={CONTACT_EMAIL.replace('@', '@​')} variant="white" wrap />
+  </ImageBanner>
+  <ContactSection />
+</BaseLayout>

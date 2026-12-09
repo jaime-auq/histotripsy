@@ -1,0 +1,79 @@
+---
+// Home hero (Figma 21:94).
+// TODO(client): CLAUDE.md says the hero uses a video from an external host.
+// No video URL yet, so the Figma still (Edison System render) is used.
+import Button from '../ui/Button.astro';
+import { HISTOSONICS_URL } from '../../data/navigation';
+---
+
+<section class="hero relative isolate overflow-hidden bg-navy-deep" aria-labelledby="hero-title">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    <img
+      src="/images/home/hero-edison.webp"
+      alt=""
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      class="hero-image absolute inset-0 size-full object-cover object-[70%_center] lg:inset-auto lg:top-[-26%] lg:left-[3.3%] lg:h-auto lg:w-[117%] lg:max-w-none"
+    />
+    <div class="hero-overlay-side absolute inset-y-0 left-0 w-full lg:w-[72.5%]"></div>
+    <div class="hero-overlay absolute inset-0"></div>
+  </div>
+
+  <div class="container-site flex min-h-[640px] flex-col justify-center py-20 lg:min-h-[720px] lg:justify-start lg:pt-[135px] lg:pb-0">
+    <div class="max-w-[531px]" data-reveal>
+      <h1 id="hero-title" class="max-w-[509px] pt-6 font-display text-display-sm text-white md:text-display">
+        Welcome to Histotripsy Enterprises
+      </h1>
+      <p class="pt-6 text-lead leading-7 font-medium text-slate-300">
+        Histotripsy Enterprises is actively advancing the deployment of its Hope Centers, which give patients access
+        to cutting-edge histotripsy treatment for liver tumors with the Edison System, developed by <a
+          href={HISTOSONICS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-mint-400 underline hover:text-white">HistoSonics</a
+        >
+      </p>
+      <div class="flex flex-wrap gap-3 pt-8">
+        <Button href="/partners" label="Partner with us" variant="white" />
+        <Button href="/hope-centers" label="Find a Hope Center" variant="outline" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Gradients from Figma nodes 27:538 (side) and 79:457 (overlay), built from tokens. */
+  .hero-overlay-side {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-navy-deep) 42%,
+      color-mix(in srgb, var(--color-navy-deep) 0%, transparent) 100%
+    );
+  }
+  @media (width < 64rem) {
+    .hero-overlay-side {
+      background-image: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-navy-deep) 90%, transparent) 30%,
+        color-mix(in srgb, var(--color-navy-deep) 40%, transparent) 100%
+      );
+    }
+  }
+  .hero-overlay {
+    background-image:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-navy) 35%, transparent) 0%,
+        color-mix(in srgb, var(--color-navy) 15%, transparent) 28%,
+        color-mix(in srgb, var(--color-navy) 34%, transparent) 53%,
+        color-mix(in srgb, var(--color-navy) 54%, transparent) 72%,
+        color-mix(in srgb, var(--color-navy) 92%, transparent) 100%
+      ),
+      linear-gradient(
+        112deg,
+        color-mix(in srgb, var(--color-teal-deep) 85%, transparent) 7%,
+        color-mix(in srgb, var(--color-teal-deep) 0%, transparent) 62%
+      );
+  }
+</style>

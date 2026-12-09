@@ -1,0 +1,80 @@
+---
+// Partnership Models page (Figma 147:1014).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import PartnershipModelDetails from '../components/sections/PartnershipModelDetails.astro';
+import ModelComparison from '../components/sections/ModelComparison.astro';
+import ImageBanner from '../components/sections/ImageBanner.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import Button from '../components/ui/Button.astro';
+import { CONTACT_EMAIL } from '../data/navigation';
+---
+
+<BaseLayout
+  title="Partnership Models | Histotripsy Enterprises"
+  description="Pay Per Case, FMV Lease and Joint Venture: low-risk ways for hospitals, surgery centers and physician groups to access the Edison System."
+>
+  <PageHero
+    eyebrow="Partnership models"
+    title="Ways to access the Edison System"
+    titleMaxWidth={642}
+    still={false}
+    deviceSrc="/images/partnership-models/hero-physician-screens.webp"
+    deviceWidth={1024}
+    deviceHeight={576}
+    deviceClass="inset-0 size-full object-cover opacity-60 lg:inset-auto lg:top-[-81px] lg:left-0 lg:h-[793px] lg:w-full"
+  >
+    <p class="max-w-[531px]">
+      Each model is designed to lower your risk, so your facility can offer histotripsy without a large upfront
+      investment.
+    </p>
+  </PageHero>
+
+  <section class="pt-16 lg:pt-gutter" aria-labelledby="models-intro-title">
+    <div class="container-site">
+      <SectionHeader
+        id="models-intro-title"
+        eyebrow="For healthcare organizations"
+        title="Find the model that<br />fits your facility"
+        data-reveal
+      >
+        <p class="max-w-[565px] tracking-[-0.08px]">
+          This page is for hospitals, surgery centers, and physician groups. If you are a patient, visit our{' '}
+          <a href="/hope-centers" class="underline underline-offset-2 hover:text-teal">Hope Centers page</a>.
+        </p>
+      </SectionHeader>
+    </div>
+  </section>
+
+  <PartnershipModelDetails />
+  <ModelComparison />
+
+  <ImageBanner
+    id="models-cta-title"
+    title="Not sure which model fits?"
+    titleWidth={300}
+    centered
+    class="py-16 lg:py-section"
+    image={{
+      src: '/images/partnership-models/exam-room.webp',
+      width: 1024,
+      height: 683,
+      alt: 'Exam room with anatomy charts on the wall',
+    }}
+    fade={{ angle: '88.96deg', from: '33.3%', to: '69.7%' }}
+  >
+    <p class="max-w-[469px] text-body leading-7 text-slate-200">
+      Our team can walk you through each option and help you choose the right one for your facility.
+    </p>
+    <Button
+      slot="actions"
+      href={`mailto:${CONTACT_EMAIL}`}
+      label={CONTACT_EMAIL.replace('@', '@​')}
+      variant="white"
+      wrap
+    />
+  </ImageBanner>
+
+  <ContactSection />
+</BaseLayout>

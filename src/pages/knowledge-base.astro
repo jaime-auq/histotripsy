@@ -1,0 +1,47 @@
+---
+// Knowledge Base page (Figma 173:1659). No contact section in Figma: the banner links to Contact.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import KbTopicCards from '../components/sections/KbTopicCards.astro';
+import KbTopicSections from '../components/sections/KbTopicSections.astro';
+import ImageBanner from '../components/sections/ImageBanner.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout
+  title="Knowledge Base | Histotripsy Enterprises"
+  description="Clear answers about histotripsy, the Edison System, Hope Centers and partnering with Histotripsy Enterprises."
+>
+  <PageHero
+    eyebrow="Knowledge Base"
+    title="How can we help?"
+    titleMaxWidth={351}
+    still={false}
+    deviceSrc="/images/knowledge-base/hero-keyboard.webp"
+    deviceWidth={1024}
+    deviceHeight={683}
+    deviceClass="inset-0 size-full object-cover object-bottom opacity-80 lg:inset-auto lg:top-[-81px] lg:left-0 lg:h-[793px] lg:w-full"
+  >
+    <p class="max-w-[531px]">Clear answers about histotripsy, the Edison System, Hope Centers and partnering with us.</p>
+  </PageHero>
+  <KbTopicCards />
+  <KbTopicSections />
+  <ImageBanner
+    id="kb-cta-title"
+    title="Can’t find your answer?"
+    titleWidth={457}
+    contentPadding="lg:pt-[123px] lg:pb-16"
+    image={{
+      src: '/images/technology/future-outlook.webp',
+      width: 1024,
+      height: 576,
+      alt: 'Clinicians reviewing a scan together in a treatment room',
+    }}
+    imageClass="object-bottom"
+    imageOpacity="opacity-82"
+    fade={{ angle: '88.96deg', from: '33.3%', to: '69.7%' }}
+  >
+    <p class="max-w-[469px]">Our team is ready to help patients, families, physicians and hospitals.</p>
+    <Button slot="actions" href="/contact" label="Contact Us" variant="mint" />
+  </ImageBanner>
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+// Partnership models CTA banner (Figma 21:431).
+import Button from '../ui/Button.astro';
+---
+
+<section class="pt-16 pb-12 lg:pt-section" aria-labelledby="cta-title">
+  <div class="container-site">
+    <div class="relative isolate min-h-[560px] overflow-hidden rounded-2xl lg:h-[600px] lg:rounded-3xl" data-reveal>
+      <img
+        src="/images/home/cta-partnership.webp"
+        alt="Nurse in teal scrubs smiling with an older patient"
+        width="2400"
+        height="1602"
+        loading="lazy"
+        class="absolute inset-0 -z-10 size-full object-cover object-[60%_center] lg:inset-auto lg:top-[-20.34%] lg:left-[-10%] lg:h-[174%] lg:w-[130.35%] lg:max-w-none"
+      />
+      <div class="cta-overlay absolute inset-0 -z-10" aria-hidden="true"></div>
+
+      <div class="flex h-full flex-col justify-end gap-10 px-6 py-10 sm:px-12 lg:justify-start lg:px-20 lg:pt-31 lg:pb-16">
+        <p class="eyebrow text-white">Healthcare organizations</p>
+        <div class="max-w-[469px]">
+          <h2 id="cta-title" class="max-w-[457px] font-display text-h2-sm text-white md:text-h2 md:leading-[52px]">
+            Partnership models for healthcare organizations
+          </h2>
+          <!-- Figma says "Edison Histotripsy System"; changed to "Edison System" per content rules. -->
+          <p class="pt-[18px] text-body leading-7 text-slate-200">
+            Learn about the ways your hospital or surgical center can bring the Edison System to your patients.
+          </p>
+        </div>
+        <Button href="/partnership-models" label="Explore Partnership Models" variant="mint" class="self-start" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-overlay {
+    background-image:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-navy) 80%, transparent) 13%,
+        color-mix(in srgb, var(--color-navy) 0%, transparent) 61%
+      ),
+      linear-gradient(0deg, var(--color-navy) 3%, color-mix(in srgb, var(--color-navy) 0%, transparent) 62%);
+  }
+  @media (width < 64rem) {
+    .cta-overlay {
+      background-image: linear-gradient(
+        0deg,
+        var(--color-navy) 10%,
+        color-mix(in srgb, var(--color-navy) 40%, transparent) 100%
+      );
+    }
+  }
+</style>

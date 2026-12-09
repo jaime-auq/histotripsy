@@ -1,0 +1,76 @@
+---
+// HOPE4LIVER trial highlights + ongoing research (Figma Technology 120:2692).
+// TODO(client): every clinical result in this section (90% technical success at 12 months,
+// local tumor control, treatment time vs thermal ablation, recovery, immune effects) comes
+// from Figma. Confirm the wording and the source before launch.
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const highlights = [
+  { icon: 'shrink', text: 'High local tumor control with minimal post-procedural complications.' },
+  { icon: 'nfc', text: 'Mean treatment time significantly shorter than thermal ablation.' },
+  // TODO(client): Figma reads "minimal discomfort health." Wording looks unfinished; confirm.
+  { icon: 'file-check-2', text: 'Patients reported rapid recovery and minimal discomfort health.' },
+];
+---
+
+<section class="bg-navy py-16 lg:py-section" aria-labelledby="trial-title">
+  <div class="container-site flex flex-col gap-12">
+    <div class="flex flex-col gap-14">
+      <!-- Figma eyebrow repeats "How it works" from the section above. -->
+      <SectionHeader
+        id="trial-title"
+        eyebrow="How it works"
+        title="HOPE4LIVER Pivotal Trial Highlights"
+        tone="dark"
+        eyebrowClass="text-mint-400"
+        data-reveal
+      >
+        <p class="max-w-[584px]">
+          Histotripsy has undergone extensive preclinical validation and multicenter clinical evaluation in
+          hepatocellular carcinoma and metastatic liver lesions.
+        </p>
+      </SectionHeader>
+
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        <li class="flex flex-col gap-3 rounded-xl border border-mint-250 bg-mint-400 px-6 py-5">
+          <p class="flex items-end gap-2 font-display text-teal">
+            <span class="text-stat">90</span>
+            <span class="pb-2.5 text-stat-unit text-teal/40">%</span>
+          </p>
+          <p class="text-body leading-6 font-medium text-slate-600">Technical success rate at 12&#8209;month follow-up.</p>
+        </li>
+        {
+          highlights.map((h) => (
+            <li class="flex min-h-45 flex-col justify-between gap-6 rounded-xl border border-navy-500 bg-navy-700 px-6 py-5">
+              <img src={`/images/icons/${h.icon}.svg`} alt="" width="24" height="24" class="size-6" />
+              <p class="text-body leading-6 font-medium text-white">{h.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <hr class="border-navy-600" />
+
+    <SectionHeader
+      id="research-title"
+      eyebrow="Ongoing Research"
+      title="Investigations into immune activation following mechanical tumor disruption."
+      tone="dark"
+      eyebrowClass="text-mint-400"
+      titleClass="max-w-[813px]"
+      data-reveal
+    >
+      <div class="flex max-w-[688px] flex-col gap-[26px]">
+        <p>
+          Early data suggest histotripsy may induce systemic anti-tumor effects by releasing tumor antigens and
+          stimulating immune recognition.
+        </p>
+        <p>
+          These outcomes reinforce histotripsy’s potential as both a curative local therapy and a systemic immunologic
+          adjunct.
+        </p>
+      </div>
+    </SectionHeader>
+  </div>
+</section>

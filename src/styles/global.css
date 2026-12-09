@@ -1,8 +1,186 @@
 @import "tailwindcss";
 
 /*
-  Design tokens (colors, fonts, spacing, radius).
-  TODO: fill from Figma variables (get_variable_defs). Do not hardcode values elsewhere.
+  Design tokens. Source: Figma "Histotripsy" > Home (node 21:66).
+  The Figma file has no published variables, so these values were taken
+  from the styles used on the Home frame. Do not hardcode values elsewhere.
 */
 @theme {
+  /* ---------- Colors ---------- */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+
+  /* Brand */
+  --color-teal: #21868d;          /* primary accent, eyebrows, buttons */
+  --color-navy: #00263a;          /* dark sections, footer, button text */
+  --color-navy-700: #03334d;      /* cards on navy (Technology 120:2707) */
+  --color-navy-600: #064363;      /* divider on navy */
+  --color-navy-500: #0b4b6e;      /* card border on navy */
+  --color-navy-deep: #000919;     /* hero video overlay */
+  --color-teal-deep: #0b4a4f;     /* hero gradient tint */
+  --color-teal-muted: #407578;    /* comparison table row labels */
+  --color-ink: #16252d;          /* headings */
+  --color-ink-blue: #032e45;      /* team bio text (About 117:651) */
+  --color-black-soft: #0a0f12;    /* image figure background */
+
+  /* Text grays */
+  --color-slate-800: #3f525e;     /* form labels */
+  --color-slate-750: #3e4958;     /* center finder text (Hope Centers 127:1840) */
+  --color-slate-450: #718d9b;     /* center finder addresses */
+  --color-gray-300: #d3d3d3;      /* center finder search borders */
+  --color-gray-200: #ebebeb;      /* center finder list item border */
+  --color-gray-250: #e1e2e4;      /* comparison table border */
+  --color-slate-700: #465d6a;     /* nav links */
+  --color-slate-600: #525f65;     /* card text */
+  --color-slate-500: #5e6a70;     /* body copy */
+  --color-slate-425: #80939d;     /* small text on cards (Partner With Us 139:2441) */
+  --color-slate-400: #7d96a4;     /* small caps labels */
+  --color-slate-350: #96a5ad;     /* body text on navy cards (About 117:737) */
+  --color-slate-300: #a2b2bb;     /* hero paragraph */
+  --color-slate-225: #cad9da;     /* team card border (About 119:2432) */
+  --color-slate-250: #bcc5ca;     /* faq closed "+" */
+  --color-slate-200: #d9e3e6;    /* light text on navy, card borders */
+  --color-slate-100: #dfe6e4;     /* faq icon ring, dark card border */
+  --color-slate-50: #eaeef0;      /* team photo placeholder bg */
+
+  /* Mint (light greens) */
+  --color-mint-50: #f2f9f7;       /* light section bg, light buttons */
+  --color-mint-75: #ecf9f2;       /* comparison table header and highlight column */
+  --color-mint-100: #e5f1ee;      /* faq dividers */
+  --color-mint-200: #daece7;      /* service cards */
+  --color-mint-250: #cee9e1;      /* mechanism and stat card borders */
+  --color-mint-300: #d0eadd;      /* borders, inputs */
+  --color-mint-400: #c6ecd9;      /* accent on dark, check icon bg */
+
+  /* Sand (warm neutrals) */
+  --color-sand-50: #f4eee4;       /* hero fallback bg */
+  --color-sand-100: #ebe2d3;      /* image placeholder bg */
+  --color-sand-200: #e3d9ca;      /* header border */
+
+  /* ---------- Fonts ---------- */
+  --font-display: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+
+  /* ---------- Type scale (size / line-height) ---------- */
+  --text-display: 70px;           /* hero h1 */
+  --text-display--line-height: 78px;
+  --text-h2: 40px;                /* section headings */
+  --text-h2--line-height: 50px;
+  /* Mobile sizes: NOT in Figma (no mobile frames). Placeholder until designed. */
+  --text-display-sm: 44px;
+  --text-display-sm--line-height: 52px;
+  --text-h2-sm: 32px;
+  --text-h2-sm--line-height: 40px;
+  --text-h3: 32px;
+  --text-h3--line-height: 50px;
+  --text-name: 32px;              /* team member names, card headings (About) */
+  --text-name--line-height: 40px;
+  --text-name--letter-spacing: 0.192px;
+  --text-h4: 22px;
+  --text-stat: 60px;              /* big numbers (Technology 120:2705) */
+  --text-stat--line-height: 78px;
+  --text-stat-unit: 30px;
+  --text-stat-unit--line-height: 40px;
+  --text-card-title: 20px;        /* mechanism card titles */
+  --text-card-title--line-height: 32px;
+  --text-h4--line-height: 28px;
+  --text-quote-mark: 80px;        /* decorative opening quote */
+  --text-quote-mark--line-height: 100px;
+  --text-quote: 20px;
+  --text-quote--line-height: 28px;
+  --text-lead: 18px;              /* section intro paragraph */
+  --text-lead--line-height: 26px;
+  --text-title: 18px;             /* card titles, faq questions */
+  --text-title--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 25.6px;
+  --text-button: 16px;
+  --text-button--line-height: 24px;
+  --text-small: 14px;
+  --text-small--line-height: 22px;
+  --text-eyebrow: 14px;           /* uppercase section labels */
+  --text-eyebrow--line-height: 20px;
+  --text-eyebrow--letter-spacing: 1px;
+  --text-caption: 12px;
+  --text-caption--line-height: 20px;
+  --text-label: 11px;             /* contact card labels */
+  --text-label--line-height: 20px;
+  --text-micro: 11.2px;          /* footer column titles */
+  --text-micro--line-height: 18px;
+
+  --tracking-button: 0.2px;
+  --tracking-eyebrow: 1px;
+  --tracking-micro: 1.568px;
+  --tracking-role: 2px;           /* team member role labels */
+  --tracking-card: 0.4px;         /* center finder card titles */
+
+  /* ---------- Shadows ---------- */
+  --shadow-panel: 0 4px 28px 0 rgb(72 97 90 / 0.07);   /* center finder panel */
+  --shadow-item: 0 4px 8px 0 rgb(0 0 0 / 0.05);        /* selected center card */
+  --shadow-form: 0 4px 12px 0 rgb(62 73 88 / 0.05);    /* contact page form card */
+
+  /* ---------- Spacing ---------- */
+  /* Base unit is 4px (Tailwind default). Named layout spacings: */
+  --spacing-gutter: 120px;        /* desktop side padding */
+  --spacing-section: 96px;        /* section vertical padding */
+
+  /* ---------- Layout ---------- */
+  --container-site: 1200px;       /* content width inside 1440 frame */
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-thumb: 8px;            /* center finder thumbnails */
+  --radius-panel: 17.57px;        /* center finder panel */
+  --radius-item: 19px;            /* center finder list items */
+  --radius-card: 20px;            /* team cards (About) */
+  --radius-2xl: 24px;
+  --radius-article: 32px;         /* blog article hero image */
+  --radius-3xl: 64px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-body text-slate-500 antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--container-site) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) { padding-inline: 40px; }
+  @media (width >= 80rem) { padding-inline: var(--spacing-gutter); }
+}
+
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
 }

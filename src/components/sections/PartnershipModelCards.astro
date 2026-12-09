@@ -1,0 +1,79 @@
+---
+// Three partnership model cards (Figma Partner With Us 139:2387, Financing 204:1046).
+// No pricing on purpose (content rules). Each card links to its section on the Partnership Models page.
+// TODO(client): model descriptions (fee per procedure, FMV lease terms, joint venture funded by
+// Histotripsy Enterprises) come from Figma. Confirm wording before launch.
+import SectionHeader from '../ui/SectionHeader.astro';
+
+type ModelId = 'pay-per-case' | 'fmv-lease' | 'joint-venture';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  /** May contain <br /> for a forced line break. */
+  title?: string;
+  intro?: string;
+  /** Card descriptions per model; defaults are the Partner With Us texts. */
+  texts?: Partial<Record<ModelId, string>>;
+  /**
+   * mint: mint cards with a white border on a white section (Partner With Us).
+   * white: white cards with a mint border on a mint section (Financing).
+   */
+  variant?: 'mint' | 'white';
+}
+
+const {
+  id = 'models',
+  eyebrow = 'Partnership models',
+  title = 'Three flexible models',
+  intro = 'Choose the model that fits your facility, your budget and your goals.',
+  texts = {},
+  variant = 'mint',
+} = Astro.props;
+
+const models: { id: ModelId; icon: string; title: string; text: string }[] = [
+  { id: 'pay-per-case', icon: 'payment', title: 'Pay Per Case', text: 'Pay a fee per procedure, with no upfront cost for the system.' },
+  { id: 'fmv-lease', icon: 'maintenance', title: 'FMV Lease', text: 'A fair market value lease, with equipment and maintenance included.' },
+  { id: 'joint-venture', icon: 'share', title: 'Joint Venture', text: 'Shared ownership, with the equipment funded by Histotripsy Enterprises.' },
+];
+
+const white = variant === 'white';
+const cardClass = white
+  ? 'justify-between gap-10 rounded-xl border-mint-250 bg-white p-6 lg:h-[286px]'
+  : 'justify-center gap-10 rounded-2xl border-white bg-mint-50 px-6 pt-6 pb-4';
+---
+
+<section id={id} class={`scroll-mt-20 py-16 lg:py-section ${white ? 'bg-mint-50' : ''}`} aria-labelledby={`${id}-title`}>
+  <div class="container-site flex flex-col gap-14">
+    <SectionHeader id={`${id}-title`} eyebrow={eyebrow} title={title} data-reveal>
+      <p class="max-w-[469px]">{intro}</p>
+    </SectionHeader>
+
+    <ul class="grid gap-4 md:grid-cols-3" data-reveal>
+      {
+        models.map((m) => (
+          <li class={`flex flex-col border ${cardClass}`}>
+            <img src={`/images/icons/${m.icon}.svg`} alt="" width="32" height="32" class="size-8" />
+            <div class="flex flex-col gap-2">
+              <h3 class="font-display text-name text-navy">{m.title}</h3>
+              <p class="max-w-[300px] text-small font-medium text-slate-425">{texts[m.id] ?? m.text}</p>
+            </div>
+            <a
+              href={`/partnership-models#${m.id}`}
+              class="group inline-flex items-center gap-2 self-start rounded-pill p-2 font-display text-button font-medium tracking-button text-teal hover:text-navy"
+            >
+              Learn more<span class="sr-only"> about {m.title}</span>
+              <img
+                src="/images/icons/arrow-right-14-teal.svg"
+                alt=""
+                width="14"
+                height="14"
+                class="transition-transform group-hover:translate-x-0.5"
+              />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

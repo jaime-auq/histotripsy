@@ -1,0 +1,63 @@
+---
+// Site footer (Figma 21:480).
+import Logo from '../ui/Logo.astro';
+import { footerColumns, legalLinks, CONTACT_EMAIL, LOCATION } from '../../data/navigation';
+
+const titleClass = 'text-micro font-medium uppercase tracking-micro text-white/50';
+const linkClass = 'text-small text-white transition-colors hover:text-mint-400';
+---
+
+<footer class="bg-navy pt-12 pb-8">
+  <div class="container-site">
+    <div class="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-3 lg:grid-cols-[400px_1fr_1fr_1fr]">
+      <div class="md:col-span-3 lg:col-span-1">
+        <Logo tone="light" />
+        <div class="flex max-w-[366px] flex-col gap-6 pt-6">
+          <p class="font-display text-small leading-6 text-white">
+            We are driven by one unifying purpose: to turn breakthrough technology into a living promise of hope.
+          </p>
+          <div>
+            <h2 class={titleClass}>Contact</h2>
+            <ul class="pt-4">
+              <li class="py-[3px]"><a href={`mailto:${CONTACT_EMAIL}`} class={linkClass}>{CONTACT_EMAIL}</a></li>
+              <li class="py-[3px] text-small text-white">{LOCATION}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {
+        footerColumns.map((col) => (
+          <nav aria-label={col.label}>
+            <h2 class={titleClass}>{col.label}</h2>
+            <ul class="flex flex-col gap-2.5 pt-4">
+              {col.items.map((item) => (
+                <li>
+                  <a href={item.href} class={linkClass}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-4 pt-6 text-caption sm:flex-row sm:items-start sm:justify-between">
+      <!-- TODO(client): confirm copyright year and wording ("2025 Histotripsy. All rights reserved" in Figma). -->
+      <p class="text-mint-400">2025 Histotripsy. All rights reserved</p>
+      <ul class="flex gap-4">
+        {
+          legalLinks.map((link, i) => (
+            <li>
+              <a href={link.href} class={`hover:text-white ${i === 0 ? 'text-mint-400' : 'text-white/60'}`}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

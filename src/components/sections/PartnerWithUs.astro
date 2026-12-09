@@ -1,0 +1,84 @@
+---
+// Bring histotripsy to your facility (Figma 144:486).
+import Button from '../ui/Button.astro';
+import Tag from '../ui/Tag.astro';
+
+const audiences = ['Hospitals', 'Ambulatory surgery centers', 'Medical practices', 'Physician groups', 'Medical centers'];
+
+const benefits = [
+  { title: 'No large upfront investment', text: 'Options with no upfront cost for the equipment.' },
+  { title: 'Equipment and maintenance handled', text: 'We provide the system and take care of it.' },
+  { title: 'Support your team', text: 'Marketing, patient coordination, engineering and software support.' },
+];
+---
+
+<section class="py-16 lg:py-section" aria-labelledby="facility-title">
+  <div class="container-site">
+    <div
+      class="flex flex-col overflow-hidden rounded-2xl border border-mint-300 bg-mint-50 lg:flex-row lg:gap-10"
+      data-reveal
+    >
+      <!-- Image card -->
+      <div class="relative min-h-[520px] shrink-0 overflow-hidden lg:min-h-[634px] lg:w-[584px]">
+        <img
+          src="/images/home/partner-doctors.webp"
+          alt="Smiling physician in a white coat talking with a colleague"
+          width="1400"
+          height="912"
+          loading="lazy"
+          class="absolute inset-0 size-full object-cover object-[45%_center]"
+        />
+        <div class="partner-fade absolute inset-0" aria-hidden="true"></div>
+        <p class="eyebrow absolute top-7 left-7 rounded-xs bg-white px-3.5 py-[7px] text-teal">For hospitals &amp; ASCs</p>
+        <div class="absolute inset-x-6 bottom-8 sm:inset-x-10 sm:bottom-12">
+          <h3 class="font-display text-h3 text-white">Partner with us</h3>
+          <p class="max-w-[492px] pt-1 text-body leading-6 text-white">
+            We can help hospitals and ambulatory surgical centers get a HistoSonics Edison unit.
+          </p>
+          <Button href="/partners" label="Become a Partner" variant="mint" class="mt-6" />
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="flex flex-1 flex-col gap-6 px-6 py-10 sm:px-10 lg:pr-10 lg:pl-0">
+        <div class="flex flex-col gap-4">
+          <!-- TODO(client): Figma uses the same text for the eyebrow and the heading. Confirm copy. -->
+          <p class="eyebrow pb-3 text-teal">Bring histotripsy to your facility</p>
+          <h2 id="facility-title" class="max-w-[329px] font-display text-h2-sm text-ink md:text-h2">
+            Bring histotripsy to your facility
+          </h2>
+          <p class="max-w-[540px] text-body tracking-[-0.08px] text-slate-500">
+            We help healthcare organizations access the Edison System through flexible, low-risk partnership models.
+          </p>
+          <ul class="flex max-w-[532px] flex-wrap gap-2 py-2" aria-label="Who we work with">
+            {audiences.map((a) => <li><Tag label={a} /></li>)}
+          </ul>
+        </div>
+
+        <ul class="flex flex-col gap-6">
+          {
+            benefits.map((b) => (
+              <li class="flex items-center gap-4">
+                <img src="/images/icons/check-circle.svg" alt="" width="32" height="32" class="size-8 shrink-0" />
+                <div class="flex flex-col gap-1">
+                  <p class="font-display text-button font-medium text-ink">{b.title}</p>
+                  <p class="text-small text-slate-500">{b.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partner-fade {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-navy) 0%, transparent) 43%,
+      var(--color-navy) 96%
+    );
+  }
+</style>

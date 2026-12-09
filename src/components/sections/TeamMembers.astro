@@ -1,0 +1,55 @@
+---
+// "Our dedicated team" (Figma About 109:64).
+// TODO(client): Figma shows a "Read more" link on each card, but there is no full bio page
+// or expanded state in Figma. The link is hidden until we know where it should go.
+import SectionHeader from '../ui/SectionHeader.astro';
+import { team } from '../../data/team';
+---
+
+<section class="pt-16 pb-12 lg:pt-gutter lg:pb-16" aria-labelledby="team-title">
+  <div class="container-site flex flex-col gap-12">
+    <SectionHeader
+      id="team-title"
+      eyebrow="Our Dedicated Team"
+      title="The people behind the Hope Centers"
+      class="max-w-[687px]"
+      data-reveal
+    >
+      <p class="tracking-[-0.08px]">
+        Our network will serve as welcoming, patient-centered environments where advanced technology and science
+        meets genuine human care.
+      </p>
+    </SectionHeader>
+
+    <ul class="flex flex-col gap-10">
+      {
+        team.map((member) => (
+          <li
+            class="flex flex-col gap-8 rounded-card border border-slate-225 bg-white px-6 py-8 sm:flex-row sm:px-8 sm:py-10"
+            data-reveal
+          >
+            <div class="relative h-[224px] w-[231px] max-w-full shrink-0 overflow-hidden rounded-2xl bg-slate-50">
+              {member.photo && (
+                <img
+                  src={member.photo.src}
+                  alt={`Portrait of ${member.name}`}
+                  width={member.photo.width}
+                  height={member.photo.height}
+                  loading="lazy"
+                  class={`absolute max-w-none object-cover mix-blend-multiply ${member.photo.class}`}
+                />
+              )}
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col gap-8">
+              <div class="flex flex-col gap-3">
+                <h3 class="font-display text-name text-ink">{member.name}</h3>
+                <p class="text-small leading-5 font-medium tracking-role text-teal uppercase">{member.role}</p>
+              </div>
+              <p class="font-display text-body leading-6 text-ink-blue">{member.bio}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

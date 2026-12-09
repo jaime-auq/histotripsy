@@ -1,0 +1,42 @@
+---
+// The three model sections, numbered, each with a check list (Figma Partnership models
+// 147:1233, 147:1493, 147:1536). Separated by a divider; the last one has none.
+import CheckList from '../ui/CheckList.astro';
+import { partnershipModels } from '../../data/partnershipModels';
+---
+
+<div class="container-site">
+  {
+    partnershipModels.map((m, i) => {
+      const last = i === partnershipModels.length - 1;
+      return (
+        <section
+          id={m.id}
+          aria-labelledby={`${m.id}-title`}
+          class={`flex scroll-mt-20 flex-col gap-10 lg:flex-row lg:items-start lg:gap-12 ${
+            i === 0 ? 'pt-12 lg:pt-16' : 'pt-16 lg:pt-section'
+          } ${last ? 'pb-16 lg:pb-section' : 'border-b border-slate-200 pb-14 lg:pb-20'}`}
+        >
+          <div class="flex flex-col gap-4 lg:min-w-0 lg:flex-1" data-reveal>
+            <span
+              class="grid size-[54px] place-items-center rounded-pill bg-teal text-body leading-6 font-semibold text-white"
+              aria-hidden="true"
+            >
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h2 id={`${m.id}-title`} class="font-display text-h2-sm text-ink md:text-h2">
+              {m.name}
+            </h2>
+            <div class="flex max-w-[565px] flex-col gap-6 leading-[26px] tracking-[-0.08px] text-slate-500">
+              <p class="text-card-title leading-[26px] font-medium">{m.tagline}</p>
+              <p class="text-body leading-[26px]">{m.summary}</p>
+            </div>
+          </div>
+          <div class="lg:w-[584px] lg:shrink-0" data-reveal>
+            <CheckList items={m.points} />
+          </div>
+        </section>
+      );
+    })
+  }
+</div>

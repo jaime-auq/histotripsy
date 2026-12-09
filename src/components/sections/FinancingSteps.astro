@@ -1,0 +1,38 @@
+---
+// "Paying for treatment, step by step" (Figma Financing 207:1186).
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const steps = [
+  { icon: 'book-open-check', title: 'Check your coverage', text: 'Call your insurance company and ask if histotripsy is covered by your plan.' },
+  { icon: 'speech', title: 'Talk with a Hope Center', text: 'A patient coordinator can review the costs with you before treatment.' },
+  { icon: 'git-graph', title: 'Review your options', text: 'Ask about payment plans or financing that may be available to you.' },
+  { icon: 'layout-list', title: 'Plan your treatment', text: 'Once the costs are clear, schedule your care with confidence.' },
+];
+---
+
+<section id="patients" class="scroll-mt-20 py-16 lg:py-section" aria-labelledby="patients-title">
+  <div class="container-site flex flex-col gap-14">
+    <SectionHeader
+      id="patients-title"
+      eyebrow="For patients & families"
+      title="Paying for treatment,<br />step by step"
+      data-reveal
+    >
+      <p class="max-w-[482px]">We want cost to be clear before you start, so you can focus on your care.</p>
+    </SectionHeader>
+
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {
+        steps.map((s) => (
+          <li class="flex flex-col gap-3 rounded-xl border border-mint-250 bg-mint-50 px-6 py-5">
+            <span class="grid size-12 place-items-center rounded-pill bg-white" aria-hidden="true">
+              <img src={`/images/icons/${s.icon}.svg`} alt="" width="24" height="24" />
+            </span>
+            <h3 class="font-display text-card-title text-ink">{s.title}</h3>
+            <p class="text-caption leading-[19px] font-medium text-slate-600">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

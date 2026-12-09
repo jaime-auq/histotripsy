@@ -1,0 +1,36 @@
+---
+// "Who we partner with" cards (Figma Partner With Us 139:2173).
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const audiences = [
+  { icon: 'hospital', size: 48, title: 'Hospital', text: 'Add the Edison System to your hospital’s services.' },
+  { icon: 'reminder-medical', size: 48, title: 'Surgery centers', text: 'Bring histotripsy to your surgery center.' },
+  { icon: 'users-group', size: 40, title: 'Physician groups', text: 'Offer histotripsy to your group’s patients.' },
+];
+---
+
+<section class="py-16 lg:py-section" aria-labelledby="audience-title">
+  <div class="container-site flex flex-col gap-10">
+    <SectionHeader
+      id="audience-title"
+      eyebrow="Who we partner with"
+      title="Built for healthcare<br />organizations"
+      data-reveal
+    >
+      <!-- Figma: "Edison Histotripsy System". Changed to "Edison System" per content rules. -->
+      <p class="max-w-[469px]">If you want to offer the Edison System to your patients, we would like to hear from you.</p>
+    </SectionHeader>
+
+    <ul class="grid gap-6 md:grid-cols-3" data-reveal>
+      {
+        audiences.map((a) => (
+          <li class="flex flex-col gap-3 rounded-2xl border border-slate-200 px-6 pt-16 pb-4">
+            <img src={`/images/icons/${a.icon}.svg`} alt="" width={a.size} height={a.size} />
+            <h3 class="font-display text-card-title leading-[22px] font-medium text-ink">{a.title}</h3>
+            <p class="text-small font-medium text-slate-600">{a.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

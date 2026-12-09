@@ -1,0 +1,52 @@
+---
+// "From first call to first treatment" steps (Figma Partner With Us 139:2894).
+// The dashed connector only shows on wide screens; steps stack on mobile.
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const steps = [
+  { title: 'Talk to our team', text: 'Tell us about your facility and what you want to offer your patients.' },
+  { title: 'Choose your model', text: 'We walk you through each option and help you pick the one that fits.' },
+  { title: 'Start treating patients', text: 'We work with you to bring the Edison System to your facility.' },
+];
+---
+
+<section class="bg-navy py-16 lg:py-gutter" aria-labelledby="steps-title">
+  <div class="container-site flex flex-col gap-6">
+    <SectionHeader
+      id="steps-title"
+      eyebrow="How it works"
+      title="From first call to first treatment"
+      tone="dark"
+      eyebrowClass="text-mint-400"
+      data-reveal
+    />
+
+    <div class="relative" data-reveal>
+      <img
+        src="/images/icons/steps-line.svg"
+        alt=""
+        width="794.066"
+        height="1"
+        class="absolute top-[72px] left-[47px] hidden lg:block"
+      />
+      <ol class="relative grid gap-6 md:grid-cols-3">
+        {
+          steps.map((s, i) => (
+            <li class={`flex flex-col gap-3 pt-8 pb-4 md:pt-12 ${i === 0 ? 'md:pr-6' : 'md:px-6'}`}>
+              <span
+                class={`m-1 grid size-10 place-items-center rounded-pill border-3 text-body leading-5 font-bold ${
+                  i === 0 ? 'border-teal bg-teal text-white' : 'border-navy bg-white text-navy'
+                }`}
+                aria-hidden="true"
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="text-body leading-[22px] font-bold text-white">{s.title}</h3>
+              <p class="text-small font-medium text-white/70">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

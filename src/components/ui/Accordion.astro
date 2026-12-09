@@ -1,0 +1,38 @@
+---
+// Accordion built on native <details> (keyboard accessible by default).
+// Items sharing `name` behave as an exclusive group (one open at a time).
+// Styles from Figma FAQ (81:509): open = teal filled circle with x, closed = ring with +.
+export interface AccordionItem {
+  question: string;
+  answer: string; // may contain simple inline HTML (links)
+}
+interface Props {
+  items: AccordionItem[];
+  name: string;
+  openFirst?: boolean;
+}
+const { items, name, openFirst = true } = Astro.props;
+---
+
+<div class="border-t border-mint-100">
+  {
+    items.map((item, i) => (
+      <details name={name} open={openFirst && i === 0} class="group border-b border-mint-100">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-[22px] [&::-webkit-details-marker]:hidden">
+          <span class="font-display text-title font-medium text-navy">{item.question}</span>
+          <span
+            class="grid size-7 shrink-0 place-items-center rounded-pill border border-slate-100 text-slate-250 transition-[transform,background-color,border-color,color] duration-200 group-open:rotate-45 group-open:border-teal group-open:bg-teal group-open:text-white"
+            aria-hidden="true"
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+        </summary>
+        <div class="pr-12 pb-[22px] text-body tracking-[-0.08px] text-slate-500 [&_a]:text-teal [&_a]:underline">
+          <Fragment set:html={item.answer} />
+        </div>
+      </details>
+    ))
+  }
+</div>

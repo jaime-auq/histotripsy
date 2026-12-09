@@ -1,0 +1,46 @@
+---
+// List with mint check-circle icons (Figma Technology 120:2627 / 120:2669 / 126:2918).
+// Items with a title render title + small description; plain items render one 16px line.
+export interface CheckItem {
+  title?: string;
+  text: string;
+}
+interface Props {
+  items: CheckItem[];
+  /** compact: 24px icon, semibold navy title (Partner With Us 139:2266). */
+  variant?: 'default' | 'compact';
+  /** dark: white text for navy sections (Financing 204:983). Compact variant only. */
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { items, variant = 'default', tone = 'light', class: className = '' } = Astro.props;
+const dark = tone === 'dark';
+const compact = variant === 'compact';
+---
+
+<ul class={`flex flex-col ${compact ? 'gap-8' : 'gap-6'} ${className}`}>
+  {
+    items.map((item) => (
+      <li class={`flex gap-4 ${compact ? 'items-start' : 'items-center'}`}>
+        {compact ? (
+          <img src="/images/icons/check-circle-24.svg" alt="" width="24" height="24" class="size-6 shrink-0" />
+        ) : (
+          <img src="/images/icons/check-circle.svg" alt="" width="32" height="32" class="size-8 shrink-0" />
+        )}
+        {compact ? (
+          <div class="flex min-w-0 flex-col gap-1 text-body leading-[22px]">
+            <p class={`font-semibold ${dark ? 'text-white' : 'text-navy'}`}>{item.title}</p>
+            <p class={dark ? 'text-small leading-[23px] text-white/70' : 'text-slate-500'}>{item.text}</p>
+          </div>
+        ) : item.title ? (
+          <div class="flex min-w-0 flex-col gap-1">
+            <p class="font-display text-body leading-6 font-medium tracking-button text-ink">{item.title}</p>
+            <p class="text-small text-slate-500">{item.text}</p>
+          </div>
+        ) : (
+          <p class="min-w-0 text-body leading-[22px] text-slate-500">{item.text}</p>
+        )}
+      </li>
+    ))
+  }
+</ul>

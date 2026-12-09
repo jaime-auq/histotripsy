@@ -1,0 +1,162 @@
+---
+// Inner-page hero: eyebrow + H1 + intro over the dark Edison image (Figma About 145:631).
+// Mobile layout is NOT in Figma: the image goes full-bleed with a stronger overlay, like the Home hero.
+// Height follows Figma: a fixed 532px frame on desktop with the text 120px from the top.
+// variant="photo" (Contact, Figma 137:200): no video still; a photo on navy, text centered
+// vertically with 16px gaps, and slightly different gradients.
+interface Props {
+  eyebrow: string;
+  /** May contain a <br /> for a forced line break (Technology & Science). */
+  title: string;
+  /** Optional image layered over the video still (About/Hope Centers: the Edison device cut-out). */
+  deviceSrc?: string;
+  deviceAlt?: string;
+  deviceWidth?: number;
+  deviceHeight?: number;
+  /** Position/size classes for the layered image. Defaults to the Edison device placement. */
+  deviceClass?: string;
+  variant?: 'still' | 'photo';
+  /** Show the Edison video still behind everything. Off for pages with their own photo. */
+  still?: boolean;
+  /** Max width of the H1 in px (Figma text box). */
+  titleMaxWidth?: number;
+  /** Where the solid left fade ends and where it is fully transparent (Figma "Video Overlay"). */
+  sideFade?: { from: string; to: string };
+}
+
+const {
+  eyebrow,
+  title,
+  deviceSrc,
+  deviceAlt = '',
+  deviceWidth = 1917,
+  deviceHeight = 1007,
+  deviceClass = 'top-0 left-[35%] h-auto w-[110%] lg:top-[-25px] lg:left-[27.45%] lg:w-[89.57%]',
+  variant = 'still',
+  still = variant !== 'photo',
+  titleMaxWidth = 509,
+  sideFade = { from: '42%', to: '100%' },
+} = Astro.props;
+
+const photo = variant === 'photo';
+---
+
+<section
+  class={`page-hero relative isolate overflow-hidden ${still ? 'bg-navy-deep' : 'bg-navy'}`}
+  data-variant={variant}
+  aria-labelledby="page-hero-title"
+>
+  <div class="absolute inset-0 -z-10" aria-hidden={deviceAlt ? undefined : 'true'}>
+    {
+      still && (
+        <img
+          src="/images/home/hero-video-still.webp"
+          alt=""
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          class="absolute inset-0 size-full object-cover object-[70%_center] lg:inset-auto lg:top-0 lg:left-[10.72%] lg:h-auto lg:w-[101.23%] lg:max-w-none"
+        />
+      )
+    }
+    {
+      deviceSrc && (
+        <img
+          src={deviceSrc}
+          alt={deviceAlt}
+          width={deviceWidth}
+          height={deviceHeight}
+          fetchpriority="high"
+          class={`absolute max-w-none ${still ? 'hidden md:block' : ''} ${deviceClass}`}
+        />
+      )
+    }
+    <div
+      class={`page-hero-side absolute top-0 left-0 h-full w-full ${photo ? '' : 'lg:h-[727px] lg:w-[72.5%]'}`}
+      style={`--side-from:${sideFade.from};--side-to:${sideFade.to}`}
+    >
+    </div>
+    <div class={`page-hero-overlay absolute top-0 left-0 h-full w-full ${photo ? '' : 'lg:h-[720px]'}`}></div>
+  </div>
+
+  <div class={`container-site py-20 lg:min-h-[532px] ${photo ? 'flex items-center lg:py-0' : 'lg:pt-gutter lg:pb-15'}`}>
+    <div class={photo ? 'flex flex-col gap-4' : ''} data-reveal>
+      <div class={`flex flex-col ${photo ? 'gap-4' : 'gap-2'}`} style={`max-width:${titleMaxWidth}px`}>
+        <p class="eyebrow text-mint-400">{eyebrow}</p>
+        <h1 id="page-hero-title" class="font-display text-display-sm text-white md:text-display"><Fragment set:html={title} /></h1>
+      </div>
+      <div class={`max-w-[563px] text-lead leading-7 font-medium text-white/65 ${photo ? '' : 'pt-6'}`}>
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Gradients from Figma 145:634 (side) and 145:635 (overlay), built from tokens. Same as Home hero. */
+  .page-hero-side {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-navy-deep) var(--side-from, 42%),
+      color-mix(in srgb, var(--color-navy-deep) 0%, transparent) var(--side-to, 100%)
+    );
+  }
+  @media (width < 64rem) {
+    .page-hero-side {
+      background-image: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-navy-deep) 90%, transparent) 30%,
+        color-mix(in srgb, var(--color-navy-deep) 40%, transparent) 100%
+      );
+    }
+  }
+  .page-hero-overlay {
+    background-image:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-navy) 35%, transparent) 0%,
+        color-mix(in srgb, var(--color-navy) 15%, transparent) 28%,
+        color-mix(in srgb, var(--color-navy) 34%, transparent) 53%,
+        color-mix(in srgb, var(--color-navy) 54%, transparent) 72%,
+        color-mix(in srgb, var(--color-navy) 92%, transparent) 100%
+      ),
+      linear-gradient(
+        112deg,
+        color-mix(in srgb, var(--color-teal-deep) 85%, transparent) 7%,
+        color-mix(in srgb, var(--color-teal-deep) 0%, transparent) 62%
+      );
+  }
+
+  /* Contact hero gradients (Figma 137:203 and 137:204). */
+  .page-hero[data-variant='photo'] .page-hero-side {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-navy-deep) 40%,
+      color-mix(in srgb, var(--color-navy-deep) 0%, transparent) 100%
+    );
+  }
+  @media (width < 64rem) {
+    .page-hero[data-variant='photo'] .page-hero-side {
+      background-image: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-navy-deep) 90%, transparent) 30%,
+        color-mix(in srgb, var(--color-navy-deep) 40%, transparent) 100%
+      );
+    }
+  }
+  .page-hero[data-variant='photo'] .page-hero-overlay {
+    background-image:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-navy) 15%, transparent) 0%,
+        color-mix(in srgb, var(--color-navy) 34%, transparent) 47%,
+        color-mix(in srgb, var(--color-navy) 54%, transparent) 71%,
+        color-mix(in srgb, var(--color-navy) 92%, transparent) 104%
+      ),
+      linear-gradient(
+        119deg,
+        color-mix(in srgb, var(--color-teal-deep) 85%, transparent) 7%,
+        color-mix(in srgb, var(--color-teal-deep) 0%, transparent) 84%
+      );
+  }
+</style>

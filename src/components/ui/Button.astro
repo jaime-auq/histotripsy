@@ -1,0 +1,78 @@
+---
+/**
+ * Pill button / link from Figma. Variants:
+ *  - teal:    teal bg, white text, white dot (header Contact, Learn More, Submit)
+ *  - white:   white bg, navy text, teal dot (hero primary)
+ *  - mint:    mint bg, navy text, teal dot (Explore Centers, Become a Partner, Contact Us...)
+ *  - outline: transparent, white border 30%, no dot (hero secondary)
+ */
+interface Props {
+  label: string;
+  href?: string;
+  variant?: 'teal' | 'white' | 'mint' | 'outline';
+  icon?: 'right' | 'up-right' | 'none';
+  type?: 'button' | 'submit';
+  external?: boolean;
+  /** Let a long label (e.g. an email address) wrap on small screens instead of overflowing. */
+  wrap?: boolean;
+  class?: string;
+}
+
+const {
+  label,
+  href,
+  variant = 'teal',
+  icon,
+  type = 'button',
+  external = false,
+  wrap = false,
+  class: className = '',
+} = Astro.props;
+
+const iconByVariant = {
+  teal: icon === 'right' ? 'arrow-right-14-teal.svg' : 'arrow-up-right-14-teal.svg',
+  white: 'arrow-up-right-14-white.svg',
+  mint: 'arrow-right-16-white.svg',
+  outline: '',
+};
+const showIcon = variant !== 'outline' && icon !== 'none';
+const iconSize = variant === 'mint' ? 16 : 14;
+
+const base =
+  'group inline-flex shrink-0 items-center rounded-pill font-display font-medium tracking-button transition-colors duration-200';
+const variants = {
+  teal: 'bg-teal border border-transparent text-white text-small leading-6 gap-2.5 py-2 pr-2 pl-4 hover:bg-navy',
+  white: 'bg-white border border-transparent text-navy text-button gap-2.5 h-14 pr-3.5 pl-[22px] hover:bg-mint-50',
+  mint: 'bg-mint-50 text-navy text-button gap-3 py-2 pr-2 pl-4 hover:bg-white',
+  outline: 'border border-white/30 text-white text-button h-14 px-[22px] hover:bg-white/10',
+};
+const dotClasses = {
+  teal: 'bg-white size-[30px]',
+  white: 'bg-teal size-[30px]',
+  mint: 'bg-teal size-8',
+  outline: '',
+};
+
+const wrapClasses = wrap
+  ? 'max-w-full text-left break-words max-sm:h-auto max-sm:min-h-14 max-sm:py-2 sm:whitespace-nowrap'
+  : 'whitespace-nowrap';
+const classes = `${base} ${wrapClasses} ${variants[variant]} ${className}`;
+const Tag = href ? 'a' : 'button';
+const attrs = href
+  ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
+  : { type };
+---
+
+<Tag class={classes} {...attrs}>
+  <span class={wrap ? 'min-w-0' : undefined}>{label}</span>
+  {
+    showIcon && (
+      <span
+        class={`grid place-items-center rounded-pill transition-transform duration-200 group-hover:translate-x-0.5 ${dotClasses[variant]}`}
+        aria-hidden="true"
+      >
+        <img src={`/images/icons/${iconByVariant[variant]}`} alt="" width={iconSize} height={iconSize} />
+      </span>
+    )
+  }
+</Tag>

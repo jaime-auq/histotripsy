@@ -1,0 +1,63 @@
+---
+// Two side-by-side link cards: one navy, one mint (Figma About 109:107, Partner With Us 139:1412).
+import Button from '../ui/Button.astro';
+
+export interface CtaCard {
+  tone: 'dark' | 'light';
+  eyebrow: string;
+  title: string;
+  text?: string;
+  button: { label: string; href: string; variant: 'teal' | 'mint'; external?: boolean };
+  /** Extra classes for the heading (e.g. max width). */
+  titleClass?: string;
+  /** Heading color class. Defaults to white (dark) or ink (light). */
+  titleColor?: string;
+  /** Color class for the small text. Defaults per tone. */
+  textClass?: string;
+  /** Let the heading block take the free height and center itself (About Hope Centers card). */
+  grow?: boolean;
+  /** Extra classes on the card itself, e.g. a border. */
+  cardClass?: string;
+}
+
+interface Props {
+  cards: [CtaCard, CtaCard];
+  class?: string;
+}
+
+const { cards, class: className = 'pt-12 pb-16 lg:pb-22' } = Astro.props;
+
+const card = 'flex flex-1 flex-col justify-center gap-7 rounded-2xl px-6 py-10 lg:h-[300px] lg:min-w-0 lg:pt-6 lg:pb-4';
+---
+
+<section class={className} aria-label="Learn more">
+  <div class="container-site flex flex-col gap-6 lg:flex-row lg:gap-14">
+    {
+      cards.map((c) => {
+        const dark = c.tone === 'dark';
+        return (
+          <div class={`${card} ${dark ? 'bg-navy' : 'bg-mint-50'} ${c.cardClass ?? ''}`} data-reveal>
+            <p class={`text-caption font-medium uppercase ${dark ? 'text-mint-200' : 'text-teal'}`}>{c.eyebrow}</p>
+            <div class={`flex flex-col gap-2 ${c.grow ? 'flex-1 justify-center' : ''}`}>
+              <h2
+                class={`font-display text-name tracking-normal ${c.titleColor ?? (dark ? 'text-white' : 'text-ink')} ${c.titleClass ?? ''}`}
+              >
+                {c.title}
+              </h2>
+              {c.text && (
+                <p class={`max-w-[523px] text-small font-medium ${c.textClass ?? 'text-slate-350'}`}>{c.text}</p>
+              )}
+            </div>
+            <Button
+              href={c.button.href}
+              label={c.button.label}
+              variant={c.button.variant}
+              external={c.button.external}
+              class="self-start"
+            />
+          </div>
+        );
+      })
+    }
+  </div>
+</section>

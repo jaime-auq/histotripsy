@@ -1,0 +1,51 @@
+---
+// "Vision" intro with image (Figma Technology 116:2003).
+import SectionHeader from '../ui/SectionHeader.astro';
+---
+
+<section class="py-16 lg:py-gutter" aria-labelledby="vision-title">
+  <div class="container-site flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
+    <SectionHeader
+      id="vision-title"
+      eyebrow="Vision"
+      title="A fundamental leap in how solid tumors can be treated"
+      class="lg:min-w-0 lg:flex-1"
+      data-reveal
+    >
+      <div class="flex flex-col gap-6 tracking-[-0.08px]">
+        <!-- Figma: "HistoSonics®". Trademark symbol removed per content rules. -->
+        <p>
+          Built on decades of research pioneered at the University of Michigan and commercialized by HistoSonics,
+          histotripsy represents a fundamental leap forward in how solid tumors can be treated, without incisions,
+          heat, or radiation.
+        </p>
+        <div class="flex flex-col gap-[26px] text-body leading-[26px]">
+          <p>
+            Histotripsy is a novel therapeutic ultrasound technique that uses focused acoustic energy to destroy
+            targeted tissue through controlled cavitation.
+          </p>
+          <p>
+            Unlike thermal ablation, radiofrequency, or ionizing radiation, histotripsy leverages short,
+            high-amplitude sound pulses to generate a precise “bubble cloud” within the treatment zone. The rapid
+            expansion and collapse of these microbubbles mechanically disintegrate cellular structures, turning tumor
+            tissue into acellular debris that is naturally cleared by the body.
+          </p>
+          <p>
+            This purely mechanical mechanism of action eliminates collateral thermal damage, preserves vital
+            structures such as vessels and ducts, and enables treatment near sensitive anatomical regions.
+          </p>
+        </div>
+      </div>
+    </SectionHeader>
+
+    <img
+      src="/images/technology/edison-console-room.webp"
+      alt="Edison System console with treatment screens in a clinical procedure room"
+      width="1192"
+      height="1250"
+      loading="lazy"
+      class="aspect-[576/604] w-full rounded-2xl bg-sand-100 object-cover lg:h-[604px] lg:w-auto lg:min-w-0 lg:flex-1"
+      data-reveal
+    />
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+// About page (Figma 109:2).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import TeamMembers from '../components/sections/TeamMembers.astro';
+import CtaCardPair from '../components/sections/CtaCardPair.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+
+// TODO(client): Figma heading says "Edison", not "Edison System". Confirm the heading.
+// TODO(client): Figma label is "See the timeline", but the Deployment Timeline page was
+// removed, so this links to Hope Centers (per project rules). Confirm label and target.
+---
+
+<BaseLayout
+  title="About | Histotripsy Enterprises"
+  description="At Histotripsy Enterprises, our mission is to bring the life-changing potential of histotripsy to patients who need it most. Meet the team behind the Hope Centers."
+>
+  <PageHero
+    eyebrow="Histotripsy Enterprises"
+    title="About Histotripsy"
+    deviceSrc="/images/shared/edison-device.webp"
+  >
+    <p>
+      At Histotripsy Enterprises, our mission is to bring the life-changing potential of histotripsy, a novel
+      non-invasive, non-thermal focused ultrasound technology, to patients who need it most.
+    </p>
+  </PageHero>
+  <TeamMembers />
+  <CtaCardPair
+    cards={[
+      {
+        tone: 'dark',
+        eyebrow: 'Technology & Science',
+        title: 'The Science Behind Edison',
+        text: "Learn how histotripsy works, the science behind the Edison System, and how it's reaching hospitals and communities nationwide.",
+        button: { label: 'See the timeline', href: '/hope-centers', variant: 'mint' },
+      },
+      {
+        tone: 'light',
+        eyebrow: 'Hope Centers',
+        title: 'Transforming Care Through Compassion and Innovation',
+        titleClass: 'max-w-[420px]',
+        grow: true,
+        button: { label: 'Explore Hope Centers', href: '/hope-centers', variant: 'teal' },
+      },
+    ]}
+  />
+  <ContactSection />
+</BaseLayout>

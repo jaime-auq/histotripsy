@@ -1,0 +1,83 @@
+---
+// FAQ (Figma Home 81:492). Financing (204:1085) passes its own title, questions and card copy.
+import Accordion, { type AccordionItem } from '../ui/Accordion.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  /** Where 'Contact Us' goes. On the Contact page it jumps to the form. */
+  contactHref?: string;
+  title?: string;
+  items?: AccordionItem[];
+  cardTitle?: string;
+  cardText?: string;
+  /** Unique group name so only one answer is open at a time. */
+  name?: string;
+  id?: string;
+  class?: string;
+}
+
+const defaultFaqs: AccordionItem[] = [
+  {
+    question: 'What is histotripsy?',
+    answer:
+      'Histotripsy is a novel therapeutic ultrasound technique that uses focused acoustic energy to mechanically destroy targeted tissue through controlled cavitation, without incisions, heat or radiation.',
+  },
+  {
+    question: 'What is the relationship with HistoSonics?',
+    // Figma: "Edison Histotripsy System" / "Edison system" -> "Edison System" per content rules.
+    answer:
+      'HistoSonics developed and manufactures the Edison System. Histotripsy Enterprises helps hospitals and surgical centers access the Edison System and builds the Hope Centers network that offers it to patients.',
+  },
+  {
+    question: 'How can my hospital or medical group offer histotripsy?',
+    answer:
+      'We partner with hospitals, ambulatory surgical centers and healthcare organizations to help them acquire an Edison System. Visit our <a href="/partners">Partner With Us</a> page or contact our team to start the conversation.',
+  },
+  {
+    question: 'What is a Hope Center?',
+    answer:
+      'A Hope Center is more than a treatment site. It combines state-of-the-art histotripsy systems with a warm, home-like atmosphere and concierge-style patient support, from consultation to recovery.',
+  },
+  {
+    question: 'Where can I find a Hope Center?',
+    // TODO(client): Figma pointed to the removed "deployment timeline". Now links to Hope Centers.
+    // Confirm the "through 2028" date is approved.
+    answer:
+      'Hope Centers are being rolled out in phases through 2028. See our <a href="/hope-centers">Hope Centers</a> page for the current status of each phase.',
+  },
+];
+
+const {
+  contactHref = '/contact',
+  title = 'Questions we get often.',
+  items = defaultFaqs,
+  cardTitle = 'Still have a question?',
+  cardText = 'Our team is ready to help hospitals, physicians and patients.',
+  name = 'home-faq',
+  id,
+  class: className = 'py-16 lg:py-section',
+} = Astro.props;
+---
+
+<section id={id} class={`scroll-mt-20 bg-white ${className}`} aria-labelledby="faq-title">
+  <!-- Mobile order: heading, questions, card. Desktop: heading + card left, questions right. -->
+  <div class="container-site grid gap-10 lg:grid-cols-2 lg:grid-rows-[1fr_auto]">
+    <div class="flex flex-col gap-4" data-reveal>
+      <p class="eyebrow text-teal">FAQ</p>
+      <h2 id="faq-title" class="font-display text-h2-sm text-ink md:text-h2">{title}</h2>
+    </div>
+
+    <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1" data-reveal>
+      <Accordion items={items} name={name} />
+    </div>
+
+    <!-- TODO(client): Figma uses Manrope for this title; not in the type system, using Plus Jakarta Sans. -->
+    <div class="flex flex-col gap-6 self-end rounded-xl border border-slate-100 bg-navy p-6 lg:max-w-[532px]">
+      <div class="flex flex-col gap-2 text-white">
+        <p class="text-title leading-[21px] font-medium tracking-[-0.264px]">{cardTitle}</p>
+        <p class="text-small leading-[23px] opacity-70">{cardText}</p>
+      </div>
+      <Button href={contactHref} label="Contact Us" variant="mint" class="self-start" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,135 @@
+---
+// Financing page (Figma 204:565).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import FinancingSteps from '../components/sections/FinancingSteps.astro';
+import WaysToPay from '../components/sections/WaysToPay.astro';
+import PartnershipModelCards from '../components/sections/PartnershipModelCards.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CtaCardPair from '../components/sections/CtaCardPair.astro';
+import type { AccordionItem } from '../components/ui/Accordion.astro';
+import { CONTACT_EMAIL } from '../data/navigation';
+
+// FAQ answers. Only the first one exists in Figma; the others in Figma are placeholders copied
+// from the Home FAQ. These are built only from copy already on this page and the partnership
+// pages. No prices (content rules).
+// TODO(client): review and approve all Financing FAQ answers.
+const faqs: AccordionItem[] = [
+  {
+    question: 'Will insurance cover my treatment?',
+    answer:
+      'It depends on your insurance plan. Call your insurance company to check, and your Hope Center can help you with the next steps.',
+  },
+  {
+    question: 'How much does histotripsy cost?',
+    answer:
+      'Costs depend on your treatment and your insurance plan. A patient coordinator at your Hope Center can review the costs with you before treatment.',
+  },
+  {
+    question: 'Do you offer payment plans?',
+    answer:
+      'Some Hope Centers may offer plans to spread the cost over time, and financing through a third-party provider may be available. Ask your Hope Center about your options.',
+  },
+  {
+    question: 'Does my facility need to buy the Edison System?',
+    answer:
+      'No. Our partnership models are designed to lower that barrier, with options that have no upfront cost for the system. See our <a href="/partnership-models">Partnership Models</a> page.',
+  },
+  {
+    question: 'Who do I contact about financing?',
+    answer: `Patients can talk with a patient coordinator at their Hope Center. Facilities can contact our team at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`,
+  },
+];
+
+const tags = [
+  { label: 'For patients', href: '#patients' },
+  { label: 'For facilities', href: '#facilities' },
+  { label: 'FAQ', href: '#faq' },
+];
+
+// TODO(client): "Meet the partner center already bringing histotripsy to patients" implies an
+// existing partner center (same copy as Partner With Us). Confirm before launch.
+---
+
+<BaseLayout
+  title="Financing | Histotripsy Enterprises"
+  description="How financing works for patients planning histotripsy treatment and for facilities that want to offer the Edison System."
+>
+  <PageHero
+    eyebrow="Financing"
+    title="Clear paths to paying for care"
+    titleMaxWidth={686}
+    still={false}
+    sideFade={{ from: '61.8%', to: '95.5%' }}
+    deviceSrc="/images/financing/hero-coordinator.webp"
+    deviceWidth={1024}
+    deviceHeight={576}
+    deviceClass="inset-0 size-full object-cover object-bottom opacity-70 lg:inset-auto lg:top-[-164px] lg:left-[56px] lg:h-[876px] lg:w-[1590px]"
+  >
+    <p class="max-w-[531px]">
+      Whether you are a patient planning treatment or a facility that wants to offer histotripsy, here is how financing
+      works.
+    </p>
+    <ul class="flex flex-wrap gap-2 pt-6">
+      {
+        tags.map((t) => (
+          <li>
+            <a
+              href={t.href}
+              class="flex h-[34px] items-center rounded-pill border border-white/20 px-3 text-caption leading-5 font-semibold tracking-eyebrow text-white transition-colors hover:border-white/60 hover:bg-white/10"
+            >
+              {t.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </PageHero>
+  <FinancingSteps />
+  <WaysToPay />
+  <PartnershipModelCards
+    id="facilities"
+    variant="white"
+    eyebrow="For hospitals & facilities"
+    title="Access the Edison System<br />without a big upfront cost"
+    intro="Our partnership models lower your risk, so your facility can offer histotripsy sooner."
+    texts={{
+      'pay-per-case': 'No upfront cost for the system. You pay for each procedure.',
+      'fmv-lease': 'A predictable lease with maintenance and supplies included.',
+      'joint-venture': 'Shared ownership, with the equipment funded by us.',
+    }}
+  />
+  <FAQ
+    id="faq"
+    class="pt-16 pb-16 lg:pb-section"
+    title="Financing questions"
+    items={faqs}
+    name="financing-faq"
+    cardTitle="Have a question about cost?"
+    cardText="Our team can help patients and facilities find the right option."
+  />
+  <CtaCardPair
+    class="pb-16 lg:pb-section"
+    cards={[
+      {
+        tone: 'light',
+        eyebrow: 'Research & news',
+        title: 'Our news and the research behind histotripsy',
+        titleColor: 'text-navy',
+        titleClass: 'max-w-[400px]',
+        text: 'Updates from Histotripsy Enterprises and a look at the science',
+        textClass: 'text-slate-425',
+        cardClass: 'border border-mint-400',
+        button: { label: 'Go to Research & News', href: '/blog', variant: 'teal' },
+      },
+      {
+        tone: 'dark',
+        eyebrow: 'Hope centers',
+        title: 'See our Hope Centers',
+        text: 'Meet the partner center already bringing histotripsy to patients',
+        textClass: 'text-slate-425',
+        button: { label: 'Explore Hope Centers', href: '/hope-centers', variant: 'mint' },
+      },
+    ]}
+  />
+</BaseLayout>

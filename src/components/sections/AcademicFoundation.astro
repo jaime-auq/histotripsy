@@ -1,0 +1,40 @@
+---
+// "Academic Foundation" + current R&D focus (Figma Technology 126:2877).
+import SectionHeader from '../ui/SectionHeader.astro';
+import CheckList, { type CheckItem } from '../ui/CheckList.astro';
+
+const focus: CheckItem[] = [
+  { text: 'Extending applications to kidney, pancreas, breast, and brain tumors.' },
+  { text: 'Optimizing dual-frequency pulse regimes to enhance cavitation precision.' },
+  { text: 'Integrating AI-driven treatment mapping and acoustic feedback loops.' },
+  { text: 'Studying immune modulation effects in combination with checkpoint inhibitors.' },
+];
+---
+
+<section class="bg-mint-50 py-16 lg:py-gutter" aria-labelledby="academic-title">
+  <div class="container-site flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-14">
+    <SectionHeader
+      id="academic-title"
+      eyebrow="Research & Development"
+      title="Academic Foundation"
+      class="lg:min-w-0 lg:flex-1"
+      data-reveal
+    >
+      <div class="flex max-w-[482px] flex-col gap-4">
+        <p>
+          Histotripsy originated from decades of acoustic physics and biomedical engineering research at the University
+          of Michigan, led by the Histotripsy Research Group.
+        </p>
+        <p class="text-small">
+          Their work established the foundational physics of bubble dynamics, pulse sequencing, and tissue interactions
+          that underpin current and modern clinical systems.
+        </p>
+      </div>
+    </SectionHeader>
+
+    <div class="flex flex-col gap-8 lg:w-[584px] lg:shrink-0" data-reveal>
+      <h3 class="eyebrow text-teal">Current R&amp;D Focus</h3>
+      <CheckList items={focus} />
+    </div>
+  </div>
+</section>

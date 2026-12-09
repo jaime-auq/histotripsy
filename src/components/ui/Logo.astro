@@ -1,0 +1,30 @@
+---
+// Histotripsy Enterprises logo (Figma 230:144 header / 113:1935 footer).
+// Mark is SVG; wordmark and slogan are PNG layers stacked in the same box.
+interface Props {
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { tone = 'dark', class: className = '' } = Astro.props;
+const light = tone === 'light';
+---
+
+<a href="/" class={`inline-flex shrink-0 items-center gap-[13px] ${className}`} aria-label="Histotripsy Enterprises home">
+  <img
+    src={light ? '/images/brand/logo-mark-white.svg' : '/images/brand/logo-mark.svg'}
+    alt=""
+    width="43"
+    height="34"
+    class="h-[34.36px] w-[42.78px]"
+  />
+  <span class="relative block h-[30.14px] w-[191.13px]" aria-hidden="true">
+    <img src="/images/brand/logo-slogan.png" alt="" width="191" height="30" class="absolute inset-0 size-full object-cover" />
+    <img
+      src={light ? '/images/brand/logo-text-white.png' : '/images/brand/logo-text.png'}
+      alt=""
+      width="191"
+      height="30"
+      class="absolute inset-0 size-full object-cover"
+    />
+  </span>
+</a>

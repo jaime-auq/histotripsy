@@ -1,0 +1,89 @@
+---
+// "The Edison System" platform section (Figma Technology 116:2102).
+import SectionHeader from '../ui/SectionHeader.astro';
+import CheckList, { type CheckItem } from '../ui/CheckList.astro';
+import { HISTOSONICS_URL } from '../../data/navigation';
+
+const features: CheckItem[] = [
+  { title: 'Real-time imaging and monitoring', text: 'Treatment visualization and endpoint validation' },
+  { title: 'Non-invasive delivery', text: 'No needles, catheters, or incisions required' },
+  { title: 'Precision beam control', text: 'Treatment zone confined to the targeted volume' },
+  { title: 'Automated feedback', text: 'Acoustic signatures confirm completion of ablation' },
+  { title: 'Scalable design', text: 'Adaptable for different organ systems and clinical settings' },
+];
+
+// TODO(client): regulatory claims (FDA clearance year, indications under evaluation, global expansion)
+// come from Figma. Confirm they are approved before launch.
+const milestones: CheckItem[] = [
+  { text: 'U.S. FDA clearance for liver tumor ablation (2023).' },
+  { text: 'Ongoing clinical evaluation in kidney, pancreatic, and metastatic disease applications.' },
+  { text: 'Global expansion initiatives underway in collaboration with leading research centers.' },
+];
+---
+
+<section class="py-16 lg:py-section" aria-labelledby="platform-title">
+  <div class="container-site flex flex-col gap-12 lg:gap-16">
+    <div class="flex flex-col gap-10 lg:flex-row lg:items-start">
+      <img
+        src="/images/technology/edison-platform-screen.webp"
+        alt="Edison System treatment screen showing a liver scan with the planned treatment zone"
+        width="1021"
+        height="695"
+        loading="lazy"
+        class="aspect-[679/462] w-full rounded-md bg-black-soft object-cover lg:h-[462px] lg:w-auto lg:min-w-0 lg:flex-1"
+        data-reveal
+      />
+
+      <div class="flex flex-col gap-8 lg:h-[458px] lg:w-[481px] lg:shrink-0" data-reveal>
+        <!-- Figma: "The Edison® System". Trademark symbol removed per content rules. -->
+        <SectionHeader id="platform-title" eyebrow="The platform" title="The Edison System" class="lg:flex-1">
+          <div class="flex flex-col gap-4">
+            <p class="text-body leading-[26px]">
+              Developed by HistoSonics, is the first commercial histotripsy platform cleared by the U.S. FDA for liver
+              tissue ablation.
+            </p>
+            <!-- TODO(client): Figma repeats the sentence above in a smaller size. Kept as designed; confirm or remove. -->
+            <p class="text-small leading-5">
+              The Edison System, developed by HistoSonics, is the first commercial histotripsy platform cleared by the
+              U.S. FDA for liver tissue ablation.
+            </p>
+          </div>
+        </SectionHeader>
+
+        <a
+          href={HISTOSONICS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group relative isolate flex flex-col gap-3 overflow-hidden rounded-md bg-mint-50 px-6 py-5 transition-colors hover:bg-mint-100 sm:h-32 sm:flex-row sm:items-center sm:gap-[15px]"
+        >
+          <img
+            src="/images/technology/histosonics-card-bg.webp"
+            alt=""
+            width="1024"
+            height="512"
+            loading="lazy"
+            class="absolute top-[-93px] left-[-22px] -z-10 h-[360px] w-[720px] max-w-none object-cover opacity-18 mix-blend-multiply"
+          />
+          <span class="flex flex-col gap-2 sm:w-[265px] sm:shrink-0">
+            <span class="eyebrow text-teal">HistoSonics</span>
+            <span class="font-display text-h4 text-navy">The Edison System, developed by HistoSonics</span>
+          </span>
+          <span class="text-small leading-[22.5px] tracking-[-0.08px] text-teal group-hover:underline">
+            Visit histosonics.com ↗<span class="sr-only"> (opens in a new tab)</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid gap-10 lg:grid-cols-[545px_1fr] lg:gap-0">
+      <div class="flex flex-col gap-8 lg:min-h-[462px] lg:border-r lg:border-slate-50 lg:pt-7" data-reveal>
+        <h3 class="eyebrow text-teal">The platform</h3>
+        <CheckList items={features} />
+      </div>
+      <div class="flex flex-col gap-8 lg:pt-7 lg:pb-9 lg:pl-[86px]" data-reveal>
+        <h3 class="eyebrow text-teal">Regulatory Milestones</h3>
+        <CheckList items={milestones} />
+      </div>
+    </div>
+  </div>
+</section>

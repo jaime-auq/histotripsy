@@ -1,0 +1,81 @@
+---
+// Vision section (Figma 21:116).
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const images = [
+  { src: '/images/home/vision-care-team.webp', w: 700, h: 587, alt: 'Clinician adjusting settings on a treatment console touchscreen', pos: 'object-center' },
+  { src: '/images/home/vision-radiologist.webp', w: 1300, h: 731, alt: 'Physician showing a scan on a tablet to a colleague', pos: 'object-[64%_center]' },
+  { src: '/images/home/vision-lounge.webp', w: 683, h: 1024, alt: 'Older couple enjoying a sunny day out together', pos: 'object-center' },
+  { src: '/images/home/vision-holding-hands.webp', w: 683, h: 1024, alt: 'Two people holding hands in support', pos: 'object-center' },
+];
+
+// TODO(client): "promise of same day results" and "world's first ... in the US" are
+// medical claims taken from Figma. Confirm they are approved before launch.
+const features = [
+  {
+    title: 'Cutting-Edge Treatment',
+    text: 'At Histotripsy, we offer state-of-the-art histotripsy treatment with the promise of same day results, ensuring the highest accuracy and precision in targeting liver tumors.',
+  },
+  {
+    title: 'Expertise and Precision',
+    text: 'Our team of experts ensures the highest level of accuracy and precision in histotripsy treatment, providing patients with the confidence they need in their care.',
+  },
+  {
+    title: 'Comprehensive Care',
+    text: 'Patients at Histotripsy Enterprises receive excellent comprehensive care and support, including assistance with travel certificates for their treatment visits.',
+  },
+  {
+    title: 'Accessible Treatment',
+    text: 'Experience convenient and efficient access for histotripsy treatment, ensuring a seamless and comfortable experience for our patients.',
+  },
+];
+---
+
+<section class="py-16 lg:py-section" aria-labelledby="vision-title">
+  <div class="container-site">
+    <SectionHeader
+      id="vision-title"
+      eyebrow="Vision"
+      title="Histotripsy Enterprises: transforming the future of cancer care through precision, compassion, and access."
+      class="max-w-[687px]"
+      data-reveal
+    >
+      <p class="tracking-[-0.08px]">We believe every patient deserves advanced treatment that heals without harm.</p>
+      <p class="tracking-[-0.08px]">
+        Our vision is to redefine oncologic care through the safe, precise, and accessible application of histotripsy,
+        the world's first non-invasive, non-thermal focused ultrasound technology for tissue ablation in the US.
+      </p>
+    </SectionHeader>
+
+    <div class="grid grid-cols-2 gap-4 pt-14 md:gap-6 lg:grid-cols-[276fr_284fr_284fr_284fr]" data-reveal>
+      {
+        images.map((img) => (
+          <figure class="overflow-hidden rounded-md bg-sand-100">
+            <img
+              src={img.src}
+              alt={img.alt}
+              width={img.w}
+              height={img.h}
+              loading="lazy"
+              class={`aspect-[276/340] h-full w-full object-cover lg:h-[340px] lg:aspect-auto ${img.pos}`}
+            />
+          </figure>
+        ))
+      }
+    </div>
+
+    <ol class="grid gap-8 pt-12 sm:grid-cols-2 md:gap-6 lg:grid-cols-[276fr_284fr_284fr_284fr]">
+      {
+        features.map((f, i) => (
+          <li class="flex flex-col gap-2 lg:first:pr-7" data-reveal>
+            <h3 class="flex gap-[6px] text-title leading-[18px]">
+              <span class="font-semibold text-teal">{`0${i + 1}.`}</span>
+              <span class="font-display font-medium text-ink">{f.title}</span>
+            </h3>
+            <p class="pt-2 text-small text-slate-500">{f.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

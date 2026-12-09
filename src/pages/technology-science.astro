@@ -1,0 +1,67 @@
+---
+// Technology & Science page (Figma 116:1951).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import TechVision from '../components/sections/TechVision.astro';
+import MechanismOfAction from '../components/sections/MechanismOfAction.astro';
+import TechPlatform from '../components/sections/TechPlatform.astro';
+import TrialHighlights from '../components/sections/TrialHighlights.astro';
+import ComparisonTable from '../components/sections/ComparisonTable.astro';
+import AcademicFoundation from '../components/sections/AcademicFoundation.astro';
+import HopeCentersBackbone from '../components/sections/HopeCentersBackbone.astro';
+import ImageBanner from '../components/sections/ImageBanner.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+---
+
+<BaseLayout
+  title="Technology & Science | Histotripsy Enterprises"
+  description="How histotripsy works, the science behind the Edison System developed by HistoSonics, and how it compares with conventional therapies."
+>
+  <!-- TODO(client): "the world's first non-invasive, non-thermal focused ultrasound platform" is a claim from Figma; confirm. -->
+  <PageHero
+    eyebrow="Precision. Power. Healing."
+    title="Technology<br />&amp; Science"
+    deviceSrc="/images/technology/hero-console.webp"
+    deviceWidth={1672}
+    deviceHeight={921}
+    deviceClass="inset-0 size-full object-cover lg:inset-auto lg:top-[-81px] lg:left-0 lg:h-[793px] lg:w-full"
+  >
+    <p class="max-w-[531px]">
+      Histotripsy Enterprises is expanding access to next-generation oncologic care by equipping hospitals and surgery
+      centers with the world’s first non-invasive, non-thermal focused ultrasound platform for precise tissue ablation.
+    </p>
+  </PageHero>
+  <TechVision />
+  <MechanismOfAction />
+  <TechPlatform />
+  <TrialHighlights />
+  <ComparisonTable />
+  <AcademicFoundation />
+  <HopeCentersBackbone />
+  <ImageBanner
+    id="outlook-title"
+    title="Future Outlook"
+    titleWidth={457}
+    class="pt-6 pb-16 lg:pt-[22px] lg:pb-gutter"
+    image={{
+      src: '/images/technology/future-outlook.webp',
+      width: 1024,
+      height: 576,
+      alt: 'Clinicians reviewing a scan on a screen in a dim treatment room',
+    }}
+    imageClass="object-bottom"
+    imageOpacity="opacity-82"
+    fade={{ angle: '88.96deg', from: '33.3%', to: '69.7%' }}
+  >
+    <div class="flex max-w-[469px] flex-col gap-7">
+      <p>
+        Histotripsy stands at the intersection of biomedical engineering, oncology, and patient experience.
+      </p>
+      <p class="text-body leading-7 text-slate-200">
+        With continued collaboration between academia, industry, and healthcare partners, the therapy is poised to
+        expand into multi-organ indications and broader therapeutic applications.
+      </p>
+    </div>
+  </ImageBanner>
+  <ContactSection />
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+// "Compare the models" table (Figma Partnership models 147:1131). Column order follows Figma.
+// No pricing on purpose (content rules). Scrolls sideways inside its frame on small screens.
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const models = ['Joint Venture', 'Pay Per Case', 'FMV Lease'];
+const rows: [string, string, string, string][] = [
+  ['How you pay', 'An equity contribution', 'A fee per procedure', 'A monthly lease'],
+  ['Equipment', 'Funded by Histotripsy Enterprises', 'Provided, no upfront cost', 'Provided'],
+  ['Ownership', 'Shared ownership', 'Optional, with Path to Own', 'Path to Own'],
+  [
+    'What’s included',
+    'Extra capital, patient coordination, engineering and software support',
+    'Consumables stocked and refilled',
+    'Maintenance, consumables and supply chain',
+  ],
+];
+---
+
+<section class="bg-mint-50 py-16 lg:py-section" aria-labelledby="compare-title">
+  <div class="container-site flex flex-col gap-12">
+    <SectionHeader id="compare-title" eyebrow="Side by side" title="Compare the models" data-reveal>
+      <p class="max-w-[482px]">A quick look at how each model works. Our team will share the full details with you.</p>
+    </SectionHeader>
+
+    <div
+      class="overflow-x-auto rounded-2xl border border-slate-200 bg-white"
+      role="region"
+      aria-labelledby="compare-title"
+      tabindex="0"
+      data-reveal
+    >
+      <table class="w-full min-w-[900px] table-fixed border-collapse text-left">
+        <caption class="sr-only">Partnership models compared: Joint Venture, Pay Per Case and FMV Lease</caption>
+        <colgroup>
+          <col class="w-[213px]" />
+          <col class="w-[362px]" />
+          <col class="w-[317px]" />
+          <col />
+        </colgroup>
+        <thead>
+          <tr class="h-[58px] bg-teal font-display text-lead leading-[26px] font-medium text-white">
+            <td></td>
+            {models.map((m) => <th scope="col" class="pl-12 font-medium">{m}</th>)}
+          </tr>
+        </thead>
+        <tbody class="text-body leading-[26px]">
+          {
+            rows.map(([label, ...values]) => (
+              <tr class="border-b border-slate-400/20 last:border-b-0">
+                <th scope="row" class="py-[25px] pl-12 align-top font-medium text-ink uppercase">
+                  {label}
+                </th>
+                {values.map((v) => (
+                  <td class="py-[25px] pr-12 pl-12 align-top text-slate-500">{v}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-lead text-slate-500">Terms and details vary by partner and are confirmed with our team.</p>
+  </div>
+</section>

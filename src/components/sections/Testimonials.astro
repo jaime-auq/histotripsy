@@ -1,0 +1,145 @@
+---
+// Voices from our community (Figma 21:399). Swiper carousel, centered slides bleeding to the edges.
+import SectionHeader from '../ui/SectionHeader.astro';
+
+// TODO(client): Figma layers are named "Approved testimonial from a patient, family member...".
+// These quotes, names, roles and photos are placeholders. Replace with approved testimonials
+// (with consent) before launch. Do not publish as-is.
+const testimonials = [
+  {
+    quote:
+      'What stands out is the communication. I get clear updates on my patients at every step, which makes referring them to a Hope Center easy.',
+    name: 'Dr. Daniel Reinders',
+    role: 'Referring Physician',
+    img: '/images/home/testimonial-1.webp',
+    w: 600,
+    h: 400,
+    pos: 'object-center',
+  },
+  {
+    quote:
+      'From the first call, someone was there to guide us. They helped with scheduling, travel and every question we had. We never felt alone in the process.',
+    name: 'Maria G. Wells',
+    role: 'Liver cancer patient',
+    img: '/images/home/testimonial-2.webp',
+    w: 1000,
+    h: 563,
+    pos: 'object-[69%_center]',
+  },
+  {
+    quote:
+      'Histotripsy Enterprises made the path to offering this technology simple. Their team helped and supported us from the first conversation through planning.',
+    name: 'Johan Sherman',
+    role: 'Liver cancer son',
+    img: '/images/home/testimonial-3.webp',
+    w: 900,
+    h: 600,
+    pos: 'object-[29%_center]',
+  },
+];
+---
+
+<section class="overflow-hidden bg-navy pt-16 pb-20 lg:pt-section lg:pb-30" aria-labelledby="testimonials-title">
+  <div class="container-site flex flex-col gap-14">
+    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <SectionHeader
+        id="testimonials-title"
+        eyebrow="Testimonials"
+        title="Voices from our community"
+        tone="dark"
+        data-reveal
+      >
+        <p class="max-w-[551px]">
+          Behind every Hope Center are people: patients, families and the care teams who support them. Here is what
+          they share about their experience with Histotripsy Enterprises.
+        </p>
+      </SectionHeader>
+
+      <div class="flex shrink-0 gap-4" data-testimonial-controls>
+        <button
+          type="button"
+          class="grid size-10 place-items-center rounded-pill border border-mint-400 transition-opacity hover:bg-white/10 disabled:cursor-default disabled:opacity-60"
+          aria-label="Previous testimonial"
+          data-prev
+        >
+          <img src="/images/icons/arrow-right-20-white.svg" alt="" width="20" height="20" class="rotate-180" />
+        </button>
+        <button
+          type="button"
+          class="grid size-10 place-items-center rounded-pill border border-mint-400 transition-opacity hover:bg-white/10 disabled:cursor-default disabled:opacity-60"
+          aria-label="Next testimonial"
+          data-next
+        >
+          <img src="/images/icons/arrow-right-20-white.svg" alt="" width="20" height="20" />
+        </button>
+      </div>
+    </div>
+
+    <div class="swiper testimonials-swiper !overflow-visible" aria-roledescription="carousel" aria-label="Testimonials">
+      <div class="swiper-wrapper">
+        {
+          testimonials.map((t, i) => (
+            <div
+              class="swiper-slide !h-auto !w-[min(584px,calc(100vw-40px))]"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${testimonials.length}`}
+            >
+            <figure class="flex h-full flex-col gap-6 rounded-lg bg-mint-50 p-5 sm:h-[300px] sm:flex-row">
+              <img
+                src={t.img}
+                alt={`Portrait of ${t.name}`}
+                width={t.w}
+                height={t.h}
+                loading="lazy"
+                class={`h-[260px] w-full shrink-0 rounded-sm object-cover sm:w-[200px] ${t.pos}`}
+              />
+              <div class="flex flex-1 flex-col justify-between sm:pb-4">
+                <blockquote class="relative pt-10">
+                  <span
+                    class="absolute top-[-12px] left-[-5px] font-body text-quote-mark text-teal"
+                    aria-hidden="true"
+                  >
+                    &ldquo;
+                  </span>
+                  <p class="font-display text-quote text-navy">{t.quote}</p>
+                </blockquote>
+                <figcaption class="pt-6">
+                  <p class="text-small leading-6 font-medium text-ink">{t.name}</p>
+                  <p class="text-caption text-slate-500">{t.role}</p>
+                </figcaption>
+              </div>
+            </figure>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { Navigation, Keyboard, A11y } from 'swiper/modules';
+  import 'swiper/css';
+
+  const el = document.querySelector<HTMLElement>('.testimonials-swiper');
+  const controls = document.querySelector<HTMLElement>('[data-testimonial-controls]');
+  if (el && controls) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    new Swiper(el, {
+      modules: [Navigation, Keyboard, A11y],
+      slidesPerView: 'auto',
+      centeredSlides: true,
+      spaceBetween: 24,
+      initialSlide: 1,
+      speed: reduce ? 0 : 500,
+      keyboard: { enabled: true, onlyInViewport: true },
+      navigation: {
+        prevEl: controls.querySelector<HTMLElement>('[data-prev]'),
+        nextEl: controls.querySelector<HTMLElement>('[data-next]'),
+        disabledClass: 'is-disabled',
+      },
+      a11y: { enabled: true, slideRole: 'group' },
+    });
+  }
+</script>

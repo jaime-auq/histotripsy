@@ -1,0 +1,90 @@
+---
+// Mobile / tablet menu (below 1280px).
+// TODO(client): no mobile menu exists in Figma. This is a simple placeholder
+// built with existing tokens. Replace when the mobile design is ready.
+import Button from '../ui/Button.astro';
+import { mainNav, headerCta, isGroup } from '../../data/navigation';
+---
+
+<div class="xl:hidden">
+  <button
+    type="button"
+    class="relative grid size-11 place-items-center rounded-pill text-navy"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+    aria-label="Open menu"
+    data-mobile-toggle
+  >
+    <span class="flex w-6 flex-col gap-[5px]" aria-hidden="true">
+      <span
+        class="h-0.5 w-full rounded-pill bg-navy transition-transform duration-200 [[aria-expanded=true]_&]:translate-y-[7px] [[aria-expanded=true]_&]:rotate-45"
+      ></span>
+      <span class="h-0.5 w-full rounded-pill bg-navy transition-opacity duration-200 [[aria-expanded=true]_&]:opacity-0"></span>
+      <span
+        class="h-0.5 w-full rounded-pill bg-navy transition-transform duration-200 [[aria-expanded=true]_&]:-translate-y-[7px] [[aria-expanded=true]_&]:-rotate-45"
+      ></span>
+    </span>
+  </button>
+
+  <div
+    id="mobile-menu"
+    class="absolute inset-x-0 top-full hidden h-[calc(100dvh-79px)] overflow-y-auto border-t border-sand-200 bg-white"
+    data-mobile-menu
+  >
+    <nav aria-label="Mobile" class="container-site flex flex-col gap-8 py-8">
+      <ul class="flex flex-col">
+        {
+          mainNav.map((entry) =>
+            isGroup(entry) ? (
+              <li class="border-b border-mint-100 py-4">
+                <p class="eyebrow pb-2 text-slate-400">{entry.label}</p>
+                <ul class="flex flex-col">
+                  {entry.items.map((item) => (
+                    <li>
+                      <a href={item.href} class="block py-2 font-display text-title font-medium text-navy hover:text-teal">
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li class="border-b border-mint-100">
+                <a href={entry.href} class="block py-4 font-display text-title font-medium text-navy hover:text-teal">
+                  {entry.label}
+                </a>
+              </li>
+            ),
+          )
+        }
+      </ul>
+      <Button href={headerCta.href} label={headerCta.label} variant="teal" icon="right" class="self-start" />
+    </nav>
+  </div>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.classList.toggle('hidden', !open);
+      document.documentElement.classList.toggle('overflow-hidden', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Close if the viewport grows to desktop while open.
+    window.matchMedia('(min-width: 80rem)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+</script>

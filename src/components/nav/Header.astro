@@ -1,0 +1,145 @@
+---
+// Site header (Figma 230:142). Desktop nav from xl (1280px); below that the MobileMenu.
+// TODO(client): dropdown panel styling is not in Figma; built with existing tokens.
+import Logo from '../ui/Logo.astro';
+import Button from '../ui/Button.astro';
+import MobileMenu from './MobileMenu.astro';
+import { mainNav, headerCta, isGroup } from '../../data/navigation';
+
+// Strip the base path (GitHub Pages preview lives under /histotripsy-web) so "/about" still matches.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const current = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => current === href;
+---
+
+<header class="relative z-40 border-b border-sand-200 bg-white">
+  <div class="container-site flex h-[78px] items-center justify-between">
+    <Logo />
+
+    <nav aria-label="Main" class="hidden items-center gap-8 xl:flex">
+      <ul class="flex items-center gap-8">
+        {
+          mainNav.map((entry, i) =>
+            isGroup(entry) ? (
+              <li class="relative" data-dropdown>
+                <button
+                  type="button"
+                  class="flex items-center gap-1 text-small font-medium text-slate-700 transition-colors hover:text-teal"
+                  aria-expanded="false"
+                  aria-controls={`nav-menu-${i}`}
+                  data-dropdown-trigger
+                >
+                  {entry.label}
+                  <img
+                    src="/images/icons/chevron-down.svg"
+                    alt=""
+                    width="16"
+                    height="29"
+                    class="transition-transform duration-200 [[aria-expanded=true]>&]:rotate-180"
+                  />
+                </button>
+                <div
+                  id={`nav-menu-${i}`}
+                  class="invisible absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 [[data-open]>&]:visible [[data-open]>&]:opacity-100"
+                  data-dropdown-menu
+                >
+                  <ul class="min-w-[220px] rounded-md border border-sand-200 bg-white p-2 shadow-lg">
+                    {entry.items.map((item) => (
+                      <li>
+                        <a
+                          href={item.href}
+                          class="block rounded-xs px-3 py-2 text-small font-medium text-slate-700 hover:bg-mint-50 hover:text-teal"
+                          aria-current={isCurrent(item.href) ? 'page' : undefined}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={entry.href}
+                  class="text-small font-medium text-slate-700 transition-colors hover:text-teal aria-[current=page]:text-teal"
+                  aria-current={isCurrent(entry.href) ? 'page' : undefined}
+                >
+                  {entry.label}
+                </a>
+              </li>
+            ),
+          )
+        }
+      </ul>
+      <Button href={headerCta.href} label={headerCta.label} variant="teal" icon="right" />
+    </nav>
+
+    <MobileMenu />
+  </div>
+</header>
+
+<script>
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-dropdown]'));
+  const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function setOpen(dd: HTMLElement, open: boolean) {
+    const trigger = dd.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+    trigger?.setAttribute('aria-expanded', String(open));
+    dd.toggleAttribute('data-open', open);
+  }
+  const closeAll = (except?: HTMLElement) => dropdowns.forEach((d) => d !== except && setOpen(d, false));
+
+  dropdowns.forEach((dd) => {
+    const trigger = dd.querySelector<HTMLButtonElement>('[data-dropdown-trigger]')!;
+    const links = () => Array.from(dd.querySelectorAll<HTMLAnchorElement>('[data-dropdown-menu] a'));
+
+    trigger.addEventListener('click', () => {
+      const open = !dd.hasAttribute('data-open');
+      closeAll(dd);
+      setOpen(dd, open);
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        closeAll(dd);
+        setOpen(dd, true);
+        links()[0]?.focus();
+      }
+    });
+
+    dd.addEventListener('keydown', (e) => {
+      const items = links();
+      const idx = items.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'Escape') {
+        setOpen(dd, false);
+        trigger.focus();
+      } else if (e.key === 'ArrowDown' && idx > -1) {
+        e.preventDefault();
+        items[(idx + 1) % items.length].focus();
+      } else if (e.key === 'ArrowUp' && idx > -1) {
+        e.preventDefault();
+        items[(idx - 1 + items.length) % items.length].focus();
+      }
+    });
+
+    dd.addEventListener('focusout', (e) => {
+      if (!dd.contains(e.relatedTarget as Node)) setOpen(dd, false);
+    });
+
+    dd.addEventListener('mouseenter', () => {
+      if (hoverable.matches) {
+        closeAll(dd);
+        setOpen(dd, true);
+      }
+    });
+    dd.addEventListener('mouseleave', () => {
+      if (hoverable.matches) setOpen(dd, false);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!dropdowns.some((d) => d.contains(e.target as Node))) closeAll();
+  });
+</script>

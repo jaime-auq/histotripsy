@@ -1,0 +1,46 @@
+---
+// Comprehensive Patient Support (Figma 21:165).
+import SectionHeader from '../ui/SectionHeader.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  /** Where 'Explore Centers' goes. On the Hope Centers page it jumps to the finder. */
+  exploreHref?: string;
+}
+const { exploreHref = '/hope-centers' } = Astro.props;
+
+const services = [
+  { icon: 'calendar-heart', text: 'Personalized appointment scheduling and professional care coordination' },
+  { icon: 'car', text: 'Transportation assistance for patients and caregivers' },
+  { icon: 'users', text: 'Dedicated patient advocates to guide patients through each stage of treatment' },
+  { icon: 'house', text: 'Comfortable recovery and family waiting spaces designed for warmth and dignity' },
+  { icon: 'message-circle-heart', text: 'Ongoing communication with your referring physician and care team' },
+];
+---
+
+<section class="bg-mint-50 py-16 lg:py-section" aria-labelledby="support-title">
+  <div class="container-site flex flex-col gap-14">
+    <SectionHeader id="support-title" eyebrow="Our Hope Centers" title="Comprehensive Patient Support" data-reveal>
+      <p class="max-w-[469px]">
+        To ensure a seamless experience, every Hope Center will offer A-to-Z concierge-style services, including:
+      </p>
+    </SectionHeader>
+
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal>
+      {
+        services.map((s) => (
+          <li class="flex min-h-40 flex-col justify-center gap-3 rounded-xl bg-mint-200 px-6 pt-16 pb-4">
+            <img src={`/images/icons/${s.icon}.svg`} alt="" width="24" height="24" class="size-6" />
+            <p class="text-small font-medium text-slate-600">{s.text}</p>
+          </li>
+        ))
+      }
+      <li class="flex min-h-40 flex-col justify-center gap-7 rounded-xl border border-white bg-navy px-6 pt-6 pb-4">
+        <p class="text-small font-medium text-white">
+          Our network of Hope Centers will serve as welcoming, patient-centered environments.
+        </p>
+        <Button href={exploreHref} label="Explore Centers" variant="mint" class="self-start" />
+      </li>
+    </ul>
+  </div>
+</section>

@@ -1,7 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Vision from '../components/sections/Vision.astro';
+import PatientSupport from '../components/sections/PatientSupport.astro';
+import PartnerWithUs from '../components/sections/PartnerWithUs.astro';
+import EdisonPlatform from '../components/sections/EdisonPlatform.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import PartnershipCta from '../components/sections/PartnershipCta.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
 ---
 
-<BaseLayout title="Histotripsy Enterprises">
-  <h1 class="p-8 text-2xl font-bold">Histotripsy Enterprises</h1>
+<BaseLayout
+  title="Histotripsy Enterprises | Access to the Edison System and Hope Centers"
+  description="Histotripsy Enterprises helps hospitals, ASCs and healthcare organizations access the Edison System, and helps patients find Hope Centers."
+>
+  <Hero />
+  <Vision />
+  <PatientSupport />
+  <PartnerWithUs />
+  <EdisonPlatform />
+  <Testimonials />
+  <PartnershipCta />
+  <FAQ />
+  <ContactSection />
 </BaseLayout>

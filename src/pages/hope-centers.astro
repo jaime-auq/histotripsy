@@ -1,0 +1,48 @@
+---
+// Hope Centers page (Figma 121:941).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import WhatIsHopeCenter from '../components/sections/WhatIsHopeCenter.astro';
+import PatientSupport from '../components/sections/PatientSupport.astro';
+import FindHopeCenter from '../components/sections/FindHopeCenter.astro';
+import ImageBanner from '../components/sections/ImageBanner.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+---
+
+<BaseLayout
+  title="Hope Centers | Histotripsy Enterprises"
+  description="Hope Centers are welcoming, patient-centered environments that offer histotripsy treatment with the Edison System. Find a Hope Center near you."
+>
+  <PageHero
+    eyebrow="Care through compassion and innovation"
+    title="Hope Centers"
+    deviceSrc="/images/shared/edison-device.webp"
+  >
+    <p>
+      At Histotripsy Enterprises, our mission is to bring the life-changing potential of histotripsy, a novel
+      non-invasive, non-thermal focused ultrasound technology, to patients who need it most. Our network of Hope
+      Centers will serve as welcoming, patient-centered environments where advanced technology and science meets
+      genuine human care.
+    </p>
+  </PageHero>
+  <WhatIsHopeCenter />
+  <PatientSupport exploreHref="#find-a-center" />
+  <FindHopeCenter />
+  <ImageBanner
+    id="human-title"
+    title="A More Human Approach to Advanced Medical Care"
+    image={{
+      src: '/images/hope-centers/human-approach.webp',
+      width: 2400,
+      height: 1600,
+      alt: 'Older couple walking arm in arm along a beach at dusk',
+    }}
+    imageClass="lg:inset-auto lg:top-[-35.28%] lg:left-[15.33%] lg:h-[146.52%] lg:w-[85.88%]"
+  >
+    <p>
+      By bringing histotripsy to patients in a supportive, healing environment, we aim to redefine what cancer
+      treatment can look and feel like: precise, gentle, and profoundly humane.
+    </p>
+  </ImageBanner>
+  <ContactSection />
+</BaseLayout>

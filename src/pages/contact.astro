@@ -1,0 +1,31 @@
+---
+// Contact page (Figma 137:19).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import FAQ from '../components/sections/FAQ.astro';
+---
+
+<BaseLayout
+  title="Contact | Histotripsy Enterprises"
+  description="Contact Histotripsy Enterprises. Our team is ready to help hospitals, physicians and patients."
+>
+  <PageHero
+    variant="photo"
+    eyebrow="Contact"
+    title="Get in touch"
+    deviceSrc="/images/contact/hero-nurse.webp"
+    deviceWidth={2000}
+    deviceHeight={1121}
+    deviceClass="inset-0 size-full object-cover object-[75%_center] lg:inset-auto lg:top-[3px] lg:left-[26.99%] lg:h-auto lg:w-[73.94%]"
+  >
+    <p>For any questions or concerns please fill out our contact form. We’ll be in touch as soon as possible.</p>
+  </PageHero>
+  <ContactSection
+    eyebrow="Contact details"
+    title="We’re here to help"
+    intro="Our team is ready to help hospitals, physicians and patients."
+    formTitle="Send us a message"
+  />
+  <FAQ contactHref="#contact-form" />
+</BaseLayout>

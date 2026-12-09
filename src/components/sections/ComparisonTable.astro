@@ -1,0 +1,72 @@
+---
+// "Advantages Over Conventional Therapies" table (Figma Technology 122:2791).
+// TODO(client): comparison values (recovery times, collateral damage, etc.) come from Figma.
+// Confirm they are approved medical claims before launch.
+// On small screens the table scrolls sideways inside its frame (no page scroll).
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const therapies = ['Histotripsy', 'Thermal Ablation', 'Radiation', 'Surgery'];
+const rows: [string, string, string, string, string][] = [
+  ['Mechanism', 'Mechanical (acoustic cavitation)', 'Heat-based', 'Ionizing radiation', 'Resection'],
+  ['Invasiveness', 'Non-invasive', 'Minimally invasive', 'Non-invasive', 'Invasive'],
+  ['Precision', 'Millimeter-level focus', 'Limited by heat diffusion', 'Limited by radiation spread', 'Dependent on access'],
+  ['Collateral Damage', 'Minimal', 'Moderate', 'Variable', 'High'],
+  ['Recovery', 'Rapid, outpatient', '1-3 days', 'Variable', 'Weeks'],
+  ['Repeatability', 'High', 'Limited by tissue scarring', 'Moderate', 'Limited'],
+  ['Immunologic Effect', 'Potential stimulation', 'Thermal necrosis', 'Variable', 'Variable'],
+];
+---
+
+<section class="py-16 lg:py-section" aria-labelledby="comparison-title">
+  <div class="container-site flex flex-col gap-12">
+    <SectionHeader id="comparison-title" eyebrow="Comparison" title="Advantages Over Conventional Therapies" data-reveal />
+
+    <div
+      class="overflow-x-auto rounded-2xl border border-gray-250"
+      role="region"
+      aria-labelledby="comparison-title"
+      tabindex="0"
+      data-reveal
+    >
+      <table class="w-full min-w-[1000px] table-fixed border-collapse text-left">
+        <caption class="sr-only">Histotripsy compared with thermal ablation, radiation and surgery</caption>
+        <colgroup>
+          <col class="w-[183px]" />
+          <col class="w-[296px]" />
+          <col class="w-[246px]" />
+          <col class="w-[242px]" />
+          <col />
+        </colgroup>
+        <thead>
+          <tr class="h-16 bg-mint-75 text-lead leading-6 font-semibold text-navy">
+            <th scope="col" class="pl-[27px]">Attribute</th>
+            {
+              therapies.map((t, i) => (
+                <th scope="col" class={`pl-10 ${i === 0 ? 'bg-teal text-white' : ''}`}>
+                  {t}
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody class="text-small leading-6">
+          {
+            rows.map(([label, ...values]) => (
+              <tr class="h-16 border-b border-gray-200 last:border-b-0">
+                <th
+                  scope="row"
+                  class="max-w-[155px] pr-4 pl-[27px] leading-5 font-semibold tracking-[0.28px] text-teal-muted uppercase"
+                >
+                  {label}
+                </th>
+                {values.map((v, i) => (
+                  <td class={`pr-4 pl-10 ${i === 0 ? 'bg-mint-75 font-medium text-navy' : 'text-slate-500'}`}>{v}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

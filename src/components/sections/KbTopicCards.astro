@@ -1,0 +1,44 @@
+---
+// "Start with a topic" cards (Figma Knowledge Base 173:1776). Each card jumps to its section below.
+import SectionHeader from '../ui/SectionHeader.astro';
+import { kbTopics } from '../../data/knowledgeBase';
+---
+
+<section class="bg-mint-50 py-16 lg:py-section" aria-labelledby="kb-topics-title">
+  <div class="container-site flex flex-col gap-14">
+    <SectionHeader id="kb-topics-title" eyebrow="Browse by topic" title="Start with a topic" data-reveal>
+      <p class="max-w-[482px]">Pick the topic closest to your question. Each one has short, simple answers.</p>
+    </SectionHeader>
+
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-reveal>
+      {
+        kbTopics.map((t) => (
+          <li>
+            <a
+              href={`#${t.id}`}
+              class="group flex h-full flex-col gap-3 rounded-xl border border-mint-250 bg-white px-6 py-5 transition-colors hover:border-teal"
+            >
+              <span class="grid size-12 place-items-center rounded-pill bg-mint-50" aria-hidden="true">
+                <img src={`/images/icons/${t.icon}.svg`} alt="" width="24" height="24" />
+              </span>
+              <span class="flex flex-col gap-2">
+                <span class="font-display text-card-title leading-7 text-ink">{t.title}</span>
+                <span class="text-small leading-5 font-medium text-slate-600">{t.cardText}</span>
+              </span>
+              <span class="mt-auto flex items-center gap-2 pt-2 text-small leading-[19px] font-medium text-teal">
+                {t.questions.length} articles
+                <img
+                  src="/images/icons/arrow-right-16-teal.svg"
+                  alt=""
+                  width="16"
+                  height="16"
+                  class="transition-transform group-hover:translate-x-0.5"
+                />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="cil:hospital">
+<g id="Vector">
+<path d="M15 28.5H18V31.5H15V28.5ZM22.5 28.5H25.5V31.5H22.5V28.5ZM30 28.5H33V31.5H30V28.5Z" fill="#21868D"/>
+<mask id="stroke0_0_18" fill="white">
+<path d="M15 28.5H18V31.5H15V28.5ZM22.5 28.5H25.5V31.5H22.5V28.5ZM30 28.5H33V31.5H30V28.5Z"/>
+</mask>
+<path d="M15 28.5H18V31.5H15V28.5ZM22.5 28.5H25.5V31.5H22.5V28.5ZM30 28.5H33V31.5H30V28.5Z" stroke-width="0.8" stroke="white" mask="url(#stroke0_0_18)"/>
+</g>
+<g id="Vector_2">
+<use xlink:href="#stroke1_0_18" fill="#21868D"/>
+<mask id="stroke2_0_18" fill="white">
+<use xlink:href="#stroke1_0_18"/>
+</mask>
+<path d="M41.25 43.5V8.25H34.5V1.5H13.5V8.25H6.75V43.5H1.5V46.5H46.5V43.5H41.25ZM16.5 4.5H31.5V19.5H16.5V4.5ZM38.25 43.5H25.5V37.5H22.5V43.5H9.75V11.25H13.5V22.5H34.5V11.25H38.25V43.5Z" stroke-width="0.8" stroke="white" mask="url(#stroke2_0_18)"/>
+</g>
+<g id="Vector_3">
+<path d="M25.5 7.5H22.5V10.5H19.5V13.5H22.5V16.5H25.5V13.5H28.5V10.5H25.5V7.5Z" fill="#21868D"/>
+<mask id="stroke3_0_18" fill="white">
+<path d="M25.5 7.5H22.5V10.5H19.5V13.5H22.5V16.5H25.5V13.5H28.5V10.5H25.5V7.5Z"/>
+</mask>
+<path d="M25.5 7.5H22.5V10.5H19.5V13.5H22.5V16.5H25.5V13.5H28.5V10.5H25.5V7.5Z" stroke-width="0.8" stroke="white" mask="url(#stroke3_0_18)"/>
+</g>
+</g>
+<defs>
+<path id="stroke1_0_18" d="M41.25 43.5V8.25H34.5V1.5H13.5V8.25H6.75V43.5H1.5V46.5H46.5V43.5H41.25ZM16.5 4.5H31.5V19.5H16.5V4.5ZM38.25 43.5H25.5V37.5H22.5V43.5H9.75V11.25H13.5V22.5H34.5V11.25H38.25V43.5Z"/>
+</defs>
+</svg>

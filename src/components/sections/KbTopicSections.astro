@@ -1,0 +1,38 @@
+---
+// One numbered section per topic with its questions in an accordion
+// (Figma Knowledge Base 190:2238, 192:2433, 192:2481, 193:2537, 193:2592, 194:2624).
+import Accordion from '../ui/Accordion.astro';
+import { kbTopics } from '../../data/knowledgeBase';
+---
+
+<div class="container-site">
+  {
+    kbTopics.map((t, i) => (
+      <section
+        id={t.id}
+        aria-labelledby={`${t.id}-title`}
+        class={`flex scroll-mt-20 flex-col gap-8 border-b border-slate-200 pb-12 lg:flex-row lg:items-start lg:pb-16 ${
+          i === 0 ? 'pt-16 lg:pt-section' : 'pt-12 lg:pt-16'
+        }`}
+      >
+        <div class="flex flex-col gap-4 lg:w-[379px] lg:shrink-0" data-reveal>
+          <span
+            class="grid size-[54px] place-items-center rounded-pill bg-teal text-body leading-6 font-semibold text-white"
+            aria-hidden="true"
+          >
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <div class="flex flex-col gap-2">
+            <h2 id={`${t.id}-title`} class="font-display text-name leading-[42px] tracking-normal text-ink">
+              {t.title}
+            </h2>
+            <p class="text-body leading-[26px] tracking-[-0.08px] text-slate-500">{t.subtitle}</p>
+          </div>
+        </div>
+        <div class="min-w-0 lg:flex-1" data-reveal>
+          <Accordion items={t.questions.map((q) => ({ question: q.question, answer: q.answer }))} name={t.id} openFirst={false} />
+        </div>
+      </section>
+    ))
+  }
+</div>

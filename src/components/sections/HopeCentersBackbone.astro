@@ -1,0 +1,46 @@
+---
+// "The technological backbone of our Hope Centers" numbered cards (Figma Technology 126:2980).
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const points = [
+  'Uniform clinical protocols and data capture across all centers.',
+  'Continuous physician training and certification programs.',
+  'Centralized monitoring and quality assurance for safety and reproducibility.',
+  'Integration with ongoing clinical trials and post-market registries.',
+];
+---
+
+<section class="py-16 lg:pt-section lg:pb-[118px]" aria-labelledby="backbone-title">
+  <div class="container-site flex flex-col gap-14">
+    <SectionHeader
+      id="backbone-title"
+      eyebrow="Our Hope Centers"
+      title="The technological backbone of our Hope Centers"
+      titleClass="max-w-[532px]"
+      data-reveal
+    >
+      <div class="flex max-w-[584px] flex-col gap-4">
+        <!-- Figma: "Edison histotripsy platform". Changed to "Edison System" per content rules. -->
+        <p>The deployment of the Edison System forms the technological backbone of our Hope Centers.</p>
+        <p class="text-body leading-6">
+          Each site will feature fully equipped histotripsy suites with certified operators, image-guided control
+          systems, and a care model that integrates cutting-edge technology with compassionate, patient-centered
+          delivery.
+        </p>
+      </div>
+    </SectionHeader>
+
+    <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {
+        points.map((p, i) => (
+          <li class="flex min-h-[178px] flex-col justify-between gap-6 rounded-xl bg-mint-200 px-6 py-4">
+            <span class="font-display text-small leading-5 font-medium text-teal" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <p class="text-small font-medium text-slate-600">{p}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

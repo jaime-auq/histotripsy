@@ -1,0 +1,48 @@
+---
+// "Ways to pay" + insurance callout (Figma Financing 204:970).
+// TODO(client): the callout names insurers (Elevance Health, Highmark Blue Cross Blue Shield) and a
+// HistoSonics announcement. It comes from Figma; confirm it is approved and still accurate before launch.
+import SectionHeader from '../ui/SectionHeader.astro';
+import CheckList, { type CheckItem } from '../ui/CheckList.astro';
+
+const options: CheckItem[] = [
+  { title: 'Health insurance', text: 'Coverage depends on your plan. Many patients start here.' },
+  { title: 'Payment plans', text: 'Some Hope Centers may offer plans to spread the cost over time.' },
+  { title: 'Medical financing', text: 'Financing through a third-party provider may be available.' },
+  { title: 'Help from a coordinator', text: 'A patient coordinator can answer questions and help with paperwork' },
+];
+---
+
+<section class="bg-navy py-16 lg:py-section" aria-labelledby="ways-title">
+  <div class="container-site flex flex-col gap-14">
+    <div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-14">
+      <SectionHeader
+        id="ways-title"
+        eyebrow="Ways to pay"
+        title="Options that can<br />work for you"
+        tone="dark"
+        eyebrowClass="text-mint-400"
+        class="lg:min-w-0 lg:flex-1"
+        data-reveal
+      >
+        <p class="max-w-[482px] text-small leading-[23px]">
+          Every case is different. Your Hope Center will help you find the option that fits your needs.
+        </p>
+      </SectionHeader>
+      <div class="lg:w-[584px] lg:shrink-0" data-reveal>
+        <CheckList items={options} variant="compact" tone="dark" />
+      </div>
+    </div>
+
+    <aside class="flex flex-col gap-4 rounded-xl bg-navy-700 p-6 sm:flex-row sm:gap-6" data-reveal>
+      <img src="/images/icons/shield-check-mint.svg" alt="" width="24" height="24" class="size-6 shrink-0" />
+      <div class="flex flex-col gap-2 text-white">
+        <h3 class="text-card-title leading-7 font-medium tracking-card">Insurance coverage is growing</h3>
+        <p class="text-small leading-[23px] text-white/70">
+          HistoSonics has announced coverage for liver tumor treatment with insurers like Elevance Health and Highmark
+          Blue Cross Blue Shield. Read more on our <a href="/blog" class="text-white underline underline-offset-2 hover:text-mint-400">Blog</a>, and always confirm with your own plan.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>

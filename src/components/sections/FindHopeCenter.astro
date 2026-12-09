@@ -1,0 +1,24 @@
+---
+// "Find a Hope Center" location finder section (Figma Hope Centers 127:1463).
+// The interactive part is the React island in components/map/CenterFinder.tsx.
+import SectionHeader from '../ui/SectionHeader.astro';
+import CenterFinder from '../map/CenterFinder';
+import { centers } from '../../data/centers';
+---
+
+<section id="find-a-center" class="scroll-mt-20 bg-navy py-16 lg:py-section" aria-labelledby="finder-title">
+  <div class="container-site flex flex-col gap-10 lg:gap-14">
+    <SectionHeader
+      id="finder-title"
+      eyebrow="Location finder"
+      title="Find a Hope Center"
+      tone="dark"
+      eyebrowClass="text-mint-400"
+      data-reveal
+    >
+      <p class="max-w-[469px]">Search by city or ZIP code to see the Hope Centers closest to you.</p>
+    </SectionHeader>
+
+    <CenterFinder client:visible centers={centers} />
+  </div>
+</section>

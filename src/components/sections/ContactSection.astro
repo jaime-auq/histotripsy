@@ -1,0 +1,103 @@
+---
+// Get in touch (Figma Home 146:907). The Contact page (Figma 137:86) uses the same section with
+// different copy and the form inside a white card with its own title (`formTitle`).
+// TODO(client): CLAUDE.md says forms are Formstack embeds. This markup matches the Figma
+// layout only; it does not submit anywhere yet. Replace with the Formstack form (or point
+// `action` at the Formstack endpoint) once the form ID is available.
+import Button from '../ui/Button.astro';
+import { CONTACT_EMAIL, LOCATION } from '../../data/navigation';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  /** When set, the form is shown in a white card with this heading (Contact page). */
+  formTitle?: string;
+}
+
+const {
+  eyebrow = 'Contact',
+  title = 'Get in touch',
+  intro = 'For any questions or concerns please fill out our contact form. We’ll be in touch as soon as possible.',
+  formTitle,
+} = Astro.props;
+
+const carded = Boolean(formTitle);
+const fieldLabel = 'text-caption text-slate-800';
+const fieldInput =
+  'h-[52px] w-full rounded-md border border-mint-300 bg-white px-4 text-body text-ink transition-colors focus:border-teal focus:outline-2 focus:outline-teal/30';
+---
+
+<section class="bg-mint-50 py-16 lg:py-gutter" aria-labelledby="contact-title">
+  <div class={`container-site flex flex-col gap-12 lg:flex-row lg:gap-16 ${carded ? 'lg:items-start' : ''}`}>
+    <div class="flex flex-1 flex-col gap-6" data-reveal>
+      <p class="eyebrow pb-3 text-teal">{eyebrow}</p>
+      <div class={`flex flex-col gap-2 ${carded ? '' : 'flex-1'}`}>
+        <h2 id="contact-title" class="font-display text-h2-sm text-ink md:text-h2">{title}</h2>
+        <p class={`text-body leading-7 text-slate-500 ${carded ? 'max-w-[330px]' : ''}`}>{intro}</p>
+      </div>
+      <ul class="flex flex-col gap-4 pt-6 lg:pt-0">
+        <li class="flex items-center gap-[23px] rounded-xl border border-slate-200 bg-white px-6 py-4">
+          <img src="/images/icons/contact-mail.svg" alt="" width="56" height="56" class="size-14 shrink-0" />
+          <div class="min-w-0">
+            <p class="font-display text-label font-medium tracking-eyebrow text-slate-400 uppercase">Email</p>
+            <a href={`mailto:${CONTACT_EMAIL}`} class="block text-body leading-7 break-all text-ink hover:text-teal">
+              {CONTACT_EMAIL}
+            </a>
+          </div>
+        </li>
+        <li class="flex items-center gap-[23px] rounded-xl border border-slate-200 bg-white px-6 py-4">
+          <img src="/images/icons/contact-pin.svg" alt="" width="56" height="56" class="size-14 shrink-0" />
+          <div>
+            <p class="font-display text-label font-medium tracking-eyebrow text-slate-400 uppercase">Location</p>
+            <p class="text-body leading-7 text-ink">{LOCATION}</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div
+      id="contact-form"
+      class={`scroll-mt-24 ${carded ? 'flex flex-col gap-6 rounded-2xl bg-white p-6 shadow-form sm:p-10 lg:w-[722px] lg:shrink-0' : 'lg:w-[642px] lg:shrink-0'}`}
+      data-reveal
+    >
+      {
+        formTitle && (
+          <h2 id="contact-form-title" class="font-display text-h2-sm text-ink md:text-h2">
+            {formTitle}
+          </h2>
+        )
+      }
+      <form
+        class="grid gap-3 sm:grid-cols-2"
+        method="post"
+        action="#"
+        aria-labelledby={formTitle ? 'contact-form-title' : 'contact-title'}
+      >
+        <label class="flex flex-col gap-1.5">
+          <span class={fieldLabel}>First name</span>
+          <input class={fieldInput} type="text" name="first_name" autocomplete="given-name" required />
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class={fieldLabel}>Last name</span>
+          <input class={fieldInput} type="text" name="last_name" autocomplete="family-name" required />
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class={fieldLabel}>Email</span>
+          <input class={fieldInput} type="email" name="email" autocomplete="email" required />
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class={fieldLabel}>Phone</span>
+          <input class={fieldInput} type="tel" name="phone" autocomplete="tel" />
+        </label>
+        <label class="flex flex-col gap-1.5 sm:col-span-2">
+          <span class={fieldLabel}>Message</span>
+          <textarea class={`${fieldInput} h-[130px] resize-y py-3`} name="message" rows="5" required></textarea>
+        </label>
+        <div class="pt-4">
+          <Button type="submit" label="Submit" variant="teal" />
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

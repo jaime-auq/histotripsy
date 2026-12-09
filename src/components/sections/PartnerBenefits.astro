@@ -1,0 +1,44 @@
+---
+// "Why partner with us" (Figma Partner With Us 139:2256).
+// TODO(client): the benefits below (no upfront cost, maintenance, consumables, marketing,
+// engineering support) come from Figma. Confirm they apply to every model before launch.
+import SectionHeader from '../ui/SectionHeader.astro';
+import CheckList, { type CheckItem } from '../ui/CheckList.astro';
+import Button from '../ui/Button.astro';
+
+const benefits: CheckItem[] = [
+  { title: 'No large upfront investment', text: 'Options with no upfront cost for the equipment.' },
+  { title: 'Equipment and maintenance handled', text: 'We provide the system and take care of maintenance.' },
+  { title: 'Consumables managed for you', text: 'We stock your consumables and refill them as needed.' },
+  { title: 'Marketing and patient coordination', text: 'Support to help patients find and reach your center.' },
+  { title: 'Engineering and software support', text: 'Technical help from a team that knows the system.' },
+];
+---
+
+<section class="bg-mint-50 py-16 lg:py-gutter" aria-labelledby="benefits-title">
+  <div class="container-site flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-14">
+    <div class="flex flex-col gap-4 lg:min-w-0 lg:flex-1" data-reveal>
+      <SectionHeader
+        id="benefits-title"
+        eyebrow="Why partner with us"
+        title="A low-risk way to access<br />new medical technology"
+      >
+        <div class="flex max-w-[482px] flex-col gap-4">
+          <p>
+            Advanced medical equipment usually needs a large upfront investment. Our partnership models are designed to
+            lower that barrier.
+          </p>
+          <p class="text-small">
+            We take on much of the cost and the work, so your team can focus on patients. The support you get depends on
+            the model you choose.
+          </p>
+        </div>
+      </SectionHeader>
+      <Button href="#models" label="Compare the models" variant="teal" class="self-start" />
+    </div>
+
+    <div class="lg:w-[584px] lg:shrink-0" data-reveal>
+      <CheckList items={benefits} variant="compact" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+// "What is a Hope Center?" image + feature list (Figma Hope Centers 123:1183).
+import SectionHeader from '../ui/SectionHeader.astro';
+import Button from '../ui/Button.astro';
+
+const features = [
+  { title: 'Advanced Technology', text: 'Delivering innovative histotripsy treatments.' },
+  { title: 'Comfort-Focused Environment', text: 'Designed to promote comfort, confidence, and healing.' },
+  { title: 'Compassionate Care Team', text: 'Personalized support throughout your journey.' },
+  { title: 'Complete Patient Support', text: 'From treatment consultations to follow-up care' },
+];
+---
+
+<section class="py-16 lg:py-section" aria-labelledby="what-title">
+  <div class="container-site flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
+    <img
+      src="/images/hope-centers/hope-center-interior.webp"
+      alt="Bright Hope Center waiting lounge with wood beams, armchairs and a reception desk"
+      width="1200"
+      height="1400"
+      loading="lazy"
+      class="aspect-[671/614] w-full rounded-2xl object-cover lg:h-[614px] lg:w-auto lg:min-w-0 lg:flex-1"
+      data-reveal
+    />
+
+    <div class="flex flex-col lg:w-[481px] lg:shrink-0" data-reveal>
+      <SectionHeader id="what-title" eyebrow="What Is a Hope Center?" title="More than a treatment site" titleClass="lg:w-[501px]">
+        <!-- TODO(client): Figma text starts with " Hope Center is..." (missing "A"). Added "A"; confirm. -->
+        <p class="text-body tracking-[-0.08px]">
+          A Hope Center is more than a treatment site. It is a place where patients and families can feel supported,
+          informed, and empowered throughout their care journey.
+        </p>
+      </SectionHeader>
+
+      <!-- Spacing reproduces Figma, where each description sits in a 1px-high frame:
+           titles are 66px apart after the first item, then 61px. -->
+      <ul class="pt-7 pb-[31px]">
+        {
+          features.map((f, i) => (
+            <li class={`flex flex-col gap-1 ${i === 1 ? 'pt-4' : i > 1 ? 'pt-[11px]' : ''}`}>
+              <h3 class="font-display text-body leading-6 font-medium tracking-button text-ink">{f.title}</h3>
+              <p class="text-small text-slate-500">{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- TODO(client): Figma has no target for "Learn More". Linked to Technology & Science; confirm. -->
+      <Button href="/technology-science" label="Learn More" variant="teal" class="self-start" />
+    </div>
+  </div>
+</section>
