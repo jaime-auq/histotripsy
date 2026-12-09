@@ -1,0 +1,16 @@
+---
+// Topic pill (Figma Blog 206:671 outline, Blog/Article 188:994 filled).
+interface Props {
+  topic: string;
+  variant?: 'outline' | 'filled';
+}
+const { topic, variant = 'outline' } = Astro.props;
+---
+
+<span
+  class={`inline-flex h-[34px] w-fit items-center self-start rounded-pill border px-3 text-caption leading-5 font-semibold tracking-eyebrow text-teal uppercase ${
+    variant === 'filled' ? 'border-white/20 bg-mint-200' : 'border-mint-400'
+  }`}
+>
+  {topic}
+</span>

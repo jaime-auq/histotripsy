@@ -1,0 +1,48 @@
+# Builds the Astro site and publishes it to GitHub Pages.
+# Runs on every push to main (including new blog articles) and can be started by hand
+# from the Actions tab. Setup steps: docs/DEPLOY.md.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Required by actions/deploy-pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time. A running deploy is never cut off; a newer push replaces any queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with Astro
+        uses: withastro/action@v3
+        with:
+          node-version: 22
+        env:
+          # Public browser keys for the Hope Center map (repository secrets, see docs/DEPLOY.md).
+          # The map shows a placeholder panel when they are empty.
+          PUBLIC_GOOGLE_MAPS_KEY: ${{ secrets.PUBLIC_GOOGLE_MAPS_KEY }}
+          PUBLIC_GOOGLE_MAPS_MAP_ID: ${{ secrets.PUBLIC_GOOGLE_MAPS_MAP_ID }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,378 @@
+---
+// Article template (Figma Blog/Article 188:557). One page per Markdown file in src/content/blog.
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import ImageBanner from '../../components/sections/ImageBanner.astro';
+import Button from '../../components/ui/Button.astro';
+import ArticleCard from '../../components/blog/ArticleCard.astro';
+import TopicTag from '../../components/blog/TopicTag.astro';
+import {
+  getArticles,
+  longDate,
+  readingTime,
+  relatedArticles,
+  shortDate,
+  type Article,
+} from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article, articles } }));
+}
+
+interface Props {
+  article: Article;
+  articles: Article[];
+}
+
+const { article, articles } = Astro.props;
+const { title, excerpt, topic, pubDate, image, imageAlt, heroImage, source, sourceUrl, sourceOutlet, keyFacts } =
+  article.data;
+const { Content, headings } = await render(article);
+const toc = [{ slug: 'overview', text: 'Overview' }, ...headings.filter((h) => h.depth === 2)];
+const related = relatedArticles(article, articles);
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const share = [
+  {
+    label: 'Share on LinkedIn',
+    icon: 'share-linkedin',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`,
+  },
+  {
+    label: 'Share by email',
+    icon: 'share-mail',
+    href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(pageUrl)}`,
+  },
+];
+---
+
+<BaseLayout title={`${title} | Histotripsy Enterprises`} description={excerpt}>
+  <article>
+    <!-- Header (Figma 188:601) -->
+    <header class="container-site flex flex-col gap-8 py-12 lg:py-16">
+      <div class="flex flex-col gap-4">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-1 text-caption leading-[26px] tracking-[-0.08px] text-slate-500">
+            <li><a href="/" class="hover:text-teal">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/blog" class="hover:text-teal">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="font-medium text-teal-deep" aria-current="page">{topic}</li>
+          </ol>
+        </nav>
+        <div class="flex flex-wrap items-center gap-2 text-caption leading-[26px] tracking-[-0.08px] text-slate-500">
+          <TopicTag topic={topic} variant="filled" />
+          {
+            pubDate && (
+              <>
+                <time datetime={pubDate.toISOString()}>{shortDate(pubDate)}</time>
+                <span class="size-1 rounded-pill bg-slate-500" aria-hidden="true" />
+              </>
+            )
+          }
+          <span>{readingTime(article)}</span>
+        </div>
+        <h1 class="max-w-[640px] font-display text-h2-sm text-ink md:text-h2">{title}</h1>
+        <p class="max-w-[634px] text-lead tracking-[-0.08px] text-slate-500">{excerpt}</p>
+      </div>
+      <div class="flex flex-col gap-8">
+        <hr class="border-slate-200" />
+        <dl class="flex flex-wrap gap-x-12 gap-y-4 text-caption leading-5 font-semibold">
+          {
+            source && (
+              <div>
+                <dt class="tracking-eyebrow text-slate-500 uppercase">Source</dt>
+                <dd class="tracking-[-0.08px] text-navy">{source}</dd>
+              </div>
+            )
+          }
+          {
+            pubDate && (
+              <div>
+                <dt class="tracking-eyebrow text-slate-500 uppercase">Published</dt>
+                <dd class="tracking-[-0.08px] text-navy">{longDate(pubDate)}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt class="tracking-eyebrow text-slate-500 uppercase">Topic</dt>
+            <dd class="tracking-[-0.08px] text-navy">{topic}</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <!-- Hero image + body (Figma 188:1303) -->
+    <div class="container-site flex flex-col gap-12 pb-16 lg:gap-20 lg:pb-[178px]">
+      <img
+        src={heroImage ?? image}
+        alt={imageAlt}
+        width={heroImage ? 1200 : 380}
+        height={heroImage ? 470 : 250}
+        fetchpriority="high"
+        class="aspect-[1200/470] w-full rounded-2xl object-cover lg:rounded-article"
+      />
+
+      <div class="flex flex-col gap-10 lg:grid lg:grid-cols-[193px_minmax(0,789px)] lg:justify-between lg:gap-0">
+        <aside class="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+          <nav aria-labelledby="toc-title" class="hidden flex-col gap-6 lg:flex">
+            <p id="toc-title" class="text-body leading-5 font-semibold tracking-eyebrow text-teal uppercase">
+              In this article
+            </p>
+            <ol class="flex flex-col" data-toc>
+              {
+                toc.map((h, i) => (
+                  <li>
+                    <a
+                      href={`#${h.slug}`}
+                      class="toc-link block border-l p-2 text-body leading-[26px] tracking-[-0.08px]"
+                      aria-current={i === 0 ? 'true' : undefined}
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </nav>
+          <div class="flex flex-col gap-2">
+            <p class="text-body leading-5 font-semibold tracking-eyebrow text-teal uppercase">Share</p>
+            <ul class="flex gap-2">
+              {
+                share.map((s) => (
+                  <li>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" class="block rounded-pill hover:opacity-80">
+                      <img src={`/images/icons/${s.icon}.svg`} alt={s.label} width="33" height="33" />
+                    </a>
+                  </li>
+                ))
+              }
+              <li>
+                <button type="button" class="block rounded-pill hover:opacity-80" data-copy-link={pageUrl}>
+                  <img src="/images/icons/share-link.svg" alt="Copy link" width="33" height="33" />
+                </button>
+              </li>
+            </ul>
+            <p class="text-caption text-teal" data-copy-status aria-live="polite"></p>
+          </div>
+        </aside>
+
+        <div class="article-body flex min-w-0 flex-col">
+          <span id="overview" class="scroll-mt-24"></span>
+          <div class="contents"><Content /></div>
+          {
+            keyFacts && keyFacts.length > 0 && (
+              <section
+                class="key-facts flex flex-col gap-4 rounded-xl border border-slate-200 bg-mint-50 px-6 py-6 sm:px-8"
+                aria-label="Key facts"
+              >
+                <p class="text-body leading-5 font-semibold tracking-eyebrow text-teal uppercase">Key facts</p>
+                <dl class="grid gap-x-8 gap-y-3 sm:grid-cols-[136px_1fr] sm:gap-y-4">
+                  {keyFacts.map((f) => (
+                    <>
+                      <dt class="text-small leading-[26px] font-semibold tracking-eyebrow text-slate-500 uppercase">
+                        {f.label}
+                      </dt>
+                      <dd class="-mt-2 text-body leading-[26px] tracking-[-0.08px] text-slate-500 sm:mt-0">{f.value}</dd>
+                    </>
+                  ))}
+                </dl>
+              </section>
+            )
+          }
+          {
+            sourceUrl && (
+              <aside class="press-release mt-10 flex flex-col gap-5 rounded-xl bg-sand-50 px-6 py-6 sm:flex-row sm:items-center sm:px-8 lg:max-w-[688px]">
+                <div class="flex-1">
+                  <p class="text-body leading-7 font-medium tracking-card text-navy">Read the original press release</p>
+                  <p class="text-caption leading-5 tracking-[-0.08px] text-slate-500">
+                    This article is based on an announcement by HistoSonics
+                    {sourceOutlet ? `, published on ${sourceOutlet}.` : '.'}
+                  </p>
+                </div>
+                <Button href={sourceUrl} label={sourceOutlet ?? 'Read the release'} variant="teal" external />
+              </aside>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Related articles (Figma 188:679) -->
+  <section class="bg-mint-50 py-16 lg:py-20" aria-labelledby="related-title">
+    <div class="container-site flex flex-col gap-10">
+      <SectionHeader id="related-title" eyebrow="Keep reading" title="Related articles" data-reveal />
+      <div class="grid gap-x-[30px] gap-y-12 md:grid-cols-2 lg:grid-cols-3" data-reveal>
+        {related.map((a) => <ArticleCard article={a} as="h3" />)}
+      </div>
+      <Button href="/blog" label="All articles" variant="teal" class="self-start" />
+    </div>
+  </section>
+
+  <!-- Closing banner (Figma 204:529) -->
+  <ImageBanner
+    id="article-cta-title"
+    eyebrow="Bring histotripsy to your community"
+    title="Want to offer histotripsy at your facility?"
+    titleWidth={457}
+    centered
+    heightClass="lg:h-[600px]"
+    class="pt-16 pb-16 lg:pt-section lg:pb-gutter"
+    image={{
+      src: '/images/partners/care-team.webp',
+      width: 1024,
+      height: 683,
+      alt: 'Smiling team of doctors and nurses standing together in a hospital',
+    }}
+    fade={{ angle: '88.96deg', from: '33.3%', to: '69.7%' }}
+  >
+    <p class="max-w-[469px] text-body leading-7 text-slate-200">
+      We help hospitals and surgery centers access the Edison System with low-risk partnership models.
+    </p>
+    <div slot="actions" class="flex flex-wrap gap-3">
+      <Button href="/partners" label="Partner with us" variant="white" />
+      <Button href="/hope-centers#find-a-center" label="Find a Hope Center" variant="outline" />
+    </div>
+  </ImageBanner>
+</BaseLayout>
+
+<style>
+  /* Markdown body (Figma 205:194). Uses tokens only. */
+  .article-body > .contents > :global(p),
+  .article-body > .contents > :global(ul),
+  .article-body > .contents > :global(blockquote) {
+    margin-top: 26px;
+  }
+  .article-body > .contents {
+    font-size: var(--text-body);
+    line-height: 26px;
+    letter-spacing: -0.08px;
+    color: var(--color-slate-500);
+  }
+  /* Lead paragraph */
+  .article-body > .contents > :global(p:first-child) {
+    margin-top: 0;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--color-ink);
+  }
+  .article-body > .contents > :global(p:first-child + p) {
+    margin-top: 24px;
+  }
+  .article-body :global(h2) {
+    margin-top: 40px;
+    margin-bottom: -2px;
+    font-family: var(--font-display);
+    font-size: var(--text-name);
+    line-height: 40px;
+    color: var(--color-ink);
+    scroll-margin-top: 6rem;
+  }
+  .article-body :global(h2 + p),
+  .article-body :global(h2 + ul) {
+    margin-top: 24px;
+  }
+  .article-body :global(a) {
+    color: var(--color-teal);
+    text-decoration: underline;
+  }
+  .article-body :global(strong) {
+    font-weight: 600;
+  }
+  .article-body :global(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .article-body :global(ul li) {
+    padding-left: 32px;
+    line-height: 24px;
+    background: url('/images/icons/bullet-dot.svg') no-repeat 0 0 / 24px 24px;
+  }
+  /* Pull quote (Figma 205:217): first paragraph is the quote, the last is the attribution. */
+  .article-body :global(blockquote) {
+    margin-block: 40px 0;
+    border-left: 2px solid var(--color-teal);
+    background: var(--color-mint-75);
+    padding: 16px 24px 16px 32px;
+  }
+  .article-body :global(blockquote p:first-child) {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 32px;
+    color: var(--color-teal-deep);
+  }
+  .article-body :global(blockquote p + p) {
+    margin-top: 24px;
+  }
+  .article-body :global(blockquote + h2) {
+    margin-top: 40px;
+  }
+  /* Key facts sit after the intro paragraphs, before the first h2 (Figma order). The Markdown is one
+     block, so the body is a flex column and CSS order moves the box into place. */
+  .article-body > .contents > :global(*) {
+    order: 0;
+  }
+  .article-body > .contents > :global(h2),
+  .article-body > .contents > :global(h2 ~ *) {
+    order: 2;
+  }
+  .article-body .key-facts {
+    order: 1;
+    margin-top: 40px;
+  }
+  .article-body .press-release {
+    order: 3;
+  }
+
+  .toc-link {
+    border-color: var(--color-slate-200);
+    color: var(--color-slate-500);
+  }
+  .toc-link:hover {
+    color: var(--color-teal);
+  }
+  .toc-link[aria-current='true'] {
+    border-color: var(--color-teal);
+    color: var(--color-navy);
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  // Copy link button.
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const status = document.querySelector('[data-copy-status]');
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyLink ?? location.href);
+        if (status) status.textContent = 'Link copied';
+      } catch {
+        if (status) status.textContent = 'Could not copy the link';
+      }
+    });
+  });
+
+  // "In this article": highlight the section currently in view.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
+  const targets = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((el): el is HTMLElement => Boolean(el));
+  if (targets.length && 'IntersectionObserver' in window) {
+    const setActive = (id: string) =>
+      links.forEach((a) =>
+        a.hash.slice(1) === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'),
+      );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-96px 0px -60% 0px' },
+    );
+    targets.forEach((t) => observer.observe(t));
+  }
+</script>

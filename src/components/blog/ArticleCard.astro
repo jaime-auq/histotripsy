@@ -1,0 +1,52 @@
+---
+// Article card (Figma Blog 205:400, Related articles 206:708).
+// The title is the link; it stretches over the whole card so the card is clickable.
+import TopicTag from './TopicTag.astro';
+import { articleUrl, slugify, type Article } from '../../lib/blog';
+
+interface Props {
+  article: Article;
+  /** Heading level for the title (h2 on the index, h3 under "Related articles"). */
+  as?: 'h2' | 'h3';
+}
+const { article, as: Heading = 'h2' } = Astro.props;
+const { title, excerpt, topic, image, imageAlt } = article.data;
+---
+
+<article class="group relative flex flex-col gap-6" data-topic={slugify(topic)}>
+  <img
+    src={image}
+    alt={imageAlt}
+    width="380"
+    height="250"
+    loading="lazy"
+    class="h-[250px] w-full rounded-md object-cover transition-opacity group-hover:opacity-90"
+  />
+  <div class="flex flex-col gap-5">
+    <div class="flex flex-col gap-3">
+      <TopicTag topic={topic} />
+      <Heading class="line-clamp-2 text-card-title leading-7 font-medium tracking-card text-navy">
+        <a
+          href={articleUrl(article)}
+          class="after:absolute after:inset-0 after:rounded-md hover:text-teal focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-teal"
+        >
+          {title}
+        </a>
+      </Heading>
+      <p class="text-body leading-6 tracking-[-0.08px] text-slate-500">{excerpt}</p>
+    </div>
+    <span
+      class="flex items-center gap-2 py-2 font-display text-button font-medium tracking-button text-teal"
+      aria-hidden="true"
+    >
+      Read article
+      <img
+        src="/images/icons/arrow-right-14-teal.svg"
+        alt=""
+        width="14"
+        height="14"
+        class="transition-transform group-hover:translate-x-0.5"
+      />
+    </span>
+  </div>
+</article>

@@ -1,0 +1,141 @@
+---
+// Blog index (Figma Blog 205:253). Articles come from src/content/blog (one Markdown file each).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import CtaCardPair from '../../components/sections/CtaCardPair.astro';
+import ArticleCard from '../../components/blog/ArticleCard.astro';
+import { getArticles, slugify } from '../../lib/blog';
+import { BLOG_TOPICS } from '../../content.config';
+import { HISTOSONICS_URL } from '../../data/navigation';
+
+const articles = await getArticles();
+// Figma shows these 5 topics as filters ("In the news" has no chip in Figma; added so every
+// article can be filtered).
+const filters = BLOG_TOPICS.filter((t) => articles.some((a) => a.data.topic === t));
+---
+
+<BaseLayout
+  title="Blog | Histotripsy Enterprises"
+  description="News about histotripsy from trusted sources, including HistoSonics and the Edison System. Approvals, new treatments and coverage updates."
+>
+  <PageHero
+    eyebrow="Blog"
+    title="The latest<br />on histotripsy"
+    still={false}
+    deviceSrc="/images/partnership-models/hero-physician-screens.webp"
+    deviceWidth={1024}
+    deviceHeight={576}
+    deviceClass="inset-0 size-full object-cover opacity-60 lg:inset-auto lg:top-[-81px] lg:left-0 lg:h-[793px] lg:w-full"
+  >
+    <p class="max-w-[531px]">
+      News about histotripsy from trusted sources, including HistoSonics and the Edison System. Approvals, new
+      treatments and coverage updates, all in one place.
+    </p>
+  </PageHero>
+
+  <section class="pt-16 pb-16 lg:pt-gutter lg:pb-section" aria-labelledby="articles-title">
+    <div class="container-site flex flex-col gap-12 lg:gap-16">
+      <div class="flex flex-col gap-12">
+        <SectionHeader id="articles-title" eyebrow="All articles" title="Browse the articles" data-reveal>
+          <p class="max-w-[565px] tracking-[-0.08px]">
+            Stay informed with the latest news and updates on histotripsy and healthcare topics.
+          </p>
+        </SectionHeader>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter articles by topic" data-filters>
+          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+          {
+            filters.map((t) => (
+              <button type="button" class="filter-chip" data-filter={slugify(t)} aria-pressed="false">
+                {t}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="grid gap-x-[30px] gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-16" data-articles>
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+      <p class="hidden text-body text-slate-500" data-empty aria-live="polite">No articles in this topic yet.</p>
+    </div>
+  </section>
+
+  <CtaCardPair
+    class="pb-16 lg:pb-section"
+    cards={[
+      {
+        tone: 'dark',
+        eyebrow: 'HistoSonics newsroom',
+        title: 'See every article from HistoSonics',
+        titleClass: 'max-w-[360px]',
+        text: 'The full archive of press releases from the maker of Edison System',
+        textClass: 'text-slate-425',
+        // TODO(client): link to the HistoSonics newsroom page once the exact URL is confirmed.
+        button: { label: 'Visit HistoSonics', href: HISTOSONICS_URL, variant: 'mint', external: true },
+      },
+      {
+        tone: 'light',
+        eyebrow: 'Financing',
+        title: 'Financing Options',
+        titleColor: 'text-navy',
+        text: 'Learn about insurance coverage, payment models and ways to make treatment possible.',
+        textClass: 'text-slate-425',
+        button: { label: 'See financing options', href: '/financing', variant: 'teal' },
+      },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  /* Figma Blog 205:304: "All" active = navy pill; others = mint outline. */
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-mint-400);
+    padding: 6px 12px;
+    font-size: var(--text-small);
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: var(--tracking-card);
+    color: var(--color-slate-500);
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .filter-chip:hover {
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+  }
+  .filter-chip[aria-pressed='true'] {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: var(--color-white);
+    padding-inline: 16px;
+  }
+</style>
+
+<script>
+  // Topic filter: shows only cards whose data-topic matches. Without JS every card stays visible.
+  const group = document.querySelector<HTMLElement>('[data-filters]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-articles] > article');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  group?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+    if (!btn) return;
+    const filter = btn.dataset.filter;
+    group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = filter === 'all' || card.dataset.topic === filter;
+      // Inline style: the `hidden` attribute would lose to the card's `flex` class.
+      card.style.display = match ? '' : 'none';
+      if (match) shown++;
+    });
+    empty?.classList.toggle('hidden', shown > 0);
+  });
+</script>
