@@ -6,12 +6,14 @@ import react from '@astrojs/react';
 import basePath from './integrations/base-path.mjs';
 
 // Where the site is published.
-// Preview (now): GitHub Pages project site https://jaimeoc.github.io/histotripsy-web/
-// Launch: switch to the client's domain. Set SITE to 'https://histotripsyenterprises.com',
-// BASE to '/', and restore public/CNAME (see docs/DEPLOY.md).
+// Locally (npm run dev / build / preview) the site runs at the root: http://localhost:4321/
+// The GitHub Pages workflow sets SITE_URL and BASE_PATH for the preview at
+// https://jaimeoc.github.io/histotripsy-web/ (see .github/workflows/deploy.yml).
+// Launch: point the workflow at the client's domain (SITE_URL = https://histotripsyenterprises.com,
+// BASE_PATH = /) and restore public/CNAME (see docs/DEPLOY.md).
 // TODO(client): confirm the final domain.
-const SITE = 'https://jaimeoc.github.io';
-const BASE = '/histotripsy-web';
+const SITE = process.env.SITE_URL || 'https://jaimeoc.github.io';
+const BASE = process.env.BASE_PATH || '/';
 
 // https://astro.build/config
 export default defineConfig({

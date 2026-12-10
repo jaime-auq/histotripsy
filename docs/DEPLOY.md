@@ -18,16 +18,19 @@ and publishes it automatically (`.github/workflows/deploy.yml`).
 
 ## 2. Preview vs. launch
 
-**Preview (current setup):** the site is published as a GitHub Pages project site at
-`https://jaimeoc.github.io/histotripsy-web/`. In `astro.config.mjs`, `SITE` is
-`https://jaimeoc.github.io` and `BASE` is `/histotripsy-web`. The `basePath` build step
-(`integrations/base-path.mjs`) adds `/histotripsy-web` to every root link and image after the
+**On your computer:** `npm run dev` always serves the site at the root,
+`http://localhost:4321/`.
+
+**Preview (current setup):** GitHub publishes the site as a project site at
+`https://jaimeoc.github.io/histotripsy-web/`. The deploy workflow sets two values for its build:
+`SITE_URL=https://jaimeoc.github.io` and `BASE_PATH=/histotripsy-web`. The `basePath` build step
+(`integrations/base-path.mjs`) then adds `/histotripsy-web` to every root link and image after the
 build, so the source keeps plain root paths (`/about`, `/images/...`).
 
 **Switching to the client's domain at launch:**
 
-1. In `astro.config.mjs`, set `SITE = 'https://histotripsyenterprises.com'` and `BASE = '/'`.
-   This turns the rewrite step off.
+1. In `.github/workflows/deploy.yml`, set `SITE_URL: https://histotripsyenterprises.com` and
+   `BASE_PATH: /`. This turns the rewrite step off.
 2. Create `public/CNAME` containing just the domain (`histotripsyenterprises.com`).
 3. Follow the DNS steps below, then push to `main`.
 
