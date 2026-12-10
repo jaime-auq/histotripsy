@@ -6,10 +6,18 @@ import Button from '../ui/Button.astro';
 import MobileMenu from './MobileMenu.astro';
 import { mainNav, headerCta, isGroup } from '../../data/navigation';
 
-// Strip the base path (GitHub Pages preview lives under /histotripsy-web) so "/about" still matches.
+// Strip the base path (GitHub Pages preview lives under /histotripsy) so "/about" still matches.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const current = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => current === href;
+// "Active" also covers pages below a link, so /blog/some-article keeps Blog (and Resources) active.
+const isWithin = (href: string) => current === href || current.startsWith(`${href}/`);
+
+// Active link, Figma 230:196: bold, dark navy text with a 3px teal bar 4px under the text.
+// TODO(client): Figma only shows the active state for a plain link (About). The same style on
+// Partnership and Resources when you are inside them is an addition, not drawn in Figma.
+const activeLabel =
+  'relative data-active:font-bold data-active:text-navy data-active:after:absolute data-active:after:inset-x-0 data-active:after:top-[calc(100%+4px)] data-active:after:h-[3px] data-active:after:rounded-full data-active:after:bg-teal';
 ---
 
 <header class="relative z-40 border-b border-sand-200 bg-white">
@@ -29,7 +37,9 @@ const isCurrent = (href: string) => current === href;
                   aria-controls={`nav-menu-${i}`}
                   data-dropdown-trigger
                 >
-                  {entry.label}
+                  <span class={activeLabel} data-active={entry.items.some((item) => isWithin(item.href)) ? '' : undefined}>
+                    {entry.label}
+                  </span>
                   <img
                     src="/images/icons/chevron-down.svg"
                     alt=""
@@ -40,16 +50,17 @@ const isCurrent = (href: string) => current === href;
                 </button>
                 <div
                   id={`nav-menu-${i}`}
-                  class="invisible absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 [[data-open]>&]:visible [[data-open]>&]:opacity-100"
+                  class="invisible absolute top-full left-1/2 w-max -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 [[data-open]>&]:visible [[data-open]>&]:opacity-100"
                   data-dropdown-menu
                 >
-                  <ul class="min-w-[220px] rounded-md border border-sand-200 bg-white p-2 shadow-lg">
+                  <ul class="rounded-md border border-slate-200 bg-white p-2 shadow-lg">
                     {entry.items.map((item) => (
                       <li>
                         <a
                           href={item.href}
-                          class="block rounded-xs px-3 py-2 text-small font-medium text-slate-700 hover:bg-mint-50 hover:text-teal"
+                          class="block rounded-xs px-3 py-2 text-small whitespace-nowrap font-medium text-slate-700 hover:bg-mint-50 hover:text-teal data-active:bg-mint-50 data-active:font-bold data-active:text-navy"
                           aria-current={isCurrent(item.href) ? 'page' : undefined}
+                          data-active={isWithin(item.href) ? '' : undefined}
                         >
                           {item.label}
                         </a>
@@ -62,8 +73,9 @@ const isCurrent = (href: string) => current === href;
               <li>
                 <a
                   href={entry.href}
-                  class="text-small font-medium text-slate-700 transition-colors hover:text-teal aria-[current=page]:text-teal"
+                  class={`text-small font-medium text-slate-700 transition-colors hover:text-teal ${activeLabel}`}
                   aria-current={isCurrent(entry.href) ? 'page' : undefined}
+                  data-active={isWithin(entry.href) ? '' : undefined}
                 >
                   {entry.label}
                 </a>
