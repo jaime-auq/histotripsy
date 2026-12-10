@@ -1,7 +1,8 @@
 ---
 // Home hero (Figma 21:94).
-// TODO(client): CLAUDE.md says the hero uses a video from an external host.
-// No video URL yet, so the Figma still (Edison System render) is used.
+// Background video: public/videos/hero.mp4 (muted, looping). The Figma still
+// (Edison System render) shows while it loads, and replaces it when the visitor
+// prefers reduced motion.
 import Button from '../ui/Button.astro';
 import { HISTOSONICS_URL } from '../../data/navigation';
 ---
@@ -16,13 +17,24 @@ import { HISTOSONICS_URL } from '../../data/navigation';
       fetchpriority="high"
       class="hero-image absolute inset-0 size-full object-cover object-[70%_center] lg:inset-auto lg:top-[-26%] lg:left-[3.3%] lg:h-auto lg:w-[117%] lg:max-w-none"
     />
+    <video
+      class="hero-video absolute inset-0 size-full object-cover lg:translate-x-[200px]"
+      src="/videos/hero.mp4"
+      poster="/images/home/hero-edison.webp"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
     <div class="hero-overlay-side absolute inset-y-0 left-0 w-full lg:w-[72.5%]"></div>
     <div class="hero-overlay absolute inset-0"></div>
   </div>
 
-  <div class="container-site flex min-h-[640px] flex-col justify-center py-20 lg:min-h-[720px] lg:justify-start lg:pt-[135px] lg:pb-0">
+  <!-- Fills the screen below the 78px header; content centered vertically with equal space above and below. -->
+  <div class="container-site flex min-h-[calc(100svh-78px)] flex-col justify-center py-20">
     <div class="max-w-[531px]" data-reveal>
-      <h1 id="hero-title" class="max-w-[509px] pt-6 font-display text-display-sm text-white md:text-display">
+      <h1 id="hero-title" class="max-w-[509px] font-display text-display-sm text-white md:text-display">
         Welcome to Histotripsy Enterprises
       </h1>
       <p class="pt-6 text-lead leading-7 font-medium text-slate-300">
@@ -42,7 +54,22 @@ import { HISTOSONICS_URL } from '../../data/navigation';
   </div>
 </section>
 
+<script>
+  // Reduced motion: stop the video so only the still image shows.
+  const video = document.querySelector<HTMLVideoElement>('.hero-video');
+  if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.pause();
+    video.removeAttribute('autoplay');
+  }
+</script>
+
 <style>
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video {
+      display: none;
+    }
+  }
+
   /* Gradients from Figma nodes 27:538 (side) and 79:457 (overlay), built from tokens. */
   .hero-overlay-side {
     background-image: linear-gradient(
