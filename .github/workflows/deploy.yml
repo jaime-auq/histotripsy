@@ -31,10 +31,10 @@ jobs:
         with:
           node-version: 22
         env:
-          # Where the site is served. Preview: GitHub Pages project site under /histotripsy-web.
+          # Where the site is served. Preview: GitHub Pages project site under /histotripsy.
           # At launch on the client's domain: SITE_URL https://histotripsyenterprises.com and BASE_PATH /.
-          SITE_URL: https://jaimeoc.github.io
-          BASE_PATH: /histotripsy-web
+          SITE_URL: https://jaime-auq.github.io
+          BASE_PATH: /histotripsy
           # Public browser keys for the Hope Center map (repository secrets, see docs/DEPLOY.md).
           # The map shows a placeholder panel when they are empty.
           PUBLIC_GOOGLE_MAPS_KEY: ${{ secrets.PUBLIC_GOOGLE_MAPS_KEY }}

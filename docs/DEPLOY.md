@@ -22,9 +22,9 @@ and publishes it automatically (`.github/workflows/deploy.yml`).
 `http://localhost:4321/`.
 
 **Preview (current setup):** GitHub publishes the site as a project site at
-`https://jaimeoc.github.io/histotripsy-web/`. The deploy workflow sets two values for its build:
-`SITE_URL=https://jaimeoc.github.io` and `BASE_PATH=/histotripsy-web`. The `basePath` build step
-(`integrations/base-path.mjs`) then adds `/histotripsy-web` to every root link and image after the
+`https://jaime-auq.github.io/histotripsy/`. The deploy workflow sets two values for its build:
+`SITE_URL=https://jaime-auq.github.io` and `BASE_PATH=/histotripsy`. The `basePath` build step
+(`integrations/base-path.mjs`) then adds `/histotripsy` to every root link and image after the
 build, so the source keeps plain root paths (`/about`, `/images/...`).
 
 **Switching to the client's domain at launch:**
