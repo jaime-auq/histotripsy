@@ -1,0 +1,28 @@
+---
+// "Page not found" (404). GitHub Pages serves dist/404.html for any address that does not exist.
+// TODO(client): there is no 404 design in Figma. This uses the Home hero look (navy, white title,
+// the same two buttons). Confirm or send a design.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout title="Page not found | Histotripsy Enterprises" noindex>
+  <section class="bg-navy-deep" aria-labelledby="not-found-title">
+    <div class="container-site flex min-h-[calc(100svh-78px-340px)] flex-col justify-center py-20 lg:py-28">
+      <div class="max-w-[531px]" data-reveal>
+        <p class="eyebrow text-mint-400">Error 404</p>
+        <h1 id="not-found-title" class="pt-4 font-display text-display-sm text-white md:text-display">
+          Page not found
+        </h1>
+        <p class="pt-6 text-lead leading-7 font-medium text-slate-300">
+          The page you are looking for may have moved or no longer exists. Head back home, or contact our team and we
+          will help you find it.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-8">
+          <Button href="/" label="Back to home" variant="white" />
+          <Button href="/contact" label="Contact us" variant="outline" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
