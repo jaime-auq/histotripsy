@@ -1,0 +1,99 @@
+# Pages CMS settings (https://pagescms.org). Lets the client add and edit blog articles in a form.
+# Each field matches the blog schema in src/content.config.ts. If the schema changes, change this too.
+# Guide for the client: docs/CLIENT-BLOG-GUIDE.md
+
+media:
+  input: public/images/blog
+  output: /images/blog
+
+content:
+  - name: blog
+    label: Blog articles
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    subfolders: false
+    view:
+      primary: title
+      fields: [title, topic, pubDate, draft]
+      sort: [order]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: excerpt
+        label: Short summary
+        type: text
+        required: true
+        description: One or two sentences. Shown on the blog cards and under the article title.
+      - name: topic
+        label: Topic
+        type: select
+        required: true
+        options:
+          values:
+            - Regulatory
+            - Clinical
+            - Insurance coverage
+            - Global growth
+            - Company
+            - In the news
+      - name: pubDate
+        label: Publication date
+        type: date
+        description: Only fill this in if you know the real date. Leave empty otherwise.
+      - name: order
+        label: Display order
+        type: number
+        default: 100
+        description: Lower numbers show first on the blog page. Leave 100 to sort by date.
+      - name: image
+        label: Card image
+        type: image
+        required: true
+        description: Shown on the blog cards. Use the same style and shape as the existing articles.
+      - name: imageAlt
+        label: Card image description
+        type: string
+        required: true
+        description: A short description of the picture, for people who cannot see it.
+      - name: heroImage
+        label: Article page image (optional)
+        type: image
+        description: Large image at the top of the article. If empty, the card image is used.
+      - name: source
+        label: Source
+        type: string
+        description: For example "HistoSonics press release".
+      - name: sourceOutlet
+        label: Press release outlet
+        type: string
+        description: For example "Business Wire". The press release box only shows when the link below is set.
+      - name: sourceUrl
+        label: Press release link
+        type: string
+        description: Full web address, starting with https://
+      - name: keyFacts
+        label: Key facts box
+        type: object
+        list: true
+        description: Optional. Short label and value pairs shown in a box on the article page.
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: value
+            label: Value
+            type: string
+            required: true
+      - name: draft
+        label: Hide from the website (draft)
+        type: boolean
+        default: false
+        description: Turn on to keep this article off the live site while you work on it.
+      - name: body
+        label: Article text
+        type: rich-text
