@@ -1,0 +1,30 @@
+---
+// Stand-in for the legal pages until the client sends the final text.
+// TODO(client): there is no design in Figma for these pages and no legal text yet. Replace this
+// component on /privacy-policy and /terms with the approved text, then remove the two "skip"
+// entries in src/pages/sitemap.xml.ts and the `noindex` on both pages.
+import Button from '../ui/Button.astro';
+import { CONTACT_EMAIL } from '../../data/navigation';
+
+interface Props {
+  /** Page name, e.g. "Privacy Policy". */
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<section class="bg-white" aria-labelledby="legal-title">
+  <div class="container-site flex min-h-[calc(100svh-78px-340px)] flex-col justify-center py-16 lg:py-section">
+    <div class="flex max-w-[565px] flex-col gap-4" data-reveal>
+      <p class="eyebrow text-teal">Legal</p>
+      <h1 id="legal-title" class="font-display text-h2-sm text-ink md:text-h2">{title}</h1>
+      <p class="pt-2 text-lead leading-7 text-slate-500">
+        Our {title} will be published here soon. If you have a question in the meantime, write to us at{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="text-teal underline">{CONTACT_EMAIL}</a>.
+      </p>
+      <div class="pt-4">
+        <Button href="/contact" label="Contact us" variant="teal" icon="right" />
+      </div>
+    </div>
+  </div>
+</section>

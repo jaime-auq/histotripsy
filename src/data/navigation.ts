@@ -71,7 +71,7 @@ export const footerColumns: NavGroup[] = [
 ];
 
 export const legalLinks: NavLink[] = [
-  // TODO(client): Privacy Policy and Terms pages do not exist yet.
+  // TODO(client): Privacy Policy and Terms are placeholder pages until the client sends the text.
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms and Conditions', href: '/terms' },
 ];
