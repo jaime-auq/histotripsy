@@ -8,12 +8,8 @@ import PartnershipModelCards from '../components/sections/PartnershipModelCards.
 import FAQ from '../components/sections/FAQ.astro';
 import CtaCardPair from '../components/sections/CtaCardPair.astro';
 import type { AccordionItem } from '../components/ui/Accordion.astro';
-import { CONTACT_EMAIL } from '../data/navigation';
 
-// FAQ answers. Only the first one exists in Figma; the others in Figma are placeholders copied
-// from the Home FAQ. These are built only from copy already on this page and the partnership
-// pages. No prices (content rules).
-// TODO(client): review and approve all Financing FAQ answers.
+// FAQ answers, final text from Figma 249:1333. No prices (content rules).
 const faqs: AccordionItem[] = [
   {
     question: 'Will insurance cover my treatment?',
@@ -23,21 +19,22 @@ const faqs: AccordionItem[] = [
   {
     question: 'How much does histotripsy cost?',
     answer:
-      'Costs depend on your treatment and your insurance plan. A patient coordinator at your Hope Center can review the costs with you before treatment.',
+      'The cost depends on your treatment, the treatment center and your insurance plan. Contact your Hope Center to get information for your situation and possibilities.',
   },
   {
     question: 'Do you offer payment plans?',
     answer:
-      'Some Hope Centers may offer plans to spread the cost over time, and financing through a third-party provider may be available. Ask your Hope Center about your options.',
+      'Payment options may be available, depending on the treatment center. Your Hope Center can explain what is available to you.',
   },
   {
     question: 'Does my facility need to buy the Edison System?',
     answer:
-      'No. Our partnership models are designed to lower that barrier, with options that have no upfront cost for the system. See our <a href="/partnership-models">Partnership Models</a> page.',
+      'There are different ways to bring the Edison System to your facility. Contact our team to talk about the options that fit your needs.',
   },
   {
     question: 'Who do I contact about financing?',
-    answer: `Patients can talk with a patient coordinator at their Hope Center. Facilities can contact our team at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`,
+    answer:
+      'Contact the Histotripsy Enterprises team through our contact page. If you are a patient, your Hope Center can also guide you.',
   },
 ];
 

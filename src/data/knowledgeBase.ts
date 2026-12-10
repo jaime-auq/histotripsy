@@ -1,18 +1,14 @@
 // Knowledge Base topics and questions (Figma Knowledge Base 173:1659).
 //
-// Answers: Figma only has placeholder answers copied from the Home FAQ, mostly under the wrong
-// questions. Agreed approach: reuse answers that already exist on the site (Home FAQ, Technology,
-// Partner and Partnership Models pages) where the question matches, and use PENDING for the rest.
-// Nothing medical or financial is invented.
-// TODO(client): write and approve every answer marked PENDING.
+// Answers: all six sections use the final answers from Figma:
+//   01 Histotripsy basics 286:41, 02 The Edison System 286:189, 03 For patients & families 286:239,
+//   04 For hospitals & partners 287:479, 05 Hope Centers 286:289, 06 Financing & coverage 286:339.
+// Nothing is invented. Claims that need the client's sign-off carry a TODO(client) comment.
 //
 // Figma fixes:
-// - "How does it work?" appears twice under Histotripsy basics; kept once.
-// - Two sections are numbered "05"; Financing & coverage is 06.
 // - "What is the Edison Histotripsy System?" -> "Edison System" (content rules).
-// - Topic cards say "5 / 3 / 4 / 3 / 2 / 4 articles", which doesn't match the questions;
-//   counts are now taken from the data.
-import { CONTACT_EMAIL } from './navigation';
+// - Topic cards say "5 / 3 / 4 / 3 / 2 / 4 articles"; counts are now taken from the data.
+import { CONTACT_EMAIL, HISTOSONICS_URL } from './navigation';
 
 export interface KbQuestion {
   question: string;
@@ -30,23 +26,15 @@ export interface KbTopic {
   questions: KbQuestion[];
 }
 
-const PENDING = `We’re preparing this answer. In the meantime, our team is happy to help: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
-
-// Same wording as the Home FAQ (src/components/sections/FAQ.astro).
-const WHAT_IS_HISTOTRIPSY =
-  'Histotripsy is a novel therapeutic ultrasound technique that uses focused acoustic energy to mechanically destroy targeted tissue through controlled cavitation, without incisions, heat or radiation.';
-const RELATIONSHIP =
-  'HistoSonics developed and manufactures the Edison System. Histotripsy Enterprises helps hospitals and surgical centers access the Edison System and builds the Hope Centers network that offers it to patients.';
-const WHAT_IS_HOPE_CENTER =
-  'A Hope Center is more than a treatment site. It combines state-of-the-art histotripsy systems with a warm, home-like atmosphere and concierge-style patient support, from consultation to recovery.';
-// TODO(client): Home FAQ already flags "through 2028" for approval.
-const WHERE_HOPE_CENTER =
-  'Hope Centers are being rolled out in phases through 2028. See our <a href="/hope-centers">Hope Centers</a> page for the current status of each phase.';
-const WHO_CAN_PARTNER =
-  'We partner with hospitals, ambulatory surgical centers and healthcare organizations to help them acquire an Edison System. Visit our <a href="/partners">Partner With Us</a> page or contact our team to start the conversation.';
-// From the Partnership Models page.
-const MODELS =
-  'There are three partnership models: Pay Per Case, FMV Lease and Joint Venture. See what each one includes on our <a href="/partnership-models">Partnership Models</a> page.';
+// Section 01 (Histotripsy basics) answers come from Figma 286:41. Same wording as the Home FAQ
+// (src/components/sections/FAQ.astro).
+// TODO(client): Figma says HistoSonics is "the maker of the Edison System". Our content rules
+// say "developed". Confirm the wording is approved.
+const WHAT_IS_HISTOTRIPSY = `Histotripsy is a novel therapeutic ultrasound technique that uses focused acoustic energy to mechanically destroy targeted tissue through controlled cavitation, without incisions, heat or radiation. To learn more about the technology, visit <a href="${HISTOSONICS_URL}" target="_blank" rel="noopener noreferrer">HistoSonics</a>, the maker of the Edison System.`;
+// Section 02 (The Edison System), from Figma 286:189.
+// TODO(client): Figma says "HistoSonics makes the Edison System". Our content rules say "developed".
+// Confirm the wording is approved.
+const RELATIONSHIP = `HistoSonics makes the Edison System. Histotripsy Enterprises helps hospitals and surgery centers get access to it, and builds the Hope Centers network that offers it to patients. Visit <a href="${HISTOSONICS_URL}" target="_blank" rel="noopener noreferrer">HistoSonics</a> to learn more about the system.`;
 
 export const kbTopics: KbTopic[] = [
   {
@@ -59,17 +47,25 @@ export const kbTopics: KbTopic[] = [
       { question: 'What is histotripsy?', answer: WHAT_IS_HISTOTRIPSY },
       {
         question: 'How is it different from other treatments?',
-        // From the Technology & Science page (Vision).
         answer:
-          'Unlike thermal ablation, radiofrequency, or ionizing radiation, histotripsy uses short, high-amplitude sound pulses. Its purely mechanical mechanism of action eliminates collateral thermal damage and preserves vital structures such as vessels and ducts. See the comparison on our <a href="/technology-science">Technology &amp; Science</a> page.',
+          'Histotripsy uses sound, not heat, radiation or surgery. It works from outside the body, so there are no cuts. Because it is mechanical, it helps protect nearby structures like blood vessels and ducts.',
       },
       {
         question: 'How does it work?',
-        // From the Technology & Science page (Vision).
         answer:
-          'Short, high-amplitude sound pulses generate a precise “bubble cloud” within the treatment zone. The rapid expansion and collapse of these microbubbles mechanically disintegrate cellular structures, turning tumor tissue into acellular debris that is naturally cleared by the body.',
+          'Short, strong pulses of sound create a tiny cloud of bubbles inside the target. As the bubbles grow and collapse, they break down the tumor tissue. The body then clears the debris naturally.',
       },
-      { question: 'Is histotripsy right for me?', answer: PENDING },
+      {
+        question: 'Where did histotripsy come from?',
+        // TODO(client): confirm the University of Michigan research claim is approved.
+        answer:
+          'It came from decades of research at the University of Michigan. HistoSonics later turned that research into the Edison System. Learn more on our <a href="/blog">Blog</a>.',
+      },
+      {
+        question: 'Is histotripsy right for me?',
+        answer:
+          'Only your doctor can answer this. Talk with your care team about your options, or <a href="/contact">contact us</a> to find a Hope Center near you.',
+      },
     ],
   },
   {
@@ -80,13 +76,21 @@ export const kbTopics: KbTopic[] = [
     icon: 'container',
     questions: [
       {
+        // Figma: "What is the Edison Histotripsy System?" -> "Edison System" (content rules).
         question: 'What is the Edison System?',
+        // TODO(client): Figma says partner centers already use the system to treat patients.
+        // Confirm that is accurate and approved.
         answer:
-          'The Edison System is the histotripsy platform developed by HistoSonics. Learn more on our <a href="/technology-science">Technology &amp; Science</a> page.',
+          'The Edison System is the histotripsy platform developed and made by HistoSonics. It is the system our partner centers use to treat patients.',
       },
       { question: 'What is the relationship between Histotripsy Enterprises and HistoSonics?', answer: RELATIONSHIP },
-      // Regulatory claims on the Technology page are still pending approval, so not reused here.
-      { question: 'Where is the Edison System approved?', answer: PENDING },
+      {
+        question: 'Where is the Edison System approved?',
+        // TODO(client): confirm the approvals named here (Europe, Taiwan, Singapore) are current and
+        // approved for use. Regulatory claims are not stated anywhere else on the site yet.
+        answer:
+          'Approvals keep growing around the world, including Europe, Taiwan and Singapore. See the latest updates on our <a href="/blog">Blog</a>.',
+      },
     ],
   },
   {
@@ -96,14 +100,28 @@ export const kbTopics: KbTopic[] = [
     cardText: 'Finding care, hope centers, resources and your first visit and recovery.',
     icon: 'users-teal',
     questions: [
-      { question: 'How do I find a Hope Center?', answer: WHERE_HOPE_CENTER },
-      { question: 'What happens at my first visit?', answer: PENDING },
-      { question: 'What is recovery like?', answer: PENDING },
+      // Section 03 answers are from Figma 286:239.
+      {
+        question: 'How do I find a Hope Center?',
+        answer:
+          'You can use the location finder on our <a href="/hope-centers">Hope Centers page</a>. Search by city or ZIP code to see the closest center.',
+      },
+      {
+        question: 'What happens at my first visit?',
+        // TODO(client): confirm this description of the first visit is approved.
+        answer:
+          'Your care team will review your history and medical images, explain the treatment and answer your questions. Each Hope Center will share its own steps with you.',
+      },
+      {
+        question: 'What is recovery like?',
+        // TODO(client): medical claim ("often outpatient", "usually quick"). Confirm it is approved.
+        answer:
+          'Histotripsy is often done as an outpatient treatment, and recovery is usually quick. Your doctor will tell you what to expect in your case.',
+      },
       {
         question: 'Can my family come with me?',
-        // From Patient Support (Home / Hope Centers).
         answer:
-          'Every Hope Center will offer comfortable recovery and family waiting spaces designed for warmth and dignity, plus transportation assistance for patients and caregivers.',
+          'Yes. Family members are welcome to support you during your visit. Ask your Hope Center about its visitor guidelines.',
       },
     ],
   },
@@ -114,24 +132,32 @@ export const kbTopics: KbTopic[] = [
     cardText: 'What is partnership, who can partner, the models and the support.',
     icon: 'building',
     questions: [
-      { question: 'Who can partner with Histotripsy Enterprises?', answer: WHO_CAN_PARTNER },
-      { question: 'What partnership models are available?', answer: MODELS },
+      // Section 04 answers are from Figma 287:479.
+      {
+        question: 'Who can partner with Histotripsy Enterprises?',
+        answer:
+          'We work with hospitals, ambulatory surgery centers, medical practices and physician groups. See <a href="/partners">Partner With Us</a>.',
+      },
+      {
+        question: 'What partnership models are available?',
+        answer:
+          'There are three: Pay Per Case, FMV Lease and Joint Venture. Compare them on our <a href="/partnership-models">Partnership Models page</a>.',
+      },
       {
         question: 'Do we need a large upfront investment?',
-        // From the Partner With Us page.
+        // TODO(client): confirm the "without a large upfront cost" claim is approved (same open
+        // question as on the Partner With Us page).
         answer:
-          'Our partnership models are designed to lower that barrier, with options that have no upfront cost for the equipment. See the <a href="/partnership-models">Partnership Models</a> page for details.',
+          'No. Our models are designed to lower your risk, so your facility can offer histotripsy without a large upfront cost for the equipment.',
       },
       {
         question: 'What support do partners get?',
-        // From the Partner With Us page.
         answer:
-          'Depending on the model, support can include equipment and maintenance, consumables, marketing and patient coordination, and engineering and software support. The support you get depends on the model you choose.',
+          'Depending on the model, support can include equipment, maintenance, consumables, marketing, patient coordination and technical help.',
       },
       {
         question: 'How do we get started?',
-        // From the Partner With Us page (How it works).
-        answer: `Talk to our team about your facility and what you want to offer your patients. We walk you through each option, help you pick the one that fits, and work with you to bring the Edison System to your facility. Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`,
+        answer: `Email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. Our team will walk you through the options.`,
       },
     ],
   },
@@ -142,9 +168,23 @@ export const kbTopics: KbTopic[] = [
     cardText: 'What are they and network of partner treatment centers in the country',
     icon: 'building-2',
     questions: [
-      { question: 'What is a Hope Center?', answer: WHAT_IS_HOPE_CENTER },
-      { question: 'Where can I find a Hope Center?', answer: WHERE_HOPE_CENTER },
-      { question: 'Can my facility become a Hope Center?', answer: PENDING },
+      // Section 05 answers are from Figma 286:289.
+      {
+        question: 'What is a Hope Center?',
+        answer:
+          'A Hope Center is a partner treatment center that offers histotripsy with the Edison System, with support for patients from consultation to recovery.',
+      },
+      {
+        // Figma colors only "Hope Center" teal and leaves the "s" plain (a styling slip); the whole
+        // word "Hope Centers" is the link here.
+        question: 'Where can I find a Hope Center?',
+        answer:
+          'We are actively growing our network of Hope Centers. Visit our <a href="/hope-centers">Hope Centers</a> page to see current locations.',
+      },
+      {
+        question: 'Can my facility become a Hope Center?',
+        answer: 'Yes. Hospitals and surgery centers can join the network through one of our partnership models.',
+      },
     ],
   },
   {
@@ -154,9 +194,26 @@ export const kbTopics: KbTopic[] = [
     cardText: 'Insurance, payment options and equipment financing and legal aspects.',
     icon: 'shield-check',
     questions: [
-      { question: 'Does insurance cover histotripsy?', answer: PENDING },
-      { question: 'Are payment options available for patients?', answer: PENDING },
-      { question: 'How can a facility finance the Edison System?', answer: MODELS },
+      // Section 06 answers are from Figma 286:339.
+      {
+        question: 'Does insurance cover histotripsy?',
+        // TODO(client): confirm the coverage statement and the named insurers (Elevance Health and
+        // Highmark Blue Cross Blue Shield) are approved and current. Same open item as the
+        // Financing page.
+        answer:
+          'It depends on your medical plan. Coverage is growing. For example, HistoSonics has announced coverage with Elevance Health and Highmark Blue Cross Blue Shield. Check with your insurance company to confirm.',
+      },
+      {
+        question: 'Are payment options available for patients?',
+        answer:
+          "Options can vary by Hope Center. See our <a href=\"/financing\">Financing</a> page, or ask your Hope Center's patient coordinator to know more about it.",
+      },
+      {
+        question: 'How can a facility finance the Edison System?',
+        // Figma shows the second sentence on its own line.
+        answer:
+          'Our partnership models are built to make access easier, from pay per case to leasing.<br />See <a href="/financing#facilities">Financing for facilities</a>.',
+      },
     ],
   },
 ];

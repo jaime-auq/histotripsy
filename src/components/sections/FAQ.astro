@@ -2,6 +2,7 @@
 // FAQ (Figma Home 81:492). Financing (204:1085) passes its own title, questions and card copy.
 import Accordion, { type AccordionItem } from '../ui/Accordion.astro';
 import Button from '../ui/Button.astro';
+import { HISTOSONICS_URL } from '../../data/navigation';
 
 interface Props {
   /** Where 'Contact Us' goes. On the Contact page it jumps to the form. */
@@ -16,34 +17,35 @@ interface Props {
   class?: string;
 }
 
+// Answers from Figma Home FAQ (197:57).
 const defaultFaqs: AccordionItem[] = [
   {
     question: 'What is histotripsy?',
-    answer:
-      'Histotripsy is a novel therapeutic ultrasound technique that uses focused acoustic energy to mechanically destroy targeted tissue through controlled cavitation, without incisions, heat or radiation.',
+    // TODO(client): Figma says HistoSonics is "the maker of the Edison System". Our content rules
+    // say "developed". Confirm the wording is approved.
+    answer: `Histotripsy is a novel therapeutic ultrasound technique that uses focused acoustic energy to mechanically destroy targeted tissue through controlled cavitation, without incisions, heat or radiation. To learn more about the technology, visit <a href="${HISTOSONICS_URL}" target="_blank" rel="noopener noreferrer">HistoSonics</a>, the maker of the Edison System.`,
   },
   {
     question: 'What is the relationship with HistoSonics?',
     // Figma: "Edison Histotripsy System" / "Edison system" -> "Edison System" per content rules.
     answer:
-      'HistoSonics developed and manufactures the Edison System. Histotripsy Enterprises helps hospitals and surgical centers access the Edison System and builds the Hope Centers network that offers it to patients.',
+      'HistoSonics developed and manufactures the Edison System. Histotripsy Enterprises helps hospitals and surgical centers get access to the system, and is building a network of Hope Centers for patients.',
   },
   {
     question: 'How can my hospital or medical group offer histotripsy?',
+    // Figma writes "Edison system"; content rules say "Edison System".
     answer:
-      'We partner with hospitals, ambulatory surgical centers and healthcare organizations to help them acquire an Edison System. Visit our <a href="/partners">Partner With Us</a> page or contact our team to start the conversation.',
+      'We partner with hospitals, ambulatory surgical centers, and other healthcare organizations to help them get an Edison System. Visit our <a href="/partners">Partner With Us</a> page, learn about our <a href="/partnership-models">Partnership Models</a>, or contact our team to start the conversation.',
   },
   {
     question: 'What is a Hope Center?',
     answer:
-      'A Hope Center is more than a treatment site. It combines state-of-the-art histotripsy systems with a warm, home-like atmosphere and concierge-style patient support, from consultation to recovery.',
+      'A Hope Center is a welcoming, patient-centered place where patients can receive histotripsy treatment for liver tumors.',
   },
   {
     question: 'Where can I find a Hope Center?',
-    // TODO(client): Figma pointed to the removed "deployment timeline". Now links to Hope Centers.
-    // Confirm the "through 2028" date is approved.
     answer:
-      'Hope Centers are being rolled out in phases through 2028. See our <a href="/hope-centers">Hope Centers</a> page for the current status of each phase.',
+      'We are actively growing our network of <a href="/hope-centers">Hope Centers</a>. Visit our Hope Centers page to see current locations and find a center near you.',
   },
 ];
 
