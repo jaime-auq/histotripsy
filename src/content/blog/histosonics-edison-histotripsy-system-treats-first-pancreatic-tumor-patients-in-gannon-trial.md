@@ -42,7 +42,7 @@ The use of the Edison System in pancreatic application is limited to investigati
 
 ## **About the Edison® System**
 
-The Edison System is intended for the non-invasive mechanical destruction of liver tumors, including the partial or complete destruction of unresectable liver tumors via histotripsy. The FDA has not evaluated the Edison System for the treatment of any disease including, but not limited to, cancer or evaluated any specific cancer outcomes (such as local tumor progression, 5-year survival or overall survival). The System should only be used by physicians who have completed training performed by HistoSonics, and its use guided by the clinical judgment of an appropriately trained physician. Refer to the device Instructions for Use for a complete list of warnings, precautions, and a summary of clinical trial results, including reported adverse events.
+The Edison System is intended for the non-invasive mechanical destruction of liver tumors, including the partial or complete destruction of unresectable liver tumors via histotripsy. The FDA has not evaluated the Edison System for the treatment of any disease including, but not limited to, cancer or evaluated any specific cancer outcomes (such as local tumor progression, 5-year survival or overall survival). The System should only be used by physicians who have completed training performed by HistoSonics, and its use guided by the clinical judgment of an appropriately trained physician. Refer to the device Instructions for Use for a complete list of warnings, precautions, and a summary of clinical trial results, including reported adverse events. ffds
 
 ## **About HistoSonics**
 
