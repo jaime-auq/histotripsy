@@ -15,7 +15,7 @@ PLYMOUTH, Minn. — A nondescript industrial park in Plymouth is home to a med-t
 
 **"That is the natural sound of histotripsy,"** said Mike Blue, CEO of [HistoSonics](https://histosonics.com/), showing off a robotic machine known as Edison, which uses advanced software to produce ultra-precise ultrasound waves to target tumors in a new way.
 
-> "Those ultrasound waves create a bubble cloud, millions of nanometer-sized bubbles, that are rapidly expanding and collapsing," Blue said, during a demo of the Edison machine for KARE 11. "That ultimately is what is destroying the tissue at a sub-cellular level." 
+> "Those ultrasound waves create a bubble cloud, millions of nanometer-sized bubbles, that are rapidly expanding and collapsing,"
 
 In less than two minutes, you could see - and hear - the Edison robot work turn a sample of liver tissue into a liquid.
 
@@ -35,7 +35,7 @@ It's not just physicians who have taken notice. In 2023, the FDA approved the ma
 
 The robots aren't cheap, each costing more than a million dollars. They're assembled at the Plymouth business and because it's a completely new platform, it also requires local, hands-on training before it's ready to be deployed. 
 
-### But for providers, Edison's application is already going beyond treating liver tumors. 
+### But for providers, Edison's application is already going beyond treating liver tumors.
 
 "There were 15 centers treating kidney tumors, and that enrollment is complete and then we'll be submitting that to the FDA uh, early next year," Blue said. "We've begun enrolling patients with primary pancreatic cancer and tumors. We've begun treating them, and the early results are unbelievably encouraging. 
 
