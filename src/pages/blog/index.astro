@@ -6,13 +6,16 @@ import SectionHeader from '../../components/ui/SectionHeader.astro';
 import CtaCardPair from '../../components/sections/CtaCardPair.astro';
 import ArticleCard from '../../components/blog/ArticleCard.astro';
 import { getArticles, slugify } from '../../lib/blog';
-import { BLOG_TOPICS } from '../../content.config';
+import { getCollection } from 'astro:content';
 import { HISTOSONICS_URL } from '../../data/navigation';
 
 const articles = await getArticles();
 // Figma shows these 5 topics as filters ("In the news" has no chip in Figma; added so every
 // article can be filtered).
-const filters = BLOG_TOPICS.filter((t) => articles.some((a) => a.data.topic === t));
+const topicList = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)).map((t) => t.data.name);
+// Only topics that have articles get a button. A topic used by an article but missing from the Topics list still gets one, at the end.
+const used = [...new Set(articles.map((a) => a.data.topic))];
+const filters = [...topicList.filter((t) => used.includes(t)), ...used.filter((t) => !topicList.includes(t))];
 ---
 
 <BaseLayout

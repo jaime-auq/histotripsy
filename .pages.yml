@@ -7,6 +7,31 @@ media:
   output: /images/blog
 
 content:
+  - name: topics
+    label: Topics
+    type: collection
+    path: src/content/topics
+    format: yaml
+    filename: "{primary}.yml"
+    subfolders: false
+    view:
+      primary: name
+      fields: [name, order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Topic name
+        type: string
+        required: true
+        description: Shown on the article and on the blog filter buttons. Rename only if no article uses it yet.
+      - name: order
+        label: Position
+        type: number
+        default: 100
+        description: Lower numbers show first in the blog filter buttons.
+
   - name: blog
     label: Blog articles
     type: collection
@@ -17,7 +42,9 @@ content:
     view:
       primary: title
       fields: [title, topic, pubDate, draft]
-      sort: [order]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: title
         label: Title
@@ -30,16 +57,14 @@ content:
         description: One or two sentences. Shown on the blog cards and under the article title.
       - name: topic
         label: Topic
-        type: select
+        type: reference
         required: true
+        description: Pick a topic. To add a new one, go to the Topics section first.
         options:
-          values:
-            - Regulatory
-            - Clinical
-            - Insurance coverage
-            - Global growth
-            - Company
-            - In the news
+          collection: topics
+          value: "{name}"
+          label: "{name}"
+          search: name
       - name: pubDate
         label: Publication date
         type: date

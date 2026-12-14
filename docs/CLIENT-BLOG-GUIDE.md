@@ -18,6 +18,12 @@ You manage the blog in Pages CMS, a simple online editor. You do not need to tou
 ## Edit or hide an article
 Open it from the list, change what you need, and click **Save**. To take an article off the website without deleting it, switch on the draft option.
 
+## Add a topic
+1. In Pages CMS, open **Topics** and click **Add an entry**.
+2. Type the **Topic name** and a **Position** (lower numbers come first in the blog filter buttons), then **Save**.
+3. After the site rebuilds (about 2 minutes) the topic appears in the article form. A filter button shows on the blog page once at least one article uses it.
+4. Do not rename or delete a topic that articles already use. Change those articles to another topic first.
+
 ## When does it show on the website?
 The site rebuilds after every save. Allow about 2 minutes, then refresh the blog page.
 

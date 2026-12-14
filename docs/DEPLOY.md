@@ -74,7 +74,7 @@ Articles are Markdown files in `src/content/blog/`. The file name becomes the UR
    ---
    title: HistoSonics Announces Something New
    excerpt: One or two sentences shown on the card and under the article title.
-   topic: Regulatory # Regulatory | Clinical | Insurance coverage | Global growth | Company | In the news
+   topic: Regulatory # must match a topic name in src/content/topics
    pubDate: 2026-11-02 # real publication date only
    order: 0 # position on the blog page; lower numbers show first
    image: /images/blog/my-article.webp

@@ -4,14 +4,17 @@ import { z } from 'astro/zod';
 
 // Blog articles: one Markdown file per article in src/content/blog/. The file name is the URL slug
 // (/blog/<file-name>). See docs/DEPLOY.md for the front-matter template.
-export const BLOG_TOPICS = [
-  'Regulatory',
-  'Clinical',
-  'Insurance coverage',
-  'Global growth',
-  'Company',
-  'In the news',
-] as const;
+
+// Blog topics: one small YAML file per topic in src/content/topics/. The client adds topics in
+// Pages CMS (Topics collection). An article's `topic` must match a topic's `name` exactly.
+const topics = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/topics' }),
+  schema: z.object({
+    name: z.string(),
+    /** Position of the filter button on the blog page (lower = first). */
+    order: z.number().default(100),
+  }),
+});
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
@@ -19,7 +22,8 @@ const blog = defineCollection({
     title: z.string(),
     /** Short summary for cards and the line under the article title. */
     excerpt: z.string(),
-    topic: z.enum(BLOG_TOPICS),
+    /** The name of a topic from src/content/topics. */
+    topic: z.string(),
     /** Optional: only set when the real publication date is known (never guessed). */
     pubDate: z.coerce.date().optional(),
     /** Display order on the blog index when dates are missing (lower = first). */
@@ -39,4 +43,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+export const collections = { blog, topics };
