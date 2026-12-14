@@ -40,10 +40,10 @@ With a five-year relative survival rate of 13% across all stages of disease prog
 
 The use of the Edison System in pancreatic application is limited to investigational use.
 
-### **About the Edison® System**
+## **About the Edison® System**
 
 The Edison System is intended for the non-invasive mechanical destruction of liver tumors, including the partial or complete destruction of unresectable liver tumors via histotripsy. The FDA has not evaluated the Edison System for the treatment of any disease including, but not limited to, cancer or evaluated any specific cancer outcomes (such as local tumor progression, 5-year survival or overall survival). The System should only be used by physicians who have completed training performed by HistoSonics, and its use guided by the clinical judgment of an appropriately trained physician. Refer to the device Instructions for Use for a complete list of warnings, precautions, and a summary of clinical trial results, including reported adverse events.
 
-### **About HistoSonics**
+## **About HistoSonics**
 
 HistoSonics is a privately held medical device company developing a non-invasive platform and proprietary sonic beam therapy utilizing the science of histotripsy, a novel mechanism of action that uses focused ultrasound to mechanically destroy and liquify unwanted tissue and tumors. The company is currently focused on commercializing their Edison System in the US and select global markets for liver treatment while expanding histotripsy applications into other organs like kidney, pancreas, and others. HistoSonics has offices in Ann Arbor, Michigan and Minneapolis.
