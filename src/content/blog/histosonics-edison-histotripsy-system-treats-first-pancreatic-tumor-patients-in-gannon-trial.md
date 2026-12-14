@@ -3,7 +3,7 @@ title: >-
   HistoSonics Edison® Histotripsy System Treats First Pancreatic Tumor Patients
   in GANNON Trial
 excerpt: Feasibility Trial Evaluates Safety of Histotripsy to Destroy Pancreatic Tumors
-topic: Regulatory
+topic: histotripsy.yml
 pubDate: 2026-11-02
 order: 0
 image: /images/blog/hk-training-center.webp
