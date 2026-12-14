@@ -1,9 +1,10 @@
 // Hope Center locations, read at build time from public/data/centers.json.
 //
-// TODO(client): the 4 centers in centers.json are the SAMPLE entries from Figma
-// (Hope Centers > Location finder, 127:1840). They are not approved locations: names,
-// addresses and photos must be replaced with the real list before launch.
-// Coordinates were looked up by hand from the sample addresses and are approximate.
+// TODO(client): the entry in centers.json is a SAMPLE from Figma (Hope Centers > Location finder,
+// 127:1840), not an approved location: name, address and photo must be confirmed or replaced.
+// Coordinates were looked up by hand from the sample address and are approximate.
+// With ONE center the finder shows only a map; with two or more it shows the search bar and the
+// list too. To add a center, add an entry to the JSON (same fields as below).
 import centersData from '../../public/data/centers.json';
 
 export interface Center {

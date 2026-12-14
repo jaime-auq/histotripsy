@@ -1,14 +1,5 @@
 [
   {
-    "id": "hope-center-mid-city",
-    "name": "Hope Center Mid City",
-    "area": "Los Angeles",
-    "address": "555 E Hardy St, Inglewood, CA 90301",
-    "lat": 33.9369,
-    "lng": -118.3497,
-    "image": "/images/centers/mid-city.webp"
-  },
-  {
     "id": "associated-surgical-center",
     "name": "Associated Surgical Center",
     "area": "Chicago Metropolitan Area",
@@ -16,23 +7,5 @@
     "lat": 42.1076,
     "lng": -87.9838,
     "image": "/images/centers/associated-surgical-center.webp"
-  },
-  {
-    "id": "hope-center-chinatown",
-    "name": "Hope Center Chinatown",
-    "area": "Los Angeles",
-    "address": "1000 W Carson St, Torrance, CA 90502",
-    "lat": 33.8299,
-    "lng": -118.2939,
-    "image": "/images/centers/chinatown.webp"
-  },
-  {
-    "id": "hope-center-anaheim",
-    "name": "Hope Center Anaheim",
-    "area": "Anaheim",
-    "address": "3330 Lomita Blvd, Torrance, CA 90505",
-    "lat": 33.8114,
-    "lng": -118.3442,
-    "image": "/images/centers/anaheim.webp"
   }
 ]

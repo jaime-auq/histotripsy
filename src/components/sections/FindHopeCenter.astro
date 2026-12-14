@@ -16,7 +16,14 @@ import { centers } from '../../data/centers';
       eyebrowClass="text-mint-400"
       data-reveal
     >
-      <p class="max-w-[469px]">Search by city or ZIP code to see the Hope Centers closest to you.</p>
+      {
+        /* TODO(client): with one center the search is hidden, so the line below is a proposal. Confirm. */
+        centers.length === 1 ? (
+          <p class="max-w-[469px]">Find our Hope Center on the map.</p>
+        ) : (
+          <p class="max-w-[469px]">Search by city or ZIP code to see the Hope Centers closest to you.</p>
+        )
+      }
     </SectionHeader>
 
     <CenterFinder client:visible centers={centers} />

@@ -68,6 +68,24 @@ export default function CenterFinder({ centers }: Props) {
     setSelectedId(centers[0]?.id ?? null);
   };
 
+  // One center only: no search bar, count or list, just a Google Maps embed (no API key needed).
+  // TODO(client): not in Figma. Panel height (360 / 460 / 560px) and layout are a proposal.
+  if (centers.length === 1) {
+    const only = centers[0];
+    return (
+      <div className="h-[360px] overflow-hidden rounded-panel bg-white shadow-panel sm:h-[460px] lg:h-[560px]">
+        <iframe
+          title={`Map showing ${only.name}`}
+          src={`https://www.google.com/maps?q=${encodeURIComponent(`${only.name}, ${only.address}`)}&output=embed`}
+          className="size-full border-0"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-hidden rounded-panel bg-white shadow-panel lg:h-[727px]">
       {/* Search bar */}

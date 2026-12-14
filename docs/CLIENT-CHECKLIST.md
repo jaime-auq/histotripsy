@@ -4,7 +4,7 @@ The site is ready to review. To launch it, we need the items below. Tick them of
 
 ## 1. Send us
 
-- [ ] **Hope Centers:** the real list (name, address and photo of each center). The 4 centers on the Hope Centers page are samples from the design.
+- [ ] **Hope Centers:** the real list (name, address and photo of each center). The one center on the Hope Centers page (Associated Surgical Center) is a sample from the design, so please confirm or replace it. While there is one center the page shows only a map; the search bar and list appear automatically once there are two or more.
 - [ ] **Blog articles:** the full text of 11 articles, each with its publication date and a link to the original source. Please also send the **full titles** of the 3 that are cut off in the design: the $250 Million financing, the acquisition by a consortium, and the Yosemite financing.
 - [ ] **Singapore article:** confirm its date and facts, and send the Business Wire link, so we can add "Read the original press release".
 - [ ] **HistoSonics newsroom:** the exact web address for the Blog page link.
