@@ -27,7 +27,7 @@ Blue: "It can just be absorbed. There's nothing like this that exists today. Thi
 
 It's not just physicians who have taken notice. In 2023, the FDA approved the machine for the treatment of liver tumors, and the non-invasive, non-toxic approach quickly gained traction.
 
-> "Unlike radiation therapy, where you generally treat one tumor (at a time), we've had patients have up to ten tumors treated within the same procedure," Blue said. "And we've already had well over 2,000 procedures."
+> "Unlike radiation therapy, where you generally treat one tumor (at a time), we've had patients have up to ten tumors treated within the same procedure," Blue said. "And we've already had well over 2,000 procedures." 
 
 ## So far, about 50 U.S. hospitals have installed the HistoSonics Edison machine, with at least 50 more on order.
 
