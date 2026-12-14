@@ -39,6 +39,8 @@ jobs:
           # The map shows a placeholder panel when they are empty.
           PUBLIC_GOOGLE_MAPS_KEY: ${{ secrets.PUBLIC_GOOGLE_MAPS_KEY }}
           PUBLIC_GOOGLE_MAPS_MAP_ID: ${{ secrets.PUBLIC_GOOGLE_MAPS_MAP_ID }}
+          # Contact form access key (Web3Forms). Public by design; stored as a repository secret like the map keys.
+          PUBLIC_WEB3FORMS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_KEY }}
 
   deploy:
     needs: build

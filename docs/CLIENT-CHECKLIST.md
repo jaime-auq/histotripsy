@@ -15,7 +15,7 @@ The site is ready to review. To launch it, we need the items below. Tick them of
 
 ## 2. Set up (accounts and access)
 
-- [ ] **Contact forms (Formstack):** the form's embed code, built with the fields First name, Last name, Email, Phone and Message, with notifications going to contact@histotripsyenterprises.com. The forms on the site do not send yet.
+- [ ] **Contact form inbox:** confirm contact@histotripsyenterprises.com is where form messages should arrive (we will send you a verification email from Web3Forms to confirm), and approve the wording of the thank-you and error messages shown after sending. Also tell us if a note such as "do not include health information" should appear on the form.
 - [ ] **Hope Center map (Google Maps):** an API key and a Map ID from your Google Cloud account. The map shows a placeholder until then.
 - [ ] **Domain:** confirm the final domain (histotripsyenterprises.com?) and give us access to its DNS settings, or have your IT team add the records we send.
 

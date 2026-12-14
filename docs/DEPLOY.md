@@ -12,7 +12,7 @@ and publishes it automatically (`.github/workflows/deploy.yml`).
      domain in Google Cloud Console → Credentials → HTTP referrers).
    - `PUBLIC_GOOGLE_MAPS_MAP_ID`: a Map ID from Google Cloud Console → Map Management.
 
-   Without these, the site still works and the Hope Center map shows a placeholder panel.
+   Without the map keys, the site still works and the map shows a placeholder panel. Without the form key, the contact form shows an error when someone submits.
 4. Push to `main` (or run the workflow from the **Actions** tab). The first deploy takes a
    few minutes.
 
@@ -110,3 +110,14 @@ unapproved medical claims, figures or dates.
 | `npm run dev`     | Local dev server                     |
 | `npm run build`   | Production build into `dist/`        |
 | `npm run preview` | Serve the production build locally   |
+
+## 6. Contact form (Web3Forms, free)
+
+The contact form on every page sends through [Web3Forms](https://web3forms.com) (free: 250 messages a month, one inbox).
+
+1. On web3forms.com enter the inbox that should receive the messages. The access key arrives by email.
+2. Local testing: put `PUBLIC_WEB3FORMS_KEY=<key>` in a `.env` file in the project root (see `.env.example`), then `npm run build` and `npm run preview`.
+3. Live site: add the key as the repository secret `PUBLIC_WEB3FORMS_KEY` (step 1.3), then push or re-run the workflow.
+4. At launch, create a new key for contact@histotripsyenterprises.com (the client confirms the verification email) and replace it in `.env` and in the GitHub secret.
+
+The key is public by design (it only allows sending to the inbox it was created for). Messages are only emailed; the inbox is the record.

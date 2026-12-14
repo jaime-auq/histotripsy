@@ -9,7 +9,7 @@ organizations access the Edison System, and helps patients find Hope Centers.
 - Swiper for carousels and sliders
 - React only for the Hope Center map (Google Maps JS API)
 - Blog articles in Markdown (Astro content collection)
-- Forms: Formstack embeds
+- Forms: Web3Forms (free service), key from PUBLIC_WEB3FORMS_KEY
 - Hosting: GitHub Pages via GitHub Actions
 
 ## Source of truth
