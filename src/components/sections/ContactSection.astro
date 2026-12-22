@@ -89,12 +89,28 @@ const fieldInput =
         <input type="hidden" name="from_name" value="Histotripsy Enterprises website" />
         <!-- Spam trap: people never see or tick this box, bots often do. -->
         <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+        <!-- TODO(client): fields and labels come from the client list. Not in Figma, so the radio
+             buttons and the Patient’s Location field copy the look of the existing inputs. Confirm which
+             fields are required (now: everything except Phone # and Patient’s Location). -->
+        <fieldset class="flex flex-col gap-1.5 sm:col-span-2">
+          <legend class={fieldLabel}>Are you interested for yourself or inquiring on someone else’s behalf?</legend>
+          <div class="mt-1.5 grid gap-3 sm:grid-cols-2">
+            {
+              ['For myself', 'On someone else’s behalf'].map((option, i) => (
+                <label class="flex h-[52px] cursor-pointer items-center gap-3 rounded-md border border-mint-300 bg-white px-4 text-body text-ink transition-colors has-checked:border-teal has-checked:bg-mint-50 has-focus-visible:outline-2 has-focus-visible:outline-teal/30">
+                  <input class="size-4 accent-teal" type="radio" name="interested_for" value={option} required={i === 0} />
+                  {option}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
         <label class="flex flex-col gap-1.5">
-          <span class={fieldLabel}>First name</span>
+          <span class={fieldLabel}>First Name</span>
           <input class={fieldInput} type="text" name="first_name" autocomplete="given-name" required />
         </label>
         <label class="flex flex-col gap-1.5">
-          <span class={fieldLabel}>Last name</span>
+          <span class={fieldLabel}>Last Name</span>
           <input class={fieldInput} type="text" name="last_name" autocomplete="family-name" required />
         </label>
         <label class="flex flex-col gap-1.5">
@@ -102,12 +118,27 @@ const fieldInput =
           <input class={fieldInput} type="email" name="email" autocomplete="email" required />
         </label>
         <label class="flex flex-col gap-1.5">
-          <span class={fieldLabel}>Phone</span>
+          <span class={fieldLabel}>Phone #</span>
           <input class={fieldInput} type="tel" name="phone" autocomplete="tel" />
         </label>
         <label class="flex flex-col gap-1.5 sm:col-span-2">
+          <span class={fieldLabel}>Patient’s Location</span>
+          <input
+            class={fieldInput}
+            type="text"
+            name="patient_location"
+            autocomplete="off"
+            placeholder="City, State, ZIP"
+          />
+        </label>
+        <label class="flex flex-col gap-1.5 sm:col-span-2">
           <span class={fieldLabel}>Message</span>
-          <textarea class={`${fieldInput} h-[130px] resize-y py-3`} name="message" rows="5" required></textarea>
+          <textarea
+            class={`${fieldInput} h-[130px] resize-y py-3`}
+            name="message"
+            rows="5"
+            placeholder="Tell us a little about your situation or any questions you might have"
+            required></textarea>
         </label>
         <div class="flex flex-col gap-4 pt-4 sm:col-span-2 sm:flex-row sm:items-center">
           <Button type="submit" label="Submit" variant="teal" class="self-start" />
