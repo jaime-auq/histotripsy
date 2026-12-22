@@ -2,7 +2,7 @@
 // Inner-page hero: eyebrow + H1 + intro over the dark Edison image (Figma About 145:631).
 // Mobile layout is NOT in Figma: the image goes full-bleed with a stronger overlay, like the Home hero.
 // Height follows Figma: a fixed 532px frame on desktop with the text 120px from the top.
-// variant="photo" (Contact, Figma 137:200): no video still; a photo on navy, text centered
+// variant="photo" (Contact, Figma 137:200): no video still; a photo on dark green, text centered
 // vertically with 16px gaps, and slightly different gradients.
 interface Props {
   eyebrow: string;
@@ -42,7 +42,7 @@ const photo = variant === 'photo';
 ---
 
 <section
-  class={`page-hero relative isolate overflow-hidden ${still ? 'bg-navy-deep' : 'bg-navy'}`}
+  class={`page-hero relative isolate overflow-hidden ${still ? 'bg-forest-deep' : 'bg-forest'}`}
   data-variant={variant}
   aria-labelledby="page-hero-title"
 >
@@ -97,16 +97,16 @@ const photo = variant === 'photo';
   .page-hero-side {
     background-image: linear-gradient(
       90deg,
-      var(--color-navy-deep) var(--side-from, 42%),
-      color-mix(in srgb, var(--color-navy-deep) 0%, transparent) var(--side-to, 100%)
+      var(--color-forest-deep) var(--side-from, 42%),
+      color-mix(in srgb, var(--color-forest-deep) 0%, transparent) var(--side-to, 100%)
     );
   }
   @media (width < 64rem) {
     .page-hero-side {
       background-image: linear-gradient(
         90deg,
-        color-mix(in srgb, var(--color-navy-deep) 90%, transparent) 30%,
-        color-mix(in srgb, var(--color-navy-deep) 40%, transparent) 100%
+        color-mix(in srgb, var(--color-forest-deep) 90%, transparent) 30%,
+        color-mix(in srgb, var(--color-forest-deep) 40%, transparent) 100%
       );
     }
   }
@@ -114,11 +114,11 @@ const photo = variant === 'photo';
     background-image:
       linear-gradient(
         180deg,
-        color-mix(in srgb, var(--color-navy) 35%, transparent) 0%,
-        color-mix(in srgb, var(--color-navy) 15%, transparent) 28%,
-        color-mix(in srgb, var(--color-navy) 34%, transparent) 53%,
-        color-mix(in srgb, var(--color-navy) 54%, transparent) 72%,
-        color-mix(in srgb, var(--color-navy) 92%, transparent) 100%
+        color-mix(in srgb, var(--color-forest) 35%, transparent) 0%,
+        color-mix(in srgb, var(--color-forest) 15%, transparent) 28%,
+        color-mix(in srgb, var(--color-forest) 34%, transparent) 53%,
+        color-mix(in srgb, var(--color-forest) 54%, transparent) 72%,
+        color-mix(in srgb, var(--color-forest) 92%, transparent) 100%
       ),
       linear-gradient(
         112deg,
@@ -131,16 +131,16 @@ const photo = variant === 'photo';
   .page-hero[data-variant='photo'] .page-hero-side {
     background-image: linear-gradient(
       90deg,
-      var(--color-navy-deep) 40%,
-      color-mix(in srgb, var(--color-navy-deep) 0%, transparent) 100%
+      var(--color-forest-deep) 40%,
+      color-mix(in srgb, var(--color-forest-deep) 0%, transparent) 100%
     );
   }
   @media (width < 64rem) {
     .page-hero[data-variant='photo'] .page-hero-side {
       background-image: linear-gradient(
         90deg,
-        color-mix(in srgb, var(--color-navy-deep) 90%, transparent) 30%,
-        color-mix(in srgb, var(--color-navy-deep) 40%, transparent) 100%
+        color-mix(in srgb, var(--color-forest-deep) 90%, transparent) 30%,
+        color-mix(in srgb, var(--color-forest-deep) 40%, transparent) 100%
       );
     }
   }
@@ -148,10 +148,10 @@ const photo = variant === 'photo';
     background-image:
       linear-gradient(
         180deg,
-        color-mix(in srgb, var(--color-navy) 15%, transparent) 0%,
-        color-mix(in srgb, var(--color-navy) 34%, transparent) 47%,
-        color-mix(in srgb, var(--color-navy) 54%, transparent) 71%,
-        color-mix(in srgb, var(--color-navy) 92%, transparent) 104%
+        color-mix(in srgb, var(--color-forest) 15%, transparent) 0%,
+        color-mix(in srgb, var(--color-forest) 34%, transparent) 47%,
+        color-mix(in srgb, var(--color-forest) 54%, transparent) 71%,
+        color-mix(in srgb, var(--color-forest) 92%, transparent) 104%
       ),
       linear-gradient(
         119deg,

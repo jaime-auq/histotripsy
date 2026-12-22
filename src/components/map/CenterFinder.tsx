@@ -146,7 +146,7 @@ export default function CenterFinder({ centers }: Props) {
 
           <button
             type="submit"
-            className="grid w-[54.47px] shrink-0 place-items-center bg-teal transition-colors hover:bg-navy focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+            className="grid w-[54.47px] shrink-0 place-items-center bg-teal transition-colors hover:bg-forest focus-visible:outline-offset-[-4px] focus-visible:outline-white"
             aria-label="Search"
           >
             <img src="/images/icons/finder-search.svg" alt="" width="22.8404" height="22.8404" className="-translate-x-0.5" />
@@ -318,7 +318,7 @@ function CenterPopup({ center }: { center: Center }) {
           href={mapsLink(center)}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-pill bg-teal px-2 py-0.5 font-display text-caption leading-6 font-medium whitespace-nowrap text-white hover:bg-navy"
+          className="rounded-pill bg-teal px-2 py-0.5 font-display text-caption leading-6 font-medium whitespace-nowrap text-white hover:bg-forest"
         >
           Open in Maps<span className="sr-only"> (opens in a new tab)</span>
         </a>

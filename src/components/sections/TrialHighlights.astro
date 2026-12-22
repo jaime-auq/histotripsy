@@ -13,7 +13,7 @@ const highlights = [
 ];
 ---
 
-<section class="bg-navy py-16 lg:py-section" aria-labelledby="trial-title">
+<section class="bg-forest py-16 lg:py-section" aria-labelledby="trial-title">
   <div class="container-site flex flex-col gap-12">
     <div class="flex flex-col gap-14">
       <!-- Figma eyebrow repeats "How it works" from the section above. -->
@@ -41,7 +41,7 @@ const highlights = [
         </li>
         {
           highlights.map((h) => (
-            <li class="flex min-h-45 flex-col justify-between gap-6 rounded-xl border border-navy-500 bg-navy-700 px-6 py-5">
+            <li class="flex min-h-45 flex-col justify-between gap-6 rounded-xl border border-forest-500 bg-forest-700 px-6 py-5">
               <img src={`/images/icons/${h.icon}.svg`} alt="" width="24" height="24" class="size-6" />
               <p class="text-body leading-6 font-medium text-white">{h.text}</p>
             </li>
@@ -50,7 +50,7 @@ const highlights = [
       </ul>
     </div>
 
-    <hr class="border-navy-600" />
+    <hr class="border-forest-600" />
 
     <SectionHeader
       id="research-title"

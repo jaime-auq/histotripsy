@@ -1,5 +1,5 @@
 ---
-// Rounded navy banner with a photo on the right and text on the left.
+// Rounded dark green banner with a photo on the right and text on the left.
 // Used by Hope Centers "A More Human Approach" (Figma 146:750) and
 // Technology "Future Outlook" (Figma 126:3017).
 // Mobile layout is NOT in Figma: the image goes full-bleed with a bottom-up overlay,
@@ -10,9 +10,9 @@ interface Props {
   image: { src: string; width: number; height: number; alt: string };
   /** Desktop placement of the photo (from Figma) plus object-position. */
   imageClass?: string;
-  /** Photo opacity over the navy background, e.g. "opacity-62". */
+  /** Photo opacity over the dark green background, e.g. "opacity-62". */
   imageOpacity?: string;
-  /** Left-to-right fade from Figma: where solid navy ends and where it is fully transparent. */
+  /** Left-to-right fade from Figma: where solid dark green ends and where it is fully transparent. */
   fade?: { angle: string; from: string; to: string };
   /** Max width of the heading in px (Figma text box). */
   titleWidth?: number;
@@ -48,7 +48,7 @@ const fadeVars = `--fade-angle:${fade.angle};--fade-from:${fade.from};--fade-to:
 <section class={className} aria-labelledby={id}>
   <div class="container-site">
     <div
-      class={`relative isolate flex min-h-[520px] flex-col justify-end overflow-hidden rounded-2xl bg-navy lg:block lg:min-h-0 lg:rounded-3xl ${heightClass}`}
+      class={`relative isolate flex min-h-[520px] flex-col justify-end overflow-hidden rounded-2xl bg-forest lg:block lg:min-h-0 lg:rounded-3xl ${heightClass}`}
       data-reveal
     >
       <img
@@ -96,17 +96,17 @@ const fadeVars = `--fade-angle:${fade.angle};--fade-from:${fade.from};--fade-to:
     background-image:
       linear-gradient(
         var(--fade-angle),
-        var(--color-navy) var(--fade-from),
-        color-mix(in srgb, var(--color-navy) 0%, transparent) var(--fade-to)
+        var(--color-forest) var(--fade-from),
+        color-mix(in srgb, var(--color-forest) 0%, transparent) var(--fade-to)
       ),
-      linear-gradient(0deg, var(--color-navy) 3.4%, color-mix(in srgb, var(--color-navy) 0%, transparent) 62%);
+      linear-gradient(0deg, var(--color-forest) 3.4%, color-mix(in srgb, var(--color-forest) 0%, transparent) 62%);
   }
   @media (width < 64rem) {
     .banner-overlay {
       background-image: linear-gradient(
         0deg,
-        var(--color-navy) 15%,
-        color-mix(in srgb, var(--color-navy) 30%, transparent) 100%
+        var(--color-forest) 15%,
+        color-mix(in srgb, var(--color-forest) 30%, transparent) 100%
       );
     }
   }

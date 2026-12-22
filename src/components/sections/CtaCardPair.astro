@@ -1,5 +1,5 @@
 ---
-// Two side-by-side link cards: one navy, one mint (Figma About 109:107, Partner With Us 139:1412).
+// Two side-by-side link cards: one dark green, one mint (Figma About 109:107, Partner With Us 139:1412).
 import Button from '../ui/Button.astro';
 
 export interface CtaCard {
@@ -36,7 +36,7 @@ const card = 'flex flex-1 flex-col justify-center gap-7 rounded-2xl px-6 py-10 l
       cards.map((c) => {
         const dark = c.tone === 'dark';
         return (
-          <div class={`${card} ${dark ? 'bg-navy' : 'bg-mint-50'} ${c.cardClass ?? ''}`} data-reveal>
+          <div class={`${card} ${dark ? 'bg-forest' : 'bg-mint-50'} ${c.cardClass ?? ''}`} data-reveal>
             <p class={`text-caption font-medium uppercase ${dark ? 'text-mint-200' : 'text-teal'}`}>{c.eyebrow}</p>
             <div class={`flex flex-col gap-2 ${c.grow ? 'flex-1 justify-center' : ''}`}>
               <h2

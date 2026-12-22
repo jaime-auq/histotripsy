@@ -18,6 +18,14 @@
   --color-navy-600: #064363;      /* divider on navy */
   --color-navy-500: #0b4b6e;      /* card border on navy */
   --color-navy-deep: #000919;     /* hero video overlay */
+  /* Dark green (client, Dec 2026) for dark blocks, cards and photo gradients, replacing navy there.
+     Navy stays for text, icons and button hovers.
+     TODO(client): only #0e3739 was given; the 700/600/500/deep shades are derived from it. Confirm. */
+  --color-forest: #0e3739;        /* dark sections, footer, dark cards */
+  --color-forest-700: #164345;    /* cards on forest */
+  --color-forest-600: #1c4c4e;    /* divider on forest */
+  --color-forest-500: #225658;    /* card border on forest */
+  --color-forest-deep: #031314;   /* hero and page hero overlays */
   --color-teal-deep: #0b4a4f;     /* hero gradient tint */
   --color-teal-muted: #407578;    /* comparison table row labels */
   --color-ink: #16252d;          /* headings */
