@@ -23,7 +23,7 @@ const activeLabel =
 <!-- Sticky header. Once the page is scrolled it turns see-through white with a blur. It hides after
      a short pause in scrolling and comes back as soon as the user scrolls again (or moves the mouse to
      the top, or tabs into it). It never hides at the top of the page or while a menu is open.
-     TODO(client): not in Figma. Confirm the pause length (2.5s) and the see-through look. -->
+     TODO(client): not in Figma. Confirm the pause length (1s) and the see-through look. -->
 <header
   class="sticky top-0 z-40 border-b border-sand-200 bg-white transition-[translate,background-color] duration-300 ease-out data-scrolled:bg-white/80 data-scrolled:backdrop-blur-md data-hidden:-translate-y-full motion-reduce:transition-none"
   data-site-header
@@ -102,7 +102,7 @@ const activeLabel =
   // Sticky header: see-through when scrolled, hides after a pause in scrolling, shows again on scroll.
   const header = document.querySelector<HTMLElement>('[data-site-header]');
   if (header) {
-    const IDLE_MS = 2500;
+    const IDLE_MS = 1000;
     let idleTimer: number | undefined;
     const busy = () =>
       window.scrollY < header.offsetHeight ||
