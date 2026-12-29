@@ -20,7 +20,14 @@ const activeLabel =
   'relative data-active:font-bold data-active:text-navy data-active:after:absolute data-active:after:inset-x-0 data-active:after:top-[calc(100%+4px)] data-active:after:h-[3px] data-active:after:rounded-full data-active:after:bg-teal';
 ---
 
-<header class="relative z-40 border-b border-sand-200 bg-white">
+<!-- Sticky header. Once the page is scrolled it turns see-through white with a blur. It hides after
+     a short pause in scrolling and comes back as soon as the user scrolls again (or moves the mouse to
+     the top, or tabs into it). It never hides at the top of the page or while a menu is open.
+     TODO(client): not in Figma. Confirm the pause length (2.5s) and the see-through look. -->
+<header
+  class="sticky top-0 z-40 border-b border-sand-200 bg-white transition-[translate,background-color] duration-300 ease-out data-scrolled:bg-white/80 data-scrolled:backdrop-blur-md data-hidden:-translate-y-full motion-reduce:transition-none"
+  data-site-header
+>
   <div class="container-site flex h-[78px] items-center justify-between">
     <Logo />
 
@@ -92,6 +99,36 @@ const activeLabel =
 </header>
 
 <script>
+  // Sticky header: see-through when scrolled, hides after a pause in scrolling, shows again on scroll.
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    const IDLE_MS = 2500;
+    let idleTimer: number | undefined;
+    const busy = () =>
+      window.scrollY < header.offsetHeight ||
+      header.matches(':hover, :focus-within') ||
+      !!header.querySelector('[data-open], [aria-expanded="true"]');
+    const show = () => {
+      header.removeAttribute('data-hidden');
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        if (!busy()) header.setAttribute('data-hidden', '');
+      }, IDLE_MS);
+    };
+    const onScroll = () => {
+      header.toggleAttribute('data-scrolled', window.scrollY > 8);
+      show();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    // Mouse near the top edge or keyboard focus brings it back too.
+    window.addEventListener('mousemove', (e) => {
+      if (e.clientY < 80 && header.hasAttribute('data-hidden')) show();
+    });
+    header.addEventListener('focusin', show);
+    header.addEventListener('mouseleave', show);
+    onScroll();
+  }
+
   const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-dropdown]'));
   const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
 
